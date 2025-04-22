@@ -24,8 +24,8 @@ attackDamage(attackDamage){
 
 // copy constructor
 Unit::Unit(const Unit& other) : name(other.name), currentHealth(other.currentHealth), maxHealth(other.maxHealth), healthRegen(other.healthRegen),
-currentMana(other.currentMana), maxMana(other.maxMana), manaRegen(other.manaRegen), attackDamage(other.attackDamage), skills(other.skills),
-activeEffects(other.activeEffects) {
+currentMana(other.currentMana), maxMana(other.maxMana), manaRegen(other.manaRegen), attackDamage(other.attackDamage), skills(other.skills), 
+skillPaths(other.skillPaths), activeEffects(other.activeEffects) {
     setStrength(other.getStrength());
     setIntelligence(other.getIntelligence());
     setAgility(other.getAgility());
@@ -43,6 +43,7 @@ Unit& Unit::operator=(const Unit& other){
         manaRegen = other.manaRegen;
         attackDamage = other.attackDamage;
         skills = other.skills;
+        skillPaths = other.skillPaths;
         activeEffects = other.activeEffects;
         setStrength(other.getStrength());
         setIntelligence(other.getIntelligence());
@@ -137,10 +138,21 @@ void Unit::restoreMana(int amount){
         currentMana = maxMana;
     }
 }
-void Unit::addSkill(string skill){
+void Unit::addSkill(string skill){ // temp, nanti vector of Skill
     skills.push_back(skill);
 }
-void Unit::addEffect(string effect){
+void Unit::removeSkill(string skill){ // temp, nanti cari nama skill di vector of Skill
+    auto it = find(skills.begin(), skills.end(), skill);
+    if (it != skills.end()) {
+        skills.erase(it);
+    }
+}
+
+void Unit::addSkillPath(string skillPath){ // temp, nanti vector of SkillPath
+    skillPaths.push_back(skillPath);
+}
+
+void Unit::addEffect(string effect){ // temp, nanti vector of Effect
     activeEffects.push_back(effect);
 }
 void Unit::removeEffect(string effect){ // temp, nanti cari nama effect di vector of Effect
@@ -149,7 +161,7 @@ void Unit::removeEffect(string effect){ // temp, nanti cari nama effect di vecto
         activeEffects.erase(it);
     }
 }
-void Unit::reset(){ // reset to default values current rank (bukan ke awal banget)??
+void Unit::reset(){ 
     currentHealth = maxHealth;
     currentMana = maxMana;
 }

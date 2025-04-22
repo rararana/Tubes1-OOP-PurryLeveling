@@ -18,16 +18,17 @@ using namespace std;
 class Unit {
     protected:
         string name;
-        int currentHealth;
-        int maxHealth;
-        int healthRegen;
-        int currentMana;
-        int maxMana;
-        int manaRegen;
-        int attackDamage;
+        float currentHealth;
+        float maxHealth;
+        float healthRegen;
+        float currentMana;
+        float maxMana;
+        float manaRegen;
+        float attackDamage;
         vector<string> skills; // temp, nanti vector of Skill
         vector<string> activeEffects; // temp, nanti vector of Effect
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
+        vector<string> skillPaths; // temp, nanti vector of SkillPath
 
     public:
         // default constructor
@@ -76,8 +77,10 @@ class Unit {
         virtual void restoreMana(int amount);
         virtual void useSkill(string skill, Unit& target) = 0; // pure virtual
         void addSkill(string skill);
+        void removeSkill(string skill);
+        void addSkillPath(string skillPath);
         void addEffect(string effect);
         void removeEffect(string effect);
-        void reset();
+        virtual void reset();
 };  
 #endif // UNIT_HPP
