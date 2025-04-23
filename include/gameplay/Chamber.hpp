@@ -25,16 +25,18 @@ class Chamber {
         vector<Mob> mobList;
         double scalingFactor;
         int penalty;
-        int minLevelMob;
-        int maxLevelMob;
+        int mobMinLevel;
+        int mobMaxLevel;
+        int mobNum;
     public:
-        Chamber(bool bossRoom, string rank, double scalingFactor, int min, int max);
+        Chamber(bool bossRoom, double scalingFactor, int min, int max);
         void generateMob();
         void generateBossMob();
         int startBattle(); //0 klo menang, 1 kalau  kalah, 2 kalau kabur
         void setReward(); 
         Reward getReward() const;
         void setPenalty();
+        int getPenalty() const;
 
 };
 
