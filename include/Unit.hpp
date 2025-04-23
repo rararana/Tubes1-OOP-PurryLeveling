@@ -63,6 +63,7 @@ class Unit {
         void setName(string name);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
+        void setManaRegen(int manaRegen);
         void setHealthRegen(int healthRegen);
         void setCurrentMana(int currentMana);
         void setMaxMana(int maxMana);

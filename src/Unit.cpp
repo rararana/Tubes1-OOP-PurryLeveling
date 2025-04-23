@@ -100,6 +100,9 @@ void Unit::setCurrentHealth(int currentHealth){
 void Unit::setMaxHealth(int maxHealth){
     this->maxHealth = maxHealth;
 }
+void Unit::setManaRegen(int manaRegen){
+    this->manaRegen = manaRegen;
+}
 void Unit::setHealthRegen(int healthRegen){
     this->healthRegen = healthRegen;
 }
