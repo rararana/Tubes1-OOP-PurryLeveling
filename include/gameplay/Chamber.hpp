@@ -28,12 +28,12 @@ class Chamber {
         int mobMinLevel;
         int mobMaxLevel;
         int mobNum;
+        Reward chamberReward;
+
     public:
         Chamber(bool bossRoom, double scalingFactor, int min, int max);
-        void generateMob();
-        void generateBossMob();
         int startBattle(); //0 klo menang, 1 kalau  kalah, 2 kalau kabur
-        void setReward(); 
+        void setReward(int exp, int gold); 
         Reward getReward() const;
         void setPenalty();
         int getPenalty() const;
