@@ -1,43 +1,36 @@
-#pragma once
 #include <string>
 #include <memory>
-#include "inventory.hpp"
-using namespace std;
+#include <iostream>
+#include <vector>
+#include "Inventory.hpp"
 
 class Items {
 protected:
-    string id;
-    string name;
-    string rarity;
+    std::string id;
+    std::string name;
+    std::string rarity; // S, A, B, C, D, E
+    int baseStat;
     int level;
     int price;
 
 public:
-    Items(string id, string name, string rarity, int level, int price)
-        : id(id), name(name), rarity(rarity), level(level), price(price) {}
+    Items(std::string id, std::string name, std::string rarity, int baseStat, int level = 0);
 
-    virtual string getType() const = 0; // abstract
-    virtual void use() const = 0; // abstract
     virtual ~Items() = default;
 
-//     Function Overloading dan Operator Overloading
-// Penggunaan + dapat digunakan untuk menambah sebuah Item kepada Inventory. // jadiin virtual
-// Penggunaan == untuk membandingkan objek yang sejenis dan setara.
+    virtual std::string getType() const = 0;
+    virtual void use() const = 0;
+
     // Operator Overloading
-    Inventory& operator+(const Items& item) {
-        // Implementasi penambahan item ke inventory
+    virtual bool operator==(const Items& other) const;
 
-        // Misalnya, kita bisa menambahkan item ke dalam inventory di sini
-        return *this; // Kembalikan referensi ke objek saat ini
-    }
+    std::string getID() const;
+    std::string getName() const;
+    std::string getRarity() const;
+    int getBaseStat() const;
+    int getLevel() const;
+    int getPrice() const;
 
-    virtual bool operator==(const Items& other) const {
-        return id == other.id && level == other.level;
-    }
-
-    string getID() const { return id; }
-    string getName() const { return name; }
-    string getRarity() const { return rarity; }
-    int getLevel() const { return level; }
-    int getPrice() const { return price; }
+    // Optional: virtual untuk operator+, jika nanti kamu ingin override
+    // virtual Inventory& operator+(Inventory& inv); 
 };
