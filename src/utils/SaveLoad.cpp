@@ -1,58 +1,73 @@
-#include "../../include/utils/SaveLoad.hpp"
+#include "SaveLoad.hpp"
 
-void SaveLoad::loadAllState() {
+using namespace std;
+
+string SaveLoad::folderPath = "";
+
+void SaveLoad::loadGame() {
     try {
+        // input folder path
+        cout << "Input folder config: ";
+        cin >> folderPath;
+        cout << endl;
+
+        // validate folder path
         if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
-            std::cerr << "Folder path is invalid." << std::endl;
+            cerr << "Folder path is invalid." << endl;
             return;
         }
-
+        
         for (const auto& entry : fs::directory_iterator(folderPath)) {
+            // load each file
             if (entry.is_regular_file() && entry.path().extension() == ".txt") {
-                loadState(entry.path().string());
+                loadFile(entry.path().string());
             }
         }
-    } catch (const std::exception& e) {
-        std::cerr << "Error loading state: " << e.what() << std::endl;
+
+        cout << "Load success!" << endl;
+    } catch (const exception& e) {
+        cerr << "Error loading state: " << e.what() << endl;
     }
 }
 
-void SaveLoad::saveAllState() {
+void SaveLoad::saveGame() {
     try {
+        // validate folder path
         if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
             std::cerr << "Folder path is invalid." << std::endl;
             return;
-        }
-
+        } 
+        // save state file
         for (const auto& entry : fs::directory_iterator(folderPath)) {
+            // save each file
             if (entry.is_regular_file() && entry.path().extension() == ".txt") {
-                saveState(entry.path().string());
+                saveFile(entry.path().string());
             }
         }
-    } catch (const std::exception& e) {
-        std::cerr << "Error saving state: " << e.what() << std::endl;
+    } catch (const exception& e) {
+        cerr << "Error saving state: " << e.what() << endl;
     }
 }
 
-void SaveLoad::loadState(const std::string& filePath) {
-    std::ifstream file(filePath);
+void SaveLoad::loadFile(const string& filePath) {
+    ifstream file(filePath);
     if (file.is_open()) {
-        std::string line;
+        string line;
         while (getline(file, line)) {
-            std::cout << "Loaded from " << filePath << ": " << line << std::endl;
+            cout << "Loaded from " << filePath << ": " << line << endl;
         }
         file.close();
     } else {
-        std::cerr << "Failed to open file: " << filePath << std::endl;
+        cerr << "Failed to open file: " << filePath << endl;
     }
 }
 
-void SaveLoad::saveState(const std::string& filePath) {
-    std::ofstream file(filePath);
+void SaveLoad::saveFile(const std::string& filePath) {
+    ofstream file(filePath);
     if (file.is_open()) {
         file << "Game state data\n";
         file.close();
     } else {
-        std::cerr << "Failed to open file: " << filePath << std::endl;
+        cerr << "Failed to open file: " << filePath << endl;
     }
 }

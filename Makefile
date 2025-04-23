@@ -2,7 +2,7 @@
 
 # Compiler settings
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -I include
+CXXFLAGS = -Wall -Wextra -std=c++17 -I include -I include/core -I include/gameplay -I include/system -I include/utils
 
 # Directories
 SRC_DIR = src
@@ -15,20 +15,15 @@ INCLUDE_DIR = include
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(wildcard $(SRC_DIR)/core/*.cpp) \
-       $(wildcard $(SRC_DIR)/gameplay/*.cpp) \
-       $(wildcard $(SRC_DIR)/system/*.cpp) \
-       $(wildcard $(SRC_DIR)/utils/*.cpp) \
-       $(SRC_DIR)/Main.cpp
-OBJS = $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+SRCS = $(shell find $(SRC_DIR) -name '*.cpp')
+OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
 # Main targets
 all: directories $(TARGET)
 
 # Create necessary directories
 directories:
-	@mkdir -p $(OBJ_DIR)/core $(OBJ_DIR)/gameplay $(OBJ_DIR)/system $(OBJ_DIR)/utils
-	@mkdir -p $(BIN_DIR)
+	@mkdir -p $(OBJ_DIR) $(BIN_DIR)
 
 # Link object files to create executable
 $(TARGET): $(OBJS)

@@ -6,20 +6,19 @@
 #include <fstream>
 #include <iostream>
 
-namespace fs = std::filesystem;
+using namespace std;
+namespace fs = filesystem;
 
 class SaveLoad {
-public:
-    SaveLoad(const std::string& folderPath) : folderPath(folderPath) {}
+    private:
+        static string folderPath;
 
-    void loadAllState();
-    void saveAllState();
+        static void loadFile(const string& filePath);
+        static void saveFile(const string& filePath);
 
-private:
-    std::string folderPath;
-
-    void loadState(const std::string& filePath);
-    void saveState(const std::string& filePath);
+    public:
+        static void loadGame();
+        static void saveGame();
 };
 
 #endif
