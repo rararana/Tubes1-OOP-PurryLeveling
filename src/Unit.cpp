@@ -1,9 +1,15 @@
 #include "../include/Unit.hpp"
+#include "../include/system/Effect.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <random> 
 using namespace std;
+
+random_device rd;
+mt19937 gen(rd());
+uniform_real_distribution<> dist(0.0, 1.0);
 
 // default constructor
 Unit::Unit(string name): name(name), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
@@ -65,6 +71,9 @@ int Unit::getCurrentHealth() const{
 int Unit::getMaxHealth() const {
     return maxHealth;
 }
+int Unit::getHealthRegen() const {
+    return healthRegen;
+}
 int Unit::getCurrentMana() const {
     return currentMana;
 }
@@ -106,6 +115,9 @@ void Unit::setCurrentMana(int currentMana){
 void Unit::setMaxMana(int maxMana){
     this->maxMana = maxMana;
 }
+void Unit::setManaRegen(int manaRegen){
+    this->manaRegen = manaRegen;
+}
 void Unit::setAttackDamage(int attackDamage){
     this->attackDamage = attackDamage;
 }
@@ -138,6 +150,19 @@ void Unit::restoreMana(int amount){
         currentMana = maxMana;
     }
 }
+
+void Unit::useSkill(Skill* skill, Unit& target){
+    vector<Effect*> effectList = skill->getEffects();
+    vector<float> effectChanceList = skill->getEffectChance();
+    int effectCount = skill->getEffectCount();
+    for(int i=0; i<effectCount; i++){
+        if(dist(gen) < effectChanceList[i]){
+            cout << effectList[i]->getEffectName() << " effect is now active." << endl;
+            effectList[i]->apply(&target);
+        }
+    }
+}
+
 void Unit::addSkill(string skill){ // temp, nanti vector of Skill
     skills.push_back(skill);
 }

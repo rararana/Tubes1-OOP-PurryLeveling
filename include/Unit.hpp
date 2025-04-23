@@ -1,9 +1,14 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
+// #include "../include/system/Skill.hpp"
+// #include "../include/system/Effect.hpp"
+#include "../src/gameplay/Skill.cpp"
+#include "../src/gameplay/Effect.cpp"
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
+#include <random>
 using namespace std;
 
 #define MAX_HEALTH 100
@@ -50,6 +55,7 @@ class Unit {
         string getName() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
+        int getHealthRegen() const;
         int getCurrentMana() const;
         int getMaxMana() const;
         int getManaRegen() const;
@@ -65,6 +71,7 @@ class Unit {
         void setHealthRegen(int healthRegen);
         void setCurrentMana(int currentMana);
         void setMaxMana(int maxMana);
+        void setManaRegen(int manaRegen);
         void setAttackDamage(int attackDamage);
         void setStrength(int strength);
         void setIntelligence(int intelligence);
@@ -75,7 +82,7 @@ class Unit {
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(string skill, Unit& target) = 0; // pure virtual
+        void useSkill(Skill* skill, Unit& target);
         void addSkill(string skill);
         void removeSkill(string skill);
         void addSkillPath(string skillPath);
