@@ -1,12 +1,7 @@
 #include "../include/Unit.hpp"
-#include <iostream>
-#include <string>
-#include <vector>
-#include <algorithm>
-using namespace std;
 
 // default constructor
-Unit::Unit(string name): name(name), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
+Unit::Unit(std::string name): name(name), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
 maxMana(MAX_MANA), manaRegen(DEFAULT_MANA_REGEN), attackDamage(DEFAULT_ATTACK_DAMAGE){
     setStrength(DEFAULT_STRENGTH);
     setIntelligence(DEFAULT_INTELLIGENCE);
@@ -14,7 +9,7 @@ maxMana(MAX_MANA), manaRegen(DEFAULT_MANA_REGEN), attackDamage(DEFAULT_ATTACK_DA
 }
 
 // user-defined constructor
-Unit::Unit(string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility): 
+Unit::Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility): 
 name(name), currentHealth(maxHealth), maxHealth(maxHealth), healthRegen(healthRegen), currentMana(maxMana), maxMana(maxMana), manaRegen(manaRegen),
 attackDamage(attackDamage){
     setStrength(strength);
@@ -56,7 +51,7 @@ Unit& Unit::operator=(const Unit& other){
 Unit::~Unit(){}
 
 // getters
-string Unit::getName() const {
+std::string Unit::getName() const {
     return name;
 }
 int Unit::getCurrentHealth() const{
@@ -91,7 +86,7 @@ int Unit::getAgility() const {
 }
 
 // setters
-void Unit::setName(string name){
+void Unit::setName(std::string name){
     this->name = name;
 }
 void Unit::setCurrentHealth(int currentHealth){
@@ -126,6 +121,9 @@ void Unit::setAgility(int agility){
 }
 
 // other methods
+void Unit::attack(Unit& target){
+    target.takeDamage(getAttackDamage());
+}
 void Unit::takeDamage(int damage){
     currentHealth -= damage;
     if (currentHealth < 0) {
@@ -144,24 +142,24 @@ void Unit::restoreMana(int amount){
         currentMana = maxMana;
     }
 }
-void Unit::addSkill(string skill){ // temp, nanti vector of Skill
+void Unit::addSkill(std::string skill){ // temp, nanti vector of Skill
     skills.push_back(skill);
 }
-void Unit::removeSkill(string skill){ // temp, nanti cari nama skill di vector of Skill
+void Unit::removeSkill(std::string skill){ // temp, nanti cari nama skill di vector of Skill
     auto it = find(skills.begin(), skills.end(), skill);
     if (it != skills.end()) {
         skills.erase(it);
     }
 }
 
-void Unit::addSkillPath(string skillPath){ // temp, nanti vector of SkillPath
+void Unit::addSkillPath(std::string skillPath){ // temp, nanti vector of SkillPath
     skillPaths.push_back(skillPath);
 }
 
-void Unit::addEffect(string effect){ // temp, nanti vector of Effect
+void Unit::addEffect(std::string effect){ // temp, nanti vector of Effect
     activeEffects.push_back(effect);
 }
-void Unit::removeEffect(string effect){ // temp, nanti cari nama effect di vector of Effect
+void Unit::removeEffect(std::string effect){ // temp, nanti cari nama effect di vector of Effect
     auto it = find(activeEffects.begin(), activeEffects.end(), effect);
     if (it != activeEffects.end()) {
         activeEffects.erase(it);

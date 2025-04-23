@@ -1,16 +1,10 @@
-#include <iostream>
-#include <string>
-#include <vector>
-#include <algorithm>
-#include "Unit.hpp"
-#include "Character.hpp"
-using namespace std;
+#include "../include/Character.hpp"
 
 // default constructor
-Character::Character(string name) : Unit(name), level(0), exp(0), mastery(0), gold(0) {}
+Character::Character(std::string name) : Unit(name), level(0), exp(0), mastery(0), gold(0) {}
 
 // user-defined constructor
-Character::Character(string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility) :
+Character::Character(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility) :
 Unit(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), level(0), exp(0), mastery(0), gold(0) {}
 
 // copy constructor
@@ -76,17 +70,17 @@ void Character::addMastery(int mastery){
 }
 void Character::levelUp(){
     level++;
-    cout << "Level up! Character " << name << " is now at level " << level << "!" << endl;
+    std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
-void Character::buyItem(string item){ // temp, nanti type Item
+void Character::buyItem(std::string item){ // temp, nanti type Item
     if (gold >= 100) { // nanti change 100 to item.getPrice()
         inventory.push_back(item);
         gold -= 100;
     } else {
-        cout << "Not enough gold!" << endl;
+        std::cout << "Not enough gold!" << std::endl;
     }
 } 
-void Character::sellItem(string item){ // temp, nanti type Item
+void Character::sellItem(std::string item){ // temp, nanti type Item
     bool found = false;
     // find the item in the inventory, not done
     auto it = find(inventory.begin(), inventory.end(), item);
@@ -94,6 +88,6 @@ void Character::sellItem(string item){ // temp, nanti type Item
         inventory.erase(it);
         gold += 100; // nanti change 100 to item.getPrice()
     } else {
-        cout << "Item not found in inventory!" << endl;
+        std::cout << "Item not found in inventory!" << std::endl;
     }
 }

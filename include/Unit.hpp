@@ -4,7 +4,6 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-using namespace std;
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100
@@ -17,7 +16,7 @@ using namespace std;
 
 class Unit {
     protected:
-        string name;
+        std::string name;
         int currentHealth;
         int maxHealth;
         int healthRegen;
@@ -25,17 +24,17 @@ class Unit {
         int maxMana;
         int manaRegen;
         int attackDamage;
-        vector<string> skills; // temp, nanti vector of Skill
-        vector<string> activeEffects; // temp, nanti vector of Effect
+        std::vector<std::string> skills; // temp, nanti vector of Skill
+        std::vector<std::string> activeEffects; // temp, nanti vector of Effect
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
-        vector<string> skillPaths; // temp, nanti vector of SkillPath
+        std::vector<std::string> skillPaths; // temp, nanti vector of SkillPath
 
     public:
         // default constructor
-        Unit(string name);
+        Unit(std::string name);
 
         // user-defined constructor
-        Unit(string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
+        Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
         
         // copy constructor
         Unit(const Unit& other);
@@ -47,7 +46,7 @@ class Unit {
         virtual ~Unit();
 
         // getters
-        string getName() const;
+        std::string getName() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
         int getCurrentMana() const;
@@ -60,7 +59,7 @@ class Unit {
         int getAgility() const;
 
         // setters
-        void setName(string name);
+        void setName(std::string name);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
         void setManaRegen(int manaRegen);
@@ -73,16 +72,16 @@ class Unit {
         void setAgility(int agility);
 
         // other methods
-        virtual void attack(Unit& target) = 0; // pure virtual
+        virtual void attack(Unit& target); 
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(string skill, Unit& target) = 0; // pure virtual
-        void addSkill(string skill);
-        void removeSkill(string skill);
-        void addSkillPath(string skillPath);
-        void addEffect(string effect);
-        void removeEffect(string effect);
+        virtual void useSkill(std::string skill, Unit& target);
+        void addSkill(std::string skill);
+        void removeSkill(std::string skill);
+        void addSkillPath(std::string skillPath);
+        void addEffect(std::string effect);
+        void removeEffect(std::string effect);
         virtual void reset();
 };  
 #endif // UNIT_HPP
