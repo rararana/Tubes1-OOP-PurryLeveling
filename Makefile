@@ -15,15 +15,20 @@ INCLUDE_DIR = include
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(wildcard $(SRC_DIR)/*.cpp)
-OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
+SRCS = $(wildcard $(SRC_DIR)/core/*.cpp) \
+       $(wildcard $(SRC_DIR)/gameplay/*.cpp) \
+       $(wildcard $(SRC_DIR)/system/*.cpp) \
+       $(wildcard $(SRC_DIR)/utils/*.cpp) \
+       $(SRC_DIR)/Main.cpp
+OBJS = $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
 
 # Main targets
 all: directories $(TARGET)
 
 # Create necessary directories
 directories:
-	@mkdir -p $(OBJ_DIR) $(BIN_DIR)
+	@mkdir -p $(OBJ_DIR)/core $(OBJ_DIR)/gameplay $(OBJ_DIR)/system $(OBJ_DIR)/utils
+	@mkdir -p $(BIN_DIR)
 
 # Link object files to create executable
 $(TARGET): $(OBJS)
@@ -31,6 +36,7 @@ $(TARGET): $(OBJS)
 
 # Compile source files into object files
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Run the game
