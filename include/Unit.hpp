@@ -18,13 +18,13 @@ using namespace std;
 class Unit {
     protected:
         string name;
-        float currentHealth;
-        float maxHealth;
-        float healthRegen;
-        float currentMana;
-        float maxMana;
-        float manaRegen;
-        float attackDamage;
+        int currentHealth;
+        int maxHealth;
+        int healthRegen;
+        int currentMana;
+        int maxMana;
+        int manaRegen;
+        int attackDamage;
         vector<string> skills; // temp, nanti vector of Skill
         vector<string> activeEffects; // temp, nanti vector of Effect
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
@@ -52,6 +52,7 @@ class Unit {
         int getMaxHealth() const;
         int getCurrentMana() const;
         int getMaxMana() const;
+        int getHealthRegen() const;
         int getManaRegen() const;
         int getAttackDamage() const;
         int getStrength() const;

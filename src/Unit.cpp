@@ -71,6 +71,9 @@ int Unit::getCurrentMana() const {
 int Unit::getMaxMana() const {
     return maxMana;
 }
+int Unit::getHealthRegen() const {
+    return healthRegen;
+}
 int Unit::getManaRegen() const {
     return manaRegen;
 }
