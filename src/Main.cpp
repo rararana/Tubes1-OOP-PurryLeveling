@@ -5,38 +5,34 @@
 int main() {
     std::string folderPath;
     
-    // Ask user for the folder path
-    std::cout << "Masukkan lokasi folder untuk memuat .txt berkas state: ";
+    std::cout << "Masukkan lokasi folder konfigurasi: ";
+    // ex: ./data/default
     std::cin >> folderPath;
 
-    // Ensure the folder exists before proceeding
     if (!std::filesystem::exists(folderPath) || !std::filesystem::is_directory(folderPath)) {
         std::cerr << "Folder yang dimasukkan tidak valid!" << std::endl;
-        return 1;  // Exit if the folder path is not valid
+        return 1;  
     }
 
-    SaveLoad saveLoad(folderPath);  // Pass folder path to SaveLoad
+    SaveLoad saveLoad(folderPath); 
 
-    // Ask if the player wants to load all saved states
     char choice;
     std::cout << "Apakah Anda ingin memuat semua state? (y/n): ";
     std::cin >> choice;
 
     if (choice == 'y' || choice == 'Y') {
-        saveLoad.loadAllState();  // Load all files in the folder
+        saveLoad.loadAllState();  
     }
 
-    // Continue with the game logic...
+    // isi game
 
-    // Optionally, save the game state
+    // don't save it for now soalnya ntar isi .txt keganti semua
     std::cout << "Apakah Anda ingin menyimpan state? (y/n): ";
     std::cin >> choice;
 
     if (choice == 'y' || choice == 'Y') {
-        saveLoad.saveAllState();  // Save to all files in the folder
+        saveLoad.saveAllState();
     }
-
-    // Game continues...
 
     return 0;
 }

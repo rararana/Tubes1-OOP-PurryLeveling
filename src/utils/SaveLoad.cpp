@@ -7,7 +7,6 @@ void SaveLoad::loadAllState() {
             return;
         }
 
-        // Iterate over all files in the folder and load them
         for (const auto& entry : fs::directory_iterator(folderPath)) {
             if (entry.is_regular_file() && entry.path().extension() == ".txt") {
                 loadState(entry.path().string());
@@ -25,7 +24,6 @@ void SaveLoad::saveAllState() {
             return;
         }
 
-        // Iterate over all files in the folder and save them
         for (const auto& entry : fs::directory_iterator(folderPath)) {
             if (entry.is_regular_file() && entry.path().extension() == ".txt") {
                 saveState(entry.path().string());
@@ -41,7 +39,6 @@ void SaveLoad::loadState(const std::string& filePath) {
     if (file.is_open()) {
         std::string line;
         while (getline(file, line)) {
-            // Process the file content (parse and load data)
             std::cout << "Loaded from " << filePath << ": " << line << std::endl;
         }
         file.close();
@@ -53,7 +50,6 @@ void SaveLoad::loadState(const std::string& filePath) {
 void SaveLoad::saveState(const std::string& filePath) {
     std::ofstream file(filePath);
     if (file.is_open()) {
-        // Example: Save some state (replace with actual game state saving logic)
         file << "Game state data\n";
         file.close();
     } else {
