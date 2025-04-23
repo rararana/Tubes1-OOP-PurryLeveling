@@ -1,5 +1,4 @@
 #include "SaveLoad.hpp"
-
 using namespace std;
 
 string SaveLoad::folderPath = "";
