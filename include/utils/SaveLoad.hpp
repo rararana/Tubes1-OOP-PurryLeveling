@@ -9,15 +9,23 @@
 using namespace std;
 namespace fs = filesystem;
 
+/* TO DO */
+// 1. save files
+// 2. save game
+
 class SaveLoad {
     private:
         static string folderPath;
 
-        static void loadFile(const string& filePath);
-        static void saveFile(const string& filePath);
+        static void loadItemsConfig(const string& filePath);
+        static void loadShopConfig(const string& filePath);
+
+        // static void saveFile(const string& filePath);
 
     public:
-        static void loadGame();
+
+        static void loadGame(int type); // 1 load state, 2 new game
+        static void loadState();
         static void saveGame();
 };
 
