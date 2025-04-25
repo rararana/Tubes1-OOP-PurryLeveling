@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include "Item.hpp"
 #include "SaveLoad.hpp"
 #include "Character.hpp"
 
@@ -7,40 +8,78 @@
 
 using namespace std;
 
+map<string, Skill> Game::skillsConfig; // key = name
+map<string, ItemInfo> Game::itemsConfig; // key = id, value = props
+map<string, ShopInfo> Game::shopConfig; // key = itemName
+// Character* player = nullptr;
+
+map<string, Skill> &Game::getSkillsConfig() {
+    return skillsConfig;
+}
+map<string, ItemInfo> &Game::getItemsConfig() {
+    return itemsConfig;
+}
+map<string, ShopInfo> &Game::getShopConfig() {
+    return shopConfig;
+}
+
 void Game::init() {
     cout << "Welcome to Purry Levelling!" << endl;
+
     int choice;
     while (true) {
         cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
         cout << "Your choice (1/2): ";
         cin >> choice; cout << endl;
+
+        SaveLoad::loadGame(choice);
+
+        for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
+            ItemInfo info = it->second;
+            cout << it->first << " - " << info.name << " " << info.baseStat << " ";
+            for (auto eff : info.effectsName) {
+                cout << eff << ", ";
+            }
+            cout << endl;
+        }
+
+        for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
+            ShopInfo info = it->second;
+            cout << it->first << " - " << info.price << " " << info.stock << endl;
+        }
+
         if (choice == 1) {
-            cout << "Type folder state name: ";
-            SaveLoad::load();
-            return;
+            // SaveLoad::loadState();
+            break;
         }
         if (choice == 2) {
-            while (true) {
+            bool valid = false;
+            while (!valid) {
                 cout << "Choose your character: " << endl;
                 cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
                 cout << "Your choice (number): ";
                 cin >> choice; cout << endl;
                 switch (choice) {
                     case 1:
-                        player = new Fighter();
-                        return;
+                        // player = new Fighter();
+                        valid = true;
+                        break;
                     case 2:
-                        player = new Mage();
-                        return;
+                        // player = new Mage();
+                        valid = true;
+                        break;
                     case 3:
-                        player = new Assassin();
-                        return;
+                        // player = new Assassin();
+                        valid = true;
+                        break;
                     case 4:
-                        player = new Necromancer();
-                        return;
+                        // player = new Necromancer();
+                        valid = true;
+                        break;
                     case 5:
-                        player = new Berserker();
-                        return;
+                        // player = new Berserker();
+                        valid = true;
+                        break;
                     default:
                         cout << "Input must between 1-5." << endl;
                         cin.clear();
@@ -48,6 +87,8 @@ void Game::init() {
                 }
 
             }
+            home(); // go to Home
+            return;
         }
         cout << "Input must between 1-2." << endl;
         cin.clear();
@@ -90,20 +131,21 @@ void Game::home() {
         }
     }
 }
+
 void Game::end() {
     char choice;
     while (true) {
         cout << "Do you want to save the game? (y/n): ";
         cin >> choice;
         if (choice == 'y') {
-            SaveLoad::save();
+            // SaveLoad::saveGame();
             cout << "See you later!" << endl;
-            delete player;
+            // delete player;
             return;
         }
         if (choice == 'n') {
             cout << "See you later!" << endl;
-            delete player;
+            // delete player;
             return;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
