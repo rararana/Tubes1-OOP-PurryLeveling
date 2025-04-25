@@ -1,4 +1,5 @@
 #include "Item.hpp"
+#include "Game.hpp"
 
 using namespace std;
 
@@ -22,20 +23,46 @@ static int rarityPriceFactor(Rarity rarity) {
         case Rarity::Epic       : return 10;
         case Rarity::Legendary  : return 20;
         case Rarity::Mythic     : return 50;
+        default                 : return 1;
     }
+}
+
+static shared_ptr<Effect> createEffect(const string& name) {
+    if (name == "Burn") return make_shared<Burn>();
+    if (name == "Strike") return make_shared<Strike>();
+    if (name == "Bleed") return make_shared<Bleed>();
+    if (name == "Defense") return make_shared<Defense>();
+    if (name == "Reflect") return make_shared<Reflect>();
+    if (name == "Heal") return make_shared<Heal>();
+    if (name == "ManaRegen") return make_shared<ManaRegen>();
+    if (name == "Immunity") return make_shared<Immunity>();
+    if (name == "Resist") return make_shared<Resist>();
+    if (name == "Speed") return make_shared<Speed>();
+    return nullptr;
 }
 
 /* Item Implementation */
 
-Item::Item(string _id, string _name, int _baseStat, int basePrice)
-    : id(_id), name(_name), baseStat(_baseStat), basePrice(_baseStat), rarity(Rarity::Common) {}
-
-void Item::setRarity(Rarity _rarity) {
-    rarity = _rarity;
-}
-
-void Item::setEffect(const Effect effect) {
-    effects.push_back(effect);
+Item::Item(string _id) {
+    auto& itemMap = Game::getItemsConfig();
+    auto itemIt = itemMap.find(_id);
+    if (itemIt != itemMap.end()) {
+        ItemInfo info = itemIt->second;
+        name = info.name;
+        baseStat = info.baseStat;
+        rarity = info.rarity;
+        for (string effectName : info.effectsName) {
+            effects.push_back(createEffect(effectName));
+        }
+    
+        auto& shopMap = Game::getShopConfig();
+        auto shopIt = shopMap.find(info.name);
+        if (shopIt != shopMap.end()) {
+            basePrice = shopIt->second.price;
+        } else {
+            basePrice = 0;
+        }
+    }
 }
 
 int Item::getStat() const {
@@ -48,29 +75,25 @@ int Item::getPrice() const {
 
 /* Weapon Implementation */
 
-Weapon::Weapon(string _id, string  _name, int _baseStat, int _basePrice)
-    : Item(_id, _name, _baseStat, _basePrice) {}
+Weapon::Weapon(string _id) : Item(_id) {}
 
 ItemType Weapon::getType() const { return ItemType::Weapon; }
 
 /* Potion Implementation */
 
-Potion::Potion(string _id, string  _name, int _baseStat, int _basePrice)
-    : Potion(_id, _name, _baseStat, _basePrice) {}
+Potion::Potion(string _id) : Item(_id) {}
 
 ItemType Potion::getType() const { return ItemType::Potion; }
 
 /* Pendant Implementation */
 
-Pendant::Pendant(string _id, string  _name, int _baseStat, int _basePrice)
-    : Pendant(_id, _name, _baseStat, _basePrice) {}
+Pendant::Pendant(string _id) : Item(_id) {}
 
 ItemType Pendant::getType() const { return ItemType::Pendant; }
 
 /* Armor Implementation */
 
-Armor::Armor(string _id, string  _name, int _baseStat, int _basePrice)
-    : Armor(_id, _name, _baseStat, _basePrice) {
+Armor::Armor(string _id) : Item(_id) {
         armorType = "Body"; // default is body
     }
 
@@ -78,4 +101,8 @@ ItemType Armor::getType() const { return ItemType::Armor; }
 
 void Armor::setArmorType(string& _armorType) {
     armorType = _armorType;
+}
+
+string Armor::getArmorType() {
+    return armorType;
 }

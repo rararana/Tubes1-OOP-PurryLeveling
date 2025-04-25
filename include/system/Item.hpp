@@ -3,7 +3,10 @@
 
 #include <string>
 #include <vector>
+#include <memory>
 #include "Effect.hpp"
+
+class Game;
 
 using namespace std;
 
@@ -23,41 +26,44 @@ enum class ItemType {
     Pendant
 };
 
+/* TO DO */
+// 1. scaled getEffects()
+// 2. cctor, assignment operator
+// 3. constructor exception
+
 class Item {
     protected:
         const string id;
-        const string name;
+        string name;
         Rarity rarity;
         int baseStat;
         int basePrice;
-        vector<Effect> effects;
+        vector<shared_ptr<Effect>> effects;
     public:
-        Item(string _id, string _name, int _baseStat, int basePrice);
-        // TO DO: cctor, assignment operator
+        Item(string _id);
         virtual ~Item();
         virtual ItemType getType() const = 0;
         void setRarity(Rarity _rarity);
-        void setEffect(const Effect effect);
         int getStat() const; // get scaled stat based on rarity
         int getPrice() const; // get scaled price based on rarity
-        vector<Effect> getEffects() const;
+        vector<shared_ptr<Effect>>& getEffects() const;
 };
 
 class Weapon : public Item {
     public:
-        Weapon(string _id, string  _name, int _baseStat, int _basePrice);
+        Weapon(string _id);
         ItemType getType() const;
 };
 
 class Potion : public Item {
     public:
-        Potion(string _id, string  _name, int _baseStat, int _basePrice);
+        Potion(string _id);
         ItemType getType() const;
 }; 
 
 class Pendant : public Item {
     public:
-        Pendant(string _id, string  _name, int _baseStat, int _basePrice);
+        Pendant(string _id);
         ItemType getType() const;
 };
 
@@ -65,9 +71,10 @@ class Armor : public Item {
     private:
         string armorType;
     public:
-        Armor(string _id, string  _name, int _baseStat, int _basePrice);
+        Armor(string _id);
         ItemType getType() const;
         void setArmorType(string& _armorType);
+        string getArmorType();
 };
 
 #endif // !ITEM_HPP
