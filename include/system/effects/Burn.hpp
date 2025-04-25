@@ -4,7 +4,6 @@
 #include "../Effect.hpp"
 #include <string>
 #include <iostream>
-using namespace std;
 
 class Unit;
 
@@ -13,9 +12,9 @@ public:
     Burn();
     ~Burn();
     //Ngasih effect di suatu unit
-    void apply(Unit *unit) override;
+    void apply(Unit *unit, Unit *other = nullptr) = 0;
     //Menghilangkan effect di suatu unit
-    void remove(Unit *unit) override;
+    void remove(Unit *unit, Unit *other = nullptr) override;
 };
 
 #endif

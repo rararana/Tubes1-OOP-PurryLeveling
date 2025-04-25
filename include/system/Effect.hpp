@@ -32,9 +32,11 @@ public:
     int getRemainingDuration() const;
 
     //Ngasih effect di suatu unit
-    virtual void apply(Unit *unit) = 0;
+    //Saat hanya menggunakan satu param, definisi unit sesuai dengan kamus effect
+    //Saat menggunakan dua param, unit adalah self dan other adalah enemy
+    virtual void apply(Unit *unit, Unit *other = nullptr) = 0;
     //Menghilangkan effect di suatu unit
-    virtual void remove(Unit *unit) = 0;
+    virtual void remove(Unit *unit, Unit *other = nullptr) = 0;
 };
 
 #endif

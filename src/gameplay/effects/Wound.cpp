@@ -3,19 +3,18 @@
 #include <iostream>
 #include <string>
 #include <vector>
-using namespace std;
 
 Wound::Wound(): Effect("Wound", "A deep injury that prevents natural recovery. Health regeneration is completely halted.", 3){}
 
 Wound::~Wound(){}
 
 //Ngasih effect di suatu unit
-void Wound::apply(Unit *unit){
+void Wound::apply(Unit *unit, Unit *other = nullptr){
     healthRegenDiff = unit->getHealthRegen(); 
     unit->setHealthRegen(0);
 }
 
 //Menghilangkan effect di suatu unit
-void Wound::remove(Unit *unit){ 
+void Wound::remove(Unit *unit, Unit *other = nullptr){ 
     unit->setHealthRegen(unit->getHealthRegen()+healthRegenDiff);
 }

@@ -4,7 +4,6 @@
 #include "../Effect.hpp"
 #include <string>
 #include <iostream>
-using namespace std;
 
 class Unit;
 class Character;
@@ -16,9 +15,9 @@ public:
     Strike();
     ~Strike();
     //Ngasih effect di suatu unit
-    void apply(Unit *unit) override;
+    void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit
-    void remove(Unit *unit) override;
+    void remove(Unit *unit, Unit *other = nullptr) override;
 };
 
 #endif
