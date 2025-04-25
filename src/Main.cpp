@@ -4,10 +4,8 @@
 using namespace std; 
 
 int main(){ 
-    Game game;
-
-    game.init();
-    game.home();
+    
+    Game::init();
 
     return 0; 
 }
