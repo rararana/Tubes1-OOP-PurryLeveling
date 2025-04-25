@@ -28,7 +28,7 @@ enum class ItemType {
 
 /* TO DO */
 // 1. scaled getEffects()
-// 2. cctor, assignment operator
+// 2. cctor, assignment operator, destructor
 // 3. constructor exception
 
 class Item {
@@ -41,7 +41,6 @@ class Item {
         vector<shared_ptr<Effect>> effects;
     public:
         Item(string _id);
-        virtual ~Item();
         virtual ItemType getType() const = 0;
         void setRarity(Rarity _rarity);
         int getStat() const; // get scaled stat based on rarity
