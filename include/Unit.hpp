@@ -25,25 +25,25 @@ class Effect;
 
 class Unit {
     protected:
-        string name;
-        float currentHealth;
-        float maxHealth;
-        float healthRegen;
-        float currentMana;
-        float maxMana;
-        float manaRegen;
-        float attackDamage;
-        vector<string> skills; // temp, nanti vector of Skill
-        vector<string> activeEffects; // temp, nanti vector of Effect
+        std::string name;
+        int currentHealth;
+        int maxHealth;
+        int healthRegen;
+        int currentMana;
+        int maxMana;
+        int manaRegen;
+        int attackDamage;
+        std::vector<std::string> skills; // temp, nanti vector of Skill
+        std::vector<std::string> activeEffects; // temp, nanti vector of Effect
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
-        vector<string> skillPaths; // temp, nanti vector of SkillPath
+        std::vector<std::string> skillPaths; // temp, nanti vector of SkillPath
 
     public:
         // default constructor
-        Unit(string name);
+        Unit(std::string name);
 
         // user-defined constructor
-        Unit(string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
+        Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
         
         // copy constructor
         Unit(const Unit& other);
@@ -55,12 +55,13 @@ class Unit {
         virtual ~Unit();
 
         // getters
-        string getName() const;
+        std::string getName() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
         int getHealthRegen() const;
         int getCurrentMana() const;
         int getMaxMana() const;
+        int getHealthRegen() const;
         int getManaRegen() const;
         int getAttackDamage() const;
         int getStrength() const;
@@ -68,9 +69,10 @@ class Unit {
         int getAgility() const;
 
         // setters
-        void setName(string name);
+        void setName(std::string name);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
+        void setManaRegen(int manaRegen);
         void setHealthRegen(int healthRegen);
         void setCurrentMana(int currentMana);
         void setMaxMana(int maxMana);
@@ -81,16 +83,16 @@ class Unit {
         void setAgility(int agility);
 
         // other methods
-        virtual void attack(Unit& target) = 0; // pure virtual
+        virtual void attack(Unit& target); 
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        void useSkill(Skill* skill, Unit& target);
-        void addSkill(string skill);
-        void removeSkill(string skill);
-        void addSkillPath(string skillPath);
-        void addEffect(string effect);
-        void removeEffect(string effect);
+        virtual void useSkill(Skill* skill, Unit& target);
+        void addSkill(std::string skill);
+        void removeSkill(std::string skill);
+        void addSkillPath(std::string skillPath);
+        void addEffect(std::string effect);
+        void removeEffect(std::string effect);
         virtual void reset();
 };  
 #endif // UNIT_HPP

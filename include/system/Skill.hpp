@@ -4,8 +4,9 @@
 #include <string>
 #include <iostream>
 #include <vector>
-#include "../include/system/Effect.hpp"
 using namespace std;
+
+class Effect;
 
 class Skill {
 private:

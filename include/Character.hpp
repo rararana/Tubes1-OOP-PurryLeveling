@@ -1,11 +1,6 @@
-#ifndef CHARCTER_HPP
-#define CHARCTER_HPP
-#include <iostream>
-#include <string>
-#include <vector>
-#include <algorithm>
+#ifndef CHARACTER_HPP
+#define CHARACTER_HPP
 #include "Unit.hpp"
-using namespace std;
 
 class Character : public Unit {
     protected:
@@ -13,13 +8,13 @@ class Character : public Unit {
         int exp;
         int mastery;
         int gold;
-        vector<string> inventory; // temp, nanti vector of Item
+        std::vector<std::string> inventory; // temp, nanti vector of Item
     public:
         // default constructor
-        Character(string name);
+        Character(std::string name);
         
         // user-defined constructor
-        Character(string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
+        Character(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
         
         // copy constructor
         Character(const Character& other);
@@ -28,7 +23,7 @@ class Character : public Unit {
         Character& operator=(const Character& other);
         
         // destructor
-        ~Character();
+        virtual ~Character();
         
         // getters
         int getLevel() const;
@@ -47,7 +42,7 @@ class Character : public Unit {
         void addGold(int gold);
         void addMastery(int mastery);
         virtual void levelUp();
-        void buyItem(string item); // temp, nanti type Item
-        void sellItem(string item); // temp, nanti type Item
+        void buyItem(std::string item); // temp, nanti type Item
+        void sellItem(std::string item); // temp, nanti type Item
 };
 #endif

@@ -3,29 +3,23 @@
 
 #include <string>
 #include <iostream>
-#include "../include/Unit.hpp"
+#define MAX_BATTLE_TURN 1000
 using namespace std;
+
+class Unit;
 
 class Effect {
 private:
     const string effectName, description;
     const int duration;
     int remainingDuration;
-    const float currHealthDiff, maxHealthDiff, healthRegDiff, currManaDiff, //Perubahan atribut, bukan nilai baru, tapi nilai perubahannya (bisa pos/neg)
-    maxManaDiff, manaRegDiff, attDmgDiff; //Perubahan atribut, bukan nilai baru, tapi nilai perubahannya (bisa pos/neg)
-    int statsDiff[3];
-    float prevCurrHealth, prevMaxHealth, prevHealthReg, prevCurrMana, prevMaxMana, prevManaReg, prevAttDmg;
-    int prevStats[3];
+
 public:
     //User-defined constructor
-    Effect(string effectName, string description, int duration, float currHealthDiff, float maxHealthDiff, 
-        float healthRegDiff, float currManaDiff, float maxManaDiff, float manaRegDiff, float attDmgDiff, int statsDiff[3]); //set remainingDuration = duration
-
-    //Copy constructor
-    Effect(const Effect&);
+    Effect(string effectName, string description, int duration); //set remainingDuration = duration
 
     //Destructor
-    ~Effect();
+    virtual ~Effect();
     
     //Assignment operator
     Effect& operator=(const Effect&);
@@ -38,9 +32,9 @@ public:
     int getRemainingDuration() const;
 
     //Ngasih effect di suatu unit
-    void apply(Unit *unit);
+    virtual void apply(Unit *unit) = 0;
     //Menghilangkan effect di suatu unit
-    void remove(Unit *unit);
+    virtual void remove(Unit *unit) = 0;
 };
 
 #endif
