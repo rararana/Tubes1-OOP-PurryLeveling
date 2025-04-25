@@ -1,4 +1,8 @@
-EXC Excalibur Weapon S 500 Critical_Strike -
-DRA Dragon_Armor Armor A 200 Damage_Reduction Reflect -
-MNP Mana_Potion Potion C 0 Mana_Regeneration -
-PHP Phoenix_Pendant Pendant B 0 Health_Regeneration - 
+WBF BlazefangWeapon Weapon B 2 Burn Strike
+WVM VenomedgeWeapon Weapon E 3
+ASH StarplateArmor Armor S 2 Defense Reflect Heal
+ASH StarplateArmor Armor C 2 Defense
+ADS DragonskinArmor Armor D 3
+PIN IgnisPotion Potion E 7
+PFL FlowPotion Potion A 7 Heal ManaRegen
+TAS AstracorePendant C 15 Resist
