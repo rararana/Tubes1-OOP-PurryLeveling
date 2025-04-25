@@ -1,5 +1,6 @@
 #include "../include/Unit.hpp"
 #include "../include/system/Effect.hpp"
+#include "../include/system/Skill.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

@@ -2,8 +2,8 @@
 #define UNIT_HPP
 // #include "../include/system/Skill.hpp"
 // #include "../include/system/Effect.hpp"
-#include "../src/gameplay/Skill.cpp"
-#include "../src/gameplay/Effect.cpp"
+// #include "../src/gameplay/Skill.cpp"
+// #include "../src/gameplay/Effect.cpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -19,6 +19,9 @@ using namespace std;
 #define DEFAULT_STRENGTH 10
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
+
+class Skill; // forward declaration
+class Effect;
 
 class Unit {
     protected:
