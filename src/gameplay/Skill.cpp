@@ -16,7 +16,7 @@ skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damag
 }
 
 //Copy constructor
-Skill::Skill(const Skill& other): skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage), effectChance(effectChance){
+Skill::Skill(const Skill& other): skillName(other.skillName), manaCost(other.manaCost), masteryCost(other.masteryCost), damage(other.damage), effectChance(other.effectChance){
     this->effectChance = other.effectChance;
     this->effects = other.effects;
 }
