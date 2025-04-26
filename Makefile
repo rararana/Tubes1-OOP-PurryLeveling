@@ -2,7 +2,7 @@
 
 # Compiler settings
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -I include
+CXXFLAGS = -Wall -Wextra -std=c++17 -I include -I include/core -I include/gameplay -I include/system -I include/utils
 
 # Directories
 SRC_DIR = src
@@ -15,7 +15,7 @@ INCLUDE_DIR = include
 TARGET = $(BIN_DIR)/game
 
 # Source files
-SRCS = $(wildcard $(SRC_DIR)/*.cpp)
+SRCS = $(shell find $(SRC_DIR) -name '*.cpp')
 OBJS = $(patsubst $(SRC_DIR)/%.cpp, $(OBJ_DIR)/%.o, $(SRCS))
 
 # Main targets
@@ -31,6 +31,7 @@ $(TARGET): $(OBJS)
 
 # Compile source files into object files
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
+	@mkdir -p $(dir $@)
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
 
 # Run the game

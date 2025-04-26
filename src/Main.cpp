@@ -1,6 +1,11 @@
-#include <iostream> 
+#include <iostream>
+#include "Game.hpp"
+
 using namespace std; 
+
 int main(){ 
-    cout << "does this work" << endl; 
+    
+    Game::init();
+
     return 0; 
 }
