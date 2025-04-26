@@ -1,15 +1,12 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
-// #include "../include/system/Skill.hpp"
-// #include "../include/system/Effect.hpp"
-// #include "../src/gameplay/Skill.cpp"
-// #include "../src/gameplay/Effect.cpp"
+
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
-#include <random>
-using namespace std;
+#include "../../include/system/Skill.hpp"
+#include "../../include/system/Effect.hpp"
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100
@@ -26,6 +23,7 @@ class Effect;
 class Unit {
     protected:
         std::string name;
+        int level;
         int currentHealth;
         int maxHealth;
         int healthRegen;
@@ -33,7 +31,6 @@ class Unit {
         int maxMana;
         int manaRegen;
         int attackDamage;
-        int level;
         std::vector<std::string> skills; // temp, nanti vector of Skill
         std::vector<std::string> activeEffects; // temp, nanti vector of Effect
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
@@ -44,8 +41,8 @@ class Unit {
         Unit(std::string name);
 
         // user-defined constructor
-        Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
-        
+        Unit(std::string name, int level, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
+  
         // copy constructor
         Unit(const Unit& other);
         
@@ -57,6 +54,7 @@ class Unit {
 
         // getters
         std::string getName() const;
+        int getLevel() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
         int getCurrentMana() const;
@@ -70,17 +68,17 @@ class Unit {
 
         // setters
         void setName(std::string name);
+        void setLevel(int level);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
+        void setManaRegen(int manaRegen);
         void setHealthRegen(int healthRegen);
         void setCurrentMana(int currentMana);
         void setMaxMana(int maxMana);
-        void setManaRegen(int manaRegen);
         void setAttackDamage(int attackDamage);
         void setStrength(int strength);
         void setIntelligence(int intelligence);
         void setAgility(int agility);
-        void setLevel(int level);
 
         // other methods
         virtual void attack(Unit& target); 
