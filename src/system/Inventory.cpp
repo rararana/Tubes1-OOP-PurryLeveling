@@ -1,0 +1,167 @@
+#include "Inventory.hpp"
+#include <iomanip>
+#include "Game.hpp"
+
+using namespace std;
+
+Inventory::Inventory() {
+    backpack = vector<vector<BackpackSlot>>(BACKPACK_ROWS, vector<BackpackSlot>(BACKPACK_COLS, {nullptr, 0}));
+}
+
+// Getter and Setter Inventory
+bool Inventory::hasItem(const BackpackSlot& slot) const {
+    return slot.first != nullptr;
+}
+string Inventory::getItemId(const BackpackSlot& slot) const {
+    return slot.first ? slot.first->getId() : "";
+}
+string Inventory::getItemName(const BackpackSlot& slot) const {
+    return slot.first ? slot.first->getName() : "";
+}
+int Inventory::getItemCount(const BackpackSlot& slot) const {
+    return slot.second;
+}
+
+bool Inventory::addItem(shared_ptr<Item> item) {
+    int count = 1;
+    bool spaceAvailable = false;
+
+    // Try to stack first
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            auto& slot = backpack[i][j];
+            if (slot.first && slot.first->getId() == item->getId() && slot.second < MAX_STACK) { // whole ->getId() masih bermasalah huhuhu
+                int space = MAX_STACK - slot.second;
+                int add = min(space, count);
+                slot.second += add;
+                count -= add;
+                if (count == 0) return true;
+            }
+        }
+    }
+
+    // Add to empty slot
+    for (int i = 0; i < BACKPACK_ROWS && count > 0; ++i) {
+        for (int j = 0; j < BACKPACK_COLS && count > 0; ++j) {
+            auto& slot = backpack[i][j];
+            if (!slot.first) {
+                slot.first = item;
+                int add = min(MAX_STACK, count);
+                slot.second = add;
+                count -= add;
+                spaceAvailable = true;
+            }
+        }
+    }
+
+    if (!spaceAvailable) throw InventoryFullException();
+    return count == 0;
+}
+
+void Inventory::useItem(const string& itemId) {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            auto& slot = backpack[i][j];
+            if (slot.first && slot.first->getId() == itemId) {
+                // Assume using item just decreases the count
+                --slot.second;
+                if (slot.second <= 0) {
+                    slot.first = nullptr;
+                    slot.second = 0;
+                }
+                cout << "Item " << itemId << " used.\n";
+                return;
+            }
+        }
+    }
+    throw ItemNotFoundException();
+}
+
+void Inventory::printBackpack() const {
+    cout << "> BACKPACK\n";
+    cout << "===================[ Penyimpanan ]====================" << endl;
+    cout << "    ";
+    for (char col = 'A'; col < 'A' + BACKPACK_COLS; ++col)
+        cout << col << "     ";
+    cout << endl;
+
+    int emptySlot = 0;
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        cout << setw(2) << setfill('0') << (i + 1) << " | ";
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first)
+                cout << slot.first->getId() << " (" << setw(2) << slot.second << ") | ";
+            else {
+                cout << "         | ";
+                ++emptySlot;
+            }
+        }
+        cout << endl;
+    }
+    cout << "Total slot kosong: " << emptySlot << endl;
+}
+
+void Inventory::printEquipped() const {
+    cout << "> EQUIPPED ITEM\n";
+    cout << "===================[ Equipped Item ]====================" << endl;
+    cout << "Weapon : " << (equippedWeapon ? equippedWeapon->getName() : "-") << endl;
+    cout << "Armor (Kepala) : " << (equippedArmorHead ? equippedArmorHead->getName() : "-") << endl;
+    cout << "Armor (Badan)  : " << (equippedArmorBody ? equippedArmorBody->getName() : "-") << endl;
+    cout << "Armor (Kaki)   : " << (equippedArmorLegs ? equippedArmorLegs->getName() : "-") << endl;
+    cout << "Pendant        : " << (equippedPendant ? equippedPendant->getName() : "-") << endl;
+}
+
+void Inventory::equipWeapon(shared_ptr<Weapon> weapon) {
+    equippedWeapon = weapon;
+}
+
+void Inventory::equipArmor(shared_ptr<Armor> armor) {
+    string type = armor->getArmorType();
+    if (type == "Head")
+        equippedArmorHead = armor;
+    else if (type == "Body")
+        equippedArmorBody = armor;
+    else if (type == "Legs")
+        equippedArmorLegs = armor;
+}
+
+void Inventory::equipPendant(shared_ptr<Pendant> pendant) {
+    equippedPendant = pendant;
+}
+
+// Operator Overloading: tambah item ke Inventory
+Inventory& Inventory::operator+(const shared_ptr<Item>& item) {
+    this->addItem(item);
+    return *this;
+}
+
+// Operator Overloading: membandingkan 2 Inventory
+bool Inventory::operator==(const Inventory& other) const {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            if (backpack[i][j].first && other.backpack[i][j].first) {
+                if (backpack[i][j].first->getId() != other.backpack[i][j].first->getId() ||
+                    backpack[i][j].second != other.backpack[i][j].second)
+                    return false;
+            }
+            else if (backpack[i][j].first || other.backpack[i][j].first) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+// Template Generic untuk mencari item
+template<typename T>
+T Inventory::findItem(const std::string& id) const {
+    for (const auto& row : backpack) {
+        for (const auto& slot : row) {
+            if (slot.first && slot.first->getId() == id) {
+                return std::dynamic_pointer_cast<T::element_type>(slot.first);
+            }
+        }
+    }
+    throw ItemNotFoundException();
+}

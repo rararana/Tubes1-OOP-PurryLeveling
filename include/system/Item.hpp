@@ -1,35 +1,27 @@
 #ifndef ITEM_HPP
 #define ITEM_HPP
 
-#include <string>
 #include <vector>
+#include <string>
 #include <memory>
 #include "Effect.hpp"
 
-class Game;
-
 using namespace std;
 
-enum class Rarity {
-    Common,
-    Uncommon,
-    Rare,
-    Epic,
-    Legendary,
-    Mythic
+enum class ItemType { 
+    Armor, 
+    Weapon, 
+    Potion, 
+    Pendant 
 };
-
-enum class ItemType {
-    Weapon,
-    Armor,
-    Potion,
-    Pendant
+enum class Rarity { 
+    Common, 
+    Uncommon, 
+    Rare, 
+    Epic, 
+    Legendary, 
+    Mythic 
 };
-
-/* TO DO */
-// 1. scaled getEffects()
-// 2. cctor, assignment operator, destructor
-// 3. constructor exception
 
 class Item {
     protected:
@@ -47,34 +39,42 @@ class Item {
         int getPrice() const; // get scaled price based on rarity
         vector<shared_ptr<Effect>>& getEffects() const;
         static shared_ptr<Item> createItem(const string& id);
+        static string getId(const string& itemName);
+        string getName() const;
+        Rarity getRarity() const { return rarity; }
+        // Operator Overloading untuk ==
+        bool operator==(const Item& other) const {
+            return id == other.id; // Item dianggap sama kalau id sama
+        }
 };
 
+// Turunan Item
 class Weapon : public Item {
-    public:
-        Weapon(string _id);
-        ItemType getType() const;
+public:
+    Weapon(string _id);
+    ItemType getType() const override;
 };
 
 class Potion : public Item {
-    public:
-        Potion(string _id);
-        ItemType getType() const;
-}; 
+public:
+    Potion(string _id);
+    ItemType getType() const override;
+};
 
 class Pendant : public Item {
-    public:
-        Pendant(string _id);
-        ItemType getType() const;
+public:
+    Pendant(string _id);
+    ItemType getType() const override;
 };
 
 class Armor : public Item {
-    private:
-        string armorType;
-    public:
-        Armor(string _id);
-        ItemType getType() const;
-        void setArmorType(string& _armorType);
-        string getArmorType();
+private:
+    string armorType;
+public:
+    Armor(string _id);
+    ItemType getType() const override;
+    void setArmorType(string& _armorType);
+    string getArmorType();
 };
 
 #endif // !ITEM_HPP

@@ -91,6 +91,22 @@ int Item::getPrice() const {
     return basePrice * rarityPriceFactor(rarity);
 }
 
+// ini tambahan
+
+string Item::getId(const string& itemName) {
+    auto& itemMap = Game::getItemsConfig();
+    for (const auto& [id, info] : itemMap) {
+        if (info.getName() == itemName) {
+            return id;
+        }
+    }
+    return "";
+}
+
+string Item::getName() const {
+    return name;
+}
+
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}
