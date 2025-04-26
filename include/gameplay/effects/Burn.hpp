@@ -7,12 +7,12 @@
 
 class Unit;
 
-class Burn: public Effect{
+class Drain: public Effect{
 public:
-    Burn();
-    ~Burn();
+    Drain();
+    ~Drain();
     //Ngasih effect di suatu unit
-    void apply(Unit *unit, Unit *other = nullptr) = 0;
+    void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit
     void remove(Unit *unit, Unit *other = nullptr) override;
 };

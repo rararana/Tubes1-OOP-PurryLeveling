@@ -2,6 +2,23 @@
 #include "Item.hpp"
 #include "SaveLoad.hpp"
 #include "Character.hpp"
+#include "Skill.hpp"
+#include "Effect.hpp"
+
+//INCLUDE EFFECT
+#include "Speed.hpp"
+#include "Burn.hpp"
+#include "Daze.hpp"
+#include "Weak.hpp"
+#include "Poison.hpp"
+#include "Wound.hpp"
+#include "Bleed.hpp"
+#include "Rage.hpp"
+#include "Infuse.hpp"
+#include "Brittle.hpp"
+#include "Absorb.hpp"
+#include "Enchant.hpp"
+#include "Drain.hpp"
 
 #include <iostream>
 #include <string>
@@ -24,6 +41,52 @@ map<string, ShopConfig> &Game::getShopConfig() {
 }
 
 void Game::init() {
+    //SKILLS INITIALIZATION
+    skillsConfig["Slash"] = Skill("Slash", 0, 0, 5);
+    skillsConfig["Quick Slash"] = Skill("Quick Slash", 0, 1, 5);
+    skillsConfig["Power Strike"] = Skill("Power Strike", 0, 3, 11);
+    skillsConfig["Crushing Blow"] = Skill("Crushing Blow", 0, 5, 15);
+    skillsConfig["Fireball"] = Skill("Fireball", 10, 0, 5);
+    skillsConfig["Firestorm"] = Skill("Firestorm", 35, 2, 10);
+    skillsConfig["Exploding Fireball"] = Skill("Exploding Fireball", 15, 1, 7);
+    skillsConfig["Ember Shackles"] = Skill("Ember Shackles", 20, 3, 9);
+    skillsConfig["Stab"] = Skill("Stab", 0, 0, 5);
+    skillsConfig["Poisoned Blade"] = Skill("Poisoned Blade", 0, 1, 6);
+    skillsConfig["Lingering Venom"] = Skill("Lingering Venom", 0, 4, 10);
+    skillsConfig["Hemorrhage"] = Skill("Hemorrhage", 0, 2, 9);
+    skillsConfig["Profane Touch"] = Skill("Profane Touch", 10, 0, 3);
+    skillsConfig["Nerve Hex"] = Skill("Nerve Hex", 15, 2, 0);
+    skillsConfig["Overload Pulse"] = Skill("Overload Pulse", 15, 3, 6);
+    skillsConfig["Blood Surge"] = Skill("Blood Surge", 15, 3, 6);
+    skillsConfig["Heavy Swing"] = Skill("Heavy Swing", 0, 0, 5);
+    skillsConfig["Axe Slam"] = Skill("Axe Slam", 0, 2, 8);
+    skillsConfig["Earth Break"] = Skill("Earth Break", 0, 4, 11);
+    skillsConfig["Groundbreaker"] = Skill("Groundbreaker", 0, 3, 9);
+    
+    skillsConfig["Acidic Corrosion"] = Skill("Acidic Corrosion", 0, 0, 7);
+    skillsConfig["Bone Shard"] = Skill("Bone Shard", 0, 0, 6);
+    skillsConfig["Withering Touch"] = Skill("Withering Touch", 0, 0, 10);
+    
+    skillsConfig["Power Strike"] = Skill("Quick Slash", 0, 3, 11);
+    skillsConfig["Power Strike"] = Skill("Quick Slash", 0, 3, 11);
+
+    //ADD EFFECT
+    skillsConfig["Quick Slash"].addEffect(new Speed(), 0.7);
+    skillsConfig["Firestorm"].addEffect(new Burn(), 0.5);
+    skillsConfig["Exploding Fireball"].addEffect(new Burn(), 0.2);
+    skillsConfig["Poisoned Blade"].addEffect(new Poison(), 0.3);
+    skillsConfig["Lingering Venom"].addEffect(new Wound(), 0.6);
+    skillsConfig["Hemorrhage"].addEffect(new Bleed(), 0.3);
+    skillsConfig["Profane Touch"].addEffect(new Bleed(), 0.5);
+    skillsConfig["Nerve Hex"].addEffect(new Weak(), 1);
+    skillsConfig["Earth Break"].addEffect(new Daze(), 0.2);
+    skillsConfig["Groundbreaker"].addEffect(new Daze(), 0.3);
+    skillsConfig["Acidic Corrosion"].addEffect(new Infuse(), 1);
+    skillsConfig["Withering Touch"].addEffect(new Enchant(), 1);
+    skillsConfig["Withering Touch"].addEffect(new Drain(), 1);
+
+
+
     cout << "Welcome to Purry Levelling!" << endl;
 
     int choice;
