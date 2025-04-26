@@ -2,6 +2,10 @@
 #include <vector>
 #include <string>
 #include "Dungeon.hpp"
+#include "Game.hpp"
+#include "Mob.hpp"
+#include "Character.hpp"
+#include "Unit.hpp"
 #include <random>
 
 using namespace std;
@@ -108,4 +112,74 @@ Dungeon::Dungeon(string r) : rank(r){
 
 int Dungeon::getCost() const{
     return cost;
+}
+int Dungeon::getChamberNum() const{
+    return chamberNum;
+}
+vector<Chamber> Dungeon::getChambers() const {
+    return chambers;
+}
+
+bool isCleared(){
+    for (auto chamber : chambers){
+        if (!chamber.isCleared()){
+            return false;
+        }
+    }
+    return true;
+}
+
+void Dungeon::showStats() {
+    cout << " [HP:" << player.getCurrentHealth()
+    << "/" << player.getMaxHealth() << endl;
+    cout << "  Mana:" << player.getCurrentMana()
+    << "/" << player.getMaxMana() << "] ";
+
+    cout << "Enemies: ";
+    for (size_t i = 0; i < chambers[chamberIdx].getMobs().size(); ++i) {
+    cout << " [" << i << "] " 
+            <<  chambers[i].getMobs().getName()
+            << " (HP " <<  chambers[i].getMobs()[i].getCurrentHealth()
+            << ") ";
+    }
+}
+
+void handleAction(int action, int chamberIdx){
+    if (action == 1){
+        Character* player = &Game::getPlayer();
+        player->attack();
+        cout << "Select target's index: ";
+        int idx; 
+        cin >> idx;
+        if (idx < chambers[chamberIdx].getMobs().size()) {
+            int dmg = player.getAttackDamage();
+            Mob m = chambers[chamberIdx].getMobs()[idx];
+            m.takeDamage(dmg);
+            cout << "You hit " <<  m.getName() << " for " << dmg << " dmg. ";
+            if (m.getCurrentHealth() <= 0) {
+                cout <<  m.getName() << " died. ";
+                m.dropLoot();
+                chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
+            }
+        }
+    } else if (action == 2) { // item
+        // if (player.getInventory().empty()) {
+        //     cout << "No items! ";
+        // } else {
+        //     string it = player.getInventory().back();
+        //     player.useItem(it);
+        //     cout << "Used item: " << it << " ";
+        // }
+    }
+    else if (action == 3) { // skills
+        // if (player.getSkills().empty()) {
+        //     cout << "No skills! ";
+        // } else {
+        //     string sk = player.getSkills().front();
+        //     cout << "Using skill " << sk << " ";
+        // }
+    }
+    else if (action == 4) { //fled
+        chambers[chamberIdx].setPenalty() = 100;   
+    }
 }

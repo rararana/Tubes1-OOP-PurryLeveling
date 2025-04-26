@@ -31,6 +31,7 @@ class Chamber {
         pair<int, int> getReward() const;
         void addPenalty(int p);
         int getPenalty() const;
+        bool Chamber::isCleared() const;
         vector<Mob> getMobs() const;
 
 };

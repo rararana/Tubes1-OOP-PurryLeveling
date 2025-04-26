@@ -10,7 +10,7 @@ using namespace std;
 
 
 class Dungeon {
-    protected:
+    private:
         string rank;
         int minLevel;
         int mobMinLevel;
@@ -25,6 +25,12 @@ class Dungeon {
     public:
         Dungeon(string rank);
         int getCost() const; // return bdskn rank
+        int getChamberNum() const;
+        vector<Chamber> getChambers() const;
+        void showStats(); 
+        bool isFinished();
+        void handleAction(int action, int chamberIdx)
+
 };
 
 #endif DUNGEON_HPP

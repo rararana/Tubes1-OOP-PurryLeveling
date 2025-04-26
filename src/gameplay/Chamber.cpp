@@ -28,24 +28,24 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     this->chamberReward.first = 0;
     this->chamberReward.second = 0;
     this->mobNum = mobNum;
-    // if(bossRoom){
-    //      for (int i = 0; i < mobNum//2; i++){
-        //     BossMob m; ada levelnya, buat sesuai level mob aja either min or max blm tau
-        //     mobList.push_back(m);
-        //     cout << "membuat Bossmob level" << bossLevel << endl;
-    //      }
-    // } else {
-    //     random_device rd;
-        // mt19937 gen(rd());
-        // uniform_int_distribution<> distrib(mobMinLevel, mobMaxLevel);
-        // for (int i = 0; i < mobNum; i++){
-        //     int randomLevel = distrib(gen);
-        //     // ctor mob level sekian, masukin ke mobList
-        //     cout << "membuat Mob level" << randomLevel << endl;
-        //     // addReward() sesuai stat mob
-        //     // add penalty sesuai stat mob
-        // }
-    // }
+    if(bossRoom){
+         for (int i = 0; i < (int) mobNum/2; i++){
+            BossMob m("Slime", 1, 1.0); 
+            mobList.push_back(m);
+            cout << "membuat Bossmob level" << bossLevel << endl;
+         }
+    } else {
+        random_device rd;
+        mt19937 gen(rd());
+        uniform_int_distribution<> distrib(mobMinLevel, mobMaxLevel);
+        for (int i = 0; i < mobNum; i++){
+            int randomLevel = distrib(gen);
+            // ctor mob level sekian, masukin ke mobList
+            cout << "membuat Mob level" << randomLevel << endl;
+            // addReward() sesuai stat mob
+            // add penalty sesuai stat mob
+        }
+    }
 }
 
 int Chamber::initializeMobs(){
@@ -80,7 +80,7 @@ int Chamber::getPenalty() const {
 
 bool Chamber::isCleared() const {
     if (mobList.empty()) return true;
-    else return false
+    else return false;
 }
 
 vector<Mob> getMobs() const{
