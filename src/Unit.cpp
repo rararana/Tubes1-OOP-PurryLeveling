@@ -160,7 +160,7 @@ void Unit::useSkill(Skill& skill, Unit *target){
     vector<Effect*> effectList = skill.getEffects();
     vector<float> effectChanceList = skill.getEffectChance();
     int effectCount = skill.getEffectCount();
-    cout << "INI EFFECT COUNT " << effectCount << endl;
+    //cout << "INI EFFECT COUNT " << effectCount << endl;
     for(int i=0; i<effectCount; i++){
         if(rng.roll(effectChanceList[i])){
             cout << effectList[i]->getEffectName() << " effect is now active." << endl;
