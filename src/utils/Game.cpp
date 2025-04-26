@@ -9,17 +9,17 @@
 using namespace std;
 
 map<string, Skill> Game::skillsConfig; // key = name
-map<string, ItemInfo> Game::itemsConfig; // key = id, value = props
-map<string, ShopInfo> Game::shopConfig; // key = itemName
+map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
+map<string, ShopConfig> Game::shopConfig; // key = itemName
 // Character* player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
 }
-map<string, ItemInfo> &Game::getItemsConfig() {
+map<string, ItemsConfig> &Game::getItemsConfig() {
     return itemsConfig;
 }
-map<string, ShopInfo> &Game::getShopConfig() {
+map<string, ShopConfig> &Game::getShopConfig() {
     return shopConfig;
 }
 
@@ -34,18 +34,18 @@ void Game::init() {
 
         SaveLoad::loadGame(choice);
 
+        // (for debug)
         for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
-            ItemInfo info = it->second;
-            cout << it->first << " - " << info.name << " " << info.baseStat << " ";
-            for (auto eff : info.effectsName) {
+            ItemsConfig& info = it->second;
+            cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
+            for (auto eff : info.getEffectName()) {
                 cout << eff << ", ";
             }
             cout << endl;
         }
-
         for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
-            ShopInfo info = it->second;
-            cout << it->first << " - " << info.price << " " << info.stock << endl;
+            ShopConfig& info = it->second;
+            cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
         }
 
         if (choice == 1) {
