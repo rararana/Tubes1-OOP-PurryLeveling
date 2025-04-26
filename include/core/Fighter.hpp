@@ -30,8 +30,7 @@ class Fighter : public Character {
         
         // other methods
         void takeDamage(int damage) override;
-        void useSkill(std::string skillName, Character& target) ;
+        void useSkill(Skill skill, Character* target) ;
         void levelUp() override;
-        void reset() override;
 };
 #endif

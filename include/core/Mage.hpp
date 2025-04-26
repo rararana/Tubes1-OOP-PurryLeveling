@@ -5,6 +5,7 @@
 class Mage : public Character {
     protected:
         int extraMana;
+        int magicDamage;
     public:
         // default constructor
         Mage(std::string name);
@@ -23,15 +24,16 @@ class Mage : public Character {
         ~Mage();
         
         // getters
-        int extraMana() const;
+        int getExtraMana() const;
+        int getMagicDamage() const;
         
         // setters
         void setExtraMana(int extra);
+        void setMagicDamage(int extraDamage);
         
         // other methods
         void attack(Unit& target) override;
-        void useSkill(std::string skillName, Character& target);
+        void useSkill(Skill skill, Character* target);
         void levelUp() override;
-        void reset() override;
 };
 #endif

@@ -79,10 +79,10 @@ class Unit {
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(std::string skill, Unit& target);
-        void addSkill(std::string skill);
-        void removeSkill(std::string skill);
-        void addSkillPath(std::string skillPath);
+        virtual void useSkill(Skill skill, Character* target) = 0; // pure virtual function
+        void addSkill(Skill skill);
+        void removeSkill(Skill skill);
+        void addSkillPath(SkillPath skillPath);
         void addEffect(std::string effect);
         void removeEffect(std::string effect);
         virtual void reset();

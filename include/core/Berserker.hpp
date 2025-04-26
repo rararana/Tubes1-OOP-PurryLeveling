@@ -31,7 +31,7 @@ class Berserker : public Character {
         
         // other methods
         void attack(Unit& target) override;
-        void useSkill(std::string skillName, Character& target);
+        void useSkill(Skill skill, Character* target);
         void levelUp() override;
         void reset() override;
 };

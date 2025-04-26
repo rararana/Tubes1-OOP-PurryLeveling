@@ -1,7 +1,8 @@
-#include "../include/Unit.hpp"
+#include "../../include/core/Unit.hpp"
 // attack hp segede 5 remeh, 10 mid
-// nambah multiplier around 0.5 (pembulatan)
+// nambah multiplier 0.2 
 // stats awal semua 5
+// multiplier default 1.5
 // mana regen 5, health regen 5
 // max health 100, max mana 100
 // level up stat + 3, kalo speciality + 2 lagi

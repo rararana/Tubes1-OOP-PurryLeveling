@@ -36,6 +36,7 @@ class Character : public Unit {
         void setGold(int gold);
         
         // other methods
+        void useSkill(Skill skill, Character* target); 
         void addExp(int exp);
         void addGold(int gold);
         void addMastery(int mastery);

@@ -1,4 +1,4 @@
-#include "../include/Character.hpp"
+#include "../../include/core/Character.hpp"
 
 // default constructor
 Character::Character(std::string name) : Unit(name), exp(0), mastery(0), gold(0) {}
@@ -48,6 +48,9 @@ void Character::setGold(int gold){
 }
 
 // other methods
+void Character::useSkill(std::string skillName, Character& target){
+    // temp, nanti cari nama Skill di vector of Skill
+}
 void Character::addExp(int exp){
     this->exp += exp;
     if (this->exp >= 100) { // assuming 100 exp to level up
@@ -63,6 +66,9 @@ void Character::addMastery(int mastery){
 }
 void Character::levelUp(){
     setLevel(getLevel() + 1);
+    setAgility(getAgility() + 3);
+    setStrength(getStrength() + 3);
+    setIntelligence(getIntelligence() + 3); 
     std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
 void Character::buyItem(std::string item){ // temp, nanti type Item
