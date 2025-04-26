@@ -71,11 +71,8 @@ Dungeon::Dungeon(string r) : rank(r){
         mobMinLevel  = 0;
         mobMaxLevel  = 999;  // or any upper bound you like
     }
-    else {
-        throw std::invalid_argument("Unknown dungeon rank: " + rank);
-    }
 }
 
-    int Dungeon::getCost() const{
+int Dungeon::getCost() const{
     return cost;
 }

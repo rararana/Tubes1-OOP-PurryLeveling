@@ -16,7 +16,7 @@ using namespace std;
     //     int mobMinLevel;
     //     int mobMaxLevel;
 
-Chamber::Chamber(bool bossRoom, double scalingFactor, int min, int max){
+Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max){
     this->bossRoom = bossRoom;
     this->cleared = false;
     this->scalingFactor = scalingFactor;

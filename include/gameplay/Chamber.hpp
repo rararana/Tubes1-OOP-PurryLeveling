@@ -23,7 +23,7 @@ class Chamber {
         bool bossRoom;
         bool cleared;
         vector<Mob> mobList;
-        double scalingFactor;
+        float scalingFactor;
         int penalty;
         int mobMinLevel;
         int mobMaxLevel;
@@ -31,7 +31,7 @@ class Chamber {
         Reward chamberReward;
 
     public:
-        Chamber(bool bossRoom, double scalingFactor, int min, int max);
+        Chamber(bool bossRoom, float scalingFactor, int min, int max);
         int startBattle(); //0 klo menang, 1 kalau  kalah, 2 kalau kabur
         void setReward(int exp, int gold); 
         Reward getReward() const;

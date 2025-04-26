@@ -18,7 +18,6 @@ class ActiveDungeon : Dungeon {
     public:
         ActiveDungeon(string rank);
         void start();
-        void nextChamber();
         void result();
 };
 

@@ -17,7 +17,7 @@ class Dungeon {
         int cost;
         int chamberNum;
         // int mobNum;
-        int scalingFactor;
+        float scalingFactor;
     public:
         Dungeon(string rank);
         int getCost() const; // return bdskn rank
