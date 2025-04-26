@@ -4,6 +4,7 @@
 #include <string>
 #include "Unit.hpp"
 #include "Skill.hpp"
+#include "Item.hpp"
 
 using namespace std;
 
@@ -19,17 +20,23 @@ using namespace std;
 class BasicMob : public Unit {
     private:
         const int healValue;
+        shared_ptr<Item> itemLoot = nullptr;
+        float lootChance = 0.0;
 
     public:
-        BasicMob(string _name, int level, int scalingFactor);
-        void setHealValue(int _heal);
+        BasicMob(int id, int level, int scalingFactor);
+        shared_ptr<Item> dropLoot();
 };
 
 class BossMob : public Unit {
     private:
         const int healValue;
+        shared_ptr<Item> itemLoot = nullptr;
+        float lootChance = 0.0;
+
     public:
-        BossMob(string _name, int level, int scalingFactor);
+        BossMob(int id, int level, int scalingFactor);
+        shared_ptr<Item> dropLoot();
 };
 
 #endif // MOB_HPP
