@@ -1,26 +1,19 @@
-#include <iostream>
-#include <string>
-#include <vector>
-#include <algorithm>
-#include "Unit.hpp"
-#include "Character.hpp"
-using namespace std;
+#include "../../include/core/Character.hpp"
 
 // default constructor
-Character::Character(string name) : Unit(name), level(0), exp(0), mastery(0), gold(0) {}
+Character::Character(std::string name) : Unit(name), exp(0), mastery(0), gold(0) {}
 
 // user-defined constructor
-Character::Character(string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility) :
-Unit(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), level(0), exp(0), mastery(0), gold(0) {}
+Character::Character(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility) :
+Unit(name, 0, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), exp(0), mastery(0), gold(0) {}
 
 // copy constructor
-Character::Character(const Character& other) : Unit(other), level(other.level), exp(other.exp), mastery(other.mastery), gold(other.gold), inventory(other.inventory) {}
+Character::Character(const Character& other) : Unit(other), exp(other.exp), mastery(other.mastery), gold(other.gold), inventory(other.inventory) {}
 
 // assignment operator
 Character& Character::operator=(const Character& other) {
     if (this != &other) {
         Unit::operator=(other);
-        level = other.level;
         exp = other.exp;
         mastery = other.mastery;
         gold = other.gold;
@@ -33,9 +26,6 @@ Character& Character::operator=(const Character& other) {
 Character::~Character() {}
 
 // getters
-int Character::getLevel() const {
-    return level;
-}
 int Character::getExp() const{
     return exp;
 }
@@ -47,9 +37,6 @@ int Character::getGold() const{
 }
 
 // setters
-void Character::setLevel(int level){
-    this->level = level;
-}
 void Character::setExp(int exp){
     this->exp = exp;
 }
@@ -61,6 +48,9 @@ void Character::setGold(int gold){
 }
 
 // other methods
+void Character::useSkill(std::string skillName, Character& target){
+    // temp, nanti cari nama Skill di vector of Skill
+}
 void Character::addExp(int exp){
     this->exp += exp;
     if (this->exp >= 100) { // assuming 100 exp to level up
@@ -75,18 +65,21 @@ void Character::addMastery(int mastery){
     this->mastery += mastery;
 }
 void Character::levelUp(){
-    level++;
-    cout << "Level up! Character " << name << " is now at level " << level << "!" << endl;
+    setLevel(getLevel() + 1);
+    setAgility(getAgility() + 3);
+    setStrength(getStrength() + 3);
+    setIntelligence(getIntelligence() + 3); 
+    std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
-void Character::buyItem(string item){ // temp, nanti type Item
+void Character::buyItem(std::string item){ // temp, nanti type Item
     if (gold >= 100) { // nanti change 100 to item.getPrice()
         inventory.push_back(item);
         gold -= 100;
     } else {
-        cout << "Not enough gold!" << endl;
+        std::cout << "Not enough gold!" << std::endl;
     }
 } 
-void Character::sellItem(string item){ // temp, nanti type Item
+void Character::sellItem(std::string item){ // temp, nanti type Item
     bool found = false;
     // find the item in the inventory, not done
     auto it = find(inventory.begin(), inventory.end(), item);
@@ -94,6 +87,6 @@ void Character::sellItem(string item){ // temp, nanti type Item
         inventory.erase(it);
         gold += 100; // nanti change 100 to item.getPrice()
     } else {
-        cout << "Item not found in inventory!" << endl;
+        std::cout << "Item not found in inventory!" << std::endl;
     }
 }

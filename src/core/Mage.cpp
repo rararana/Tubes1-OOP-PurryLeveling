@@ -1,0 +1,65 @@
+#include "../../include/core/Mage.hpp"
+// default constructor
+Mage::Mage(std::string name) : Character(name), extraMana(3), magicDamage(0) {}
+
+// user-defined constructor
+Mage::Mage(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, 
+int agility, float blockChance, int extraMana) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
+extraMana(extraMana), magicDamage(0) {}
+
+// copy constructor
+Mage::Mage(const Mage& other) : Character(other), extraMana(other.extraMana), magicDamage(other.magicDamage) {}
+
+// assignment operator
+Mage& Mage::operator=(const Mage& other) {
+    if (this != &other) {
+        Character::operator=(other);
+        extraMana = other.extraMana;
+        magicDamage = other.magicDamage;
+    }
+    return *this;
+}
+
+// destructor
+Mage::~Mage() {}
+
+// getters
+int Mage::getExtraMana() const {
+    return extraMana;
+}
+int Mage::getMagicDamage() const {
+    return magicDamage;
+}
+
+// setters
+void Mage::setExtraMana(int extra) {
+    extraMana = extra;
+}
+void Mage::setMagicDamage(int extraDamage) {
+    magicDamage = extraDamage;
+}
+
+// other methods
+void Mage::attack(Unit& target) {
+    target.takeDamage(getAttackDamage() + getMagicDamage());
+    setMagicDamage(0); 
+
+    if (getCurrentMana() + extraMana > getMaxMana()) {
+        setCurrentMana(getMaxMana());
+    } else {
+        setCurrentMana(getCurrentMana() + extraMana);
+    }
+}
+void Mage::useSkill(Skill skill, Character* target) {
+    skill.Skill::setManaCost(skill.getManaCost() - extraMana); // harusnya only ganti copy of the object, aka kurangin 1 kali aja
+    Character::useSkill(skill, target);
+    setMagicDamage(getMagicDamage() + 0.2 * getIntelligence());
+}
+void Mage::levelUp() {
+    Character::levelUp();
+    setIntelligence(getIntelligence() + 2);
+}
+void Mage::reset() {
+    Character::reset();
+    setMagicDamage(0);
+}
