@@ -77,6 +77,7 @@ void Character::levelUp(){
     setAgility(getAgility() + 3);
     setStrength(getStrength() + 3);
     setIntelligence(getIntelligence() + 3); 
+    level++;
     std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
 void Character::buyItem(std::string item){ // temp, nanti type Item

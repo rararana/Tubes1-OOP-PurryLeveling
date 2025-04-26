@@ -1,0 +1,35 @@
+#include "Item.hpp"
+
+class ItemsConfig {
+    private:
+        const string id;
+        const string name;
+        const ItemType type;
+        const Rarity rarity;
+        const int baseStat;
+        vector<string> effectsName;
+    public:
+        ItemsConfig(string _id, string _name, ItemType _type, Rarity rarity, int _baseStat);
+        void addEffect(string eff);
+        string getId() const;
+        string getName() const;
+        ItemType getType() const;
+        Rarity getRarity() const;
+        int getBaseStat() const;
+        vector<string>& getEffectName();
+        
+};
+
+class ShopConfig {
+    private:
+        const string itemName;
+        const Rarity rarity;
+        const int basePrice;
+        const int stock;
+    public:
+        ShopConfig(string _itemName, Rarity _rarity, int _basePrice, int _stock);
+        string getItemName() const;
+        Rarity getRarity() const;
+        int getBasePrice() const;
+        int getStock() const;
+};

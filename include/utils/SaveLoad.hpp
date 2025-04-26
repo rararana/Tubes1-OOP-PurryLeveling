@@ -1,0 +1,32 @@
+#ifndef SAVELOAD_HPP
+#define SAVELOAD_HPP
+
+#include <string>
+#include <filesystem>
+#include <fstream>
+#include <iostream>
+
+using namespace std;
+namespace fs = filesystem;
+
+/* TO DO */
+// 1. save files
+// 2. save game
+
+class SaveLoad {
+    private:
+        static string folderPath;
+
+        static void loadItemsConfig(const string& filePath);
+        static void loadShopConfig(const string& filePath);
+
+        // static void saveFile(const string& filePath);
+
+    public:
+
+        static void loadGame(int type); // 1 load state, 2 new game
+        static void loadState();
+        static void saveGame();
+};
+
+#endif

@@ -4,11 +4,13 @@
 
 class Character : public Unit {
     protected:
+        int level;
         int exp;
         int mastery;
         int gold;
         std::vector<std::string> inventory; // temp, nanti vector of Item
         std::string type;
+  
     public:
         // default constructor
         Character(std::string name);
@@ -35,6 +37,8 @@ class Character : public Unit {
         void setExp(int exp);
         void setMastery(int mastery);
         void setGold(int gold);
+        void setType(std::string); 
+  
         
         // other methods
         void attack(Unit& target);
