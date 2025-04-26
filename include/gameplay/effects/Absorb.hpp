@@ -1,18 +1,18 @@
-#ifndef WOUND_HPP
-#define WOUND_HPP
+#ifndef ABSORB_HPP
+#define ABSORB_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Wound: public Effect{
+class Absorb: public Effect{
 private:
-    int healthRegenDiff;
+    int AbsorbValue = 2;
 public:
-    Wound();
-    ~Wound();
+    Absorb();
+    ~Absorb();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

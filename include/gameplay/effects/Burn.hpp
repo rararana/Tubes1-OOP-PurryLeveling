@@ -1,18 +1,18 @@
-#ifndef DAZE_HPP
-#define DAZE_HPP
+#ifndef BURN_HPP
+#define BURN_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Daze: public Effect{
+class Burn: public Effect{
 public:
-    Daze();
-    ~Daze();
+    Burn();
+    ~Burn();
     //Ngasih effect di suatu unit
-    void apply(Unit *unit, Unit *other = nullptr) override;
+    void apply(Unit *unit, Unit *other = nullptr) = 0;
     //Menghilangkan effect di suatu unit
     void remove(Unit *unit, Unit *other = nullptr) override;
 };

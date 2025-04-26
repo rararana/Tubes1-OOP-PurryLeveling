@@ -1,5 +1,5 @@
-#include "../../../include/system/effects/Infuse.hpp"
-#include "../../../include/Unit.hpp"
+#include "Infuse.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

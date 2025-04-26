@@ -1,18 +1,19 @@
-#ifndef SPEED_HPP
-#define SPEED_HPP
+#ifndef BLEED_HPP
+#define BLEED_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
+class Character;
 
-class Speed: public Effect{
+class Bleed: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Speed();
-    ~Speed();
+    Bleed();
+    ~Bleed();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

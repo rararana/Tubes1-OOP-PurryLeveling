@@ -1,5 +1,5 @@
-#include "../../../include/system/effects/Daze.hpp"
-#include "../../../include/Unit.hpp"
+#include "Daze.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

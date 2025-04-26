@@ -1,6 +1,6 @@
-#include "../../../include/system/effects/ManaRegen.hpp"
-#include "../../../include/Unit.hpp"
-#include "../../../include/Character.hpp"
+#include "ManaRegen.hpp"
+#include "Unit.hpp"
+#include "Character.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

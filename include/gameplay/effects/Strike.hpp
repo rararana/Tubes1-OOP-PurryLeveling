@@ -1,17 +1,19 @@
-#ifndef MANAREGEN_HPP
-#define MANAREGEN_HPP
+#ifndef STRIKE_HPP
+#define STRIKE_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 class Character;
 
-class ManaRegen: public Effect{
+class Strike: public Effect{
+private:
+    int attackDamageDiff;
 public:
-    ManaRegen();
-    ~ManaRegen();
+    Strike();
+    ~Strike();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

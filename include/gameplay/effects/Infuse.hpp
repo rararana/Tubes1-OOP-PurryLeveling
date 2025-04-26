@@ -1,18 +1,18 @@
-#ifndef ABSORB_HPP
-#define ABSORB_HPP
+#ifndef INFUSE_HPP
+#define INFUSE_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Absorb: public Effect{
+class Infuse: public Effect{
 private:
-    int AbsorbValue = 2;
+    int attackDamageDiff;
 public:
-    Absorb();
-    ~Absorb();
+    Infuse();
+    ~Infuse();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

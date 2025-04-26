@@ -1,20 +1,18 @@
-#ifndef HEAL_HPP
-#define HEAL_HPP
+#ifndef DRAIN_HPP
+#define DRAIN_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Heal: public Effect{
-private:
-    int healValue = 2;
+class Drain: public Effect{
 public:
-    Heal();
-    ~Heal();
+    Drain();
+    ~Drain();
     //Ngasih effect di suatu unit
-    void apply(Unit *unit, Unit *other = nullptr) override;
+    void apply(Unit *unit, Unit *other = nullptr) = 0;
     //Menghilangkan effect di suatu unit
     void remove(Unit *unit, Unit *other = nullptr) override;
 };

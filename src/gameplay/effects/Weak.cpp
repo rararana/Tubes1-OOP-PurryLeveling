@@ -1,5 +1,5 @@
-#include "../../../include/system/effects/Weak.hpp"
-#include "../../../include/Unit.hpp"
+#include "Weak.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

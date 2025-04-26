@@ -1,5 +1,5 @@
-#include "../../../include/system/effects/Wound.hpp"
-#include "../../../include/Unit.hpp"
+#include "Wound.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

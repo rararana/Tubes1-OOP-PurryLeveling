@@ -6,6 +6,8 @@
 #include <vector>
 using namespace std;
 
+Skill::Skill() : skillName("default"), manaCost(0), masteryCost(0), damage(0), effectCount(0);
+
 //User-defined constructor
 Skill::Skill(string skillName, double manaCost, double masteryCost, double damage/*, vector<float> effectChance, vector<Effect*> effects*/): 
 skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage){

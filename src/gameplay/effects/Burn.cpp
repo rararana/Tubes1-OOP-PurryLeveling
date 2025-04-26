@@ -1,5 +1,5 @@
-#include "../../../include/system/effects/Burn.hpp"
-#include "../../../include/Unit.hpp"
+#include "Burn.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

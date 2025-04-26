@@ -1,18 +1,18 @@
-#ifndef INFUSE_HPP
-#define INFUSE_HPP
+#ifndef SPEED_HPP
+#define SPEED_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Infuse: public Effect{
+class Speed: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Infuse();
-    ~Infuse();
+    Speed();
+    ~Speed();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

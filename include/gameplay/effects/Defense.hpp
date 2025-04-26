@@ -1,19 +1,18 @@
-#ifndef RAGE_HPP
-#define RAGE_HPP
+#ifndef DEFENSE_HPP
+#define DEFENSE_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
-class Character;
 
-class Rage: public Effect{
+class Defense: public Effect{
 private:
-    int strDiff, intDiff, agiDiff;
+    int attackDamageDiff;
 public:
-    Rage();
-    ~Rage();
+    Defense();
+    ~Defense();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

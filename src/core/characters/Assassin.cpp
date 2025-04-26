@@ -1,4 +1,4 @@
-#include "../include/Assassin.hpp"
+#include "Assassin.hpp"
 
 // default constructor
 Assassin::Assassin(std::string name) : Character(name), criticalChance(0.1), criticalMultiplier(1){}
@@ -54,6 +54,7 @@ void Assassin::attack(Unit& target){
 }
 void Assassin::takeDamage(int damage){
     // miss chance based on agility
+    currentHealth -= damage;
 }
 void Assassin::levelUp(){
     Character::levelUp();

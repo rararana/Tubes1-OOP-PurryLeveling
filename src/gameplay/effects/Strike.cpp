@@ -1,6 +1,6 @@
-#include "../../../include/system/effects/Strike.hpp"
-#include "../../../include/Unit.hpp"
-#include "../../../include/Character.hpp"
+#include "Strike.hpp"
+#include "Unit.hpp"
+#include "Character.hpp"
 #include <iostream>
 #include <string>
 #include <vector>

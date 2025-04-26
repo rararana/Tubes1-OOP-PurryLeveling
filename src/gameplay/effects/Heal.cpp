@@ -1,5 +1,5 @@
-#include "../../../include/system/effects/Heal.hpp"
-#include "../../../include/Unit.hpp"
+#include "Heal.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
