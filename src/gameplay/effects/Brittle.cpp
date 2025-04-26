@@ -1,0 +1,20 @@
+#include "../../../include/system/effects/Brittle.hpp"
+#include "../../../include/Unit.hpp"
+#include <iostream>
+#include <string>
+#include <vector>
+
+Brittle::Brittle(): Effect("Brittle", "Next attack deals 2% increased basic damage.", 1){}
+
+Brittle::~Brittle(){}
+
+//Ngasih effect di suatu unit
+void Brittle::apply(Unit *unit, Unit *other = nullptr){
+    attackDamageDiff = 1.02*unit->getAttackDamage()-unit->getAttackDamage();
+    unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff); 
+}
+
+//Menghilangkan effect di suatu unit
+void Brittle::remove(Unit *unit, Unit *other = nullptr){
+    unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
+}
