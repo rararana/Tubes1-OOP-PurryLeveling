@@ -45,6 +45,7 @@ class Game {
         static void init();
         static void home();
         static void end();
+        void startDungeon();
         static map<string, Skill> &getSkillsConfig();
         static map<string, ItemInfo> &getItemsConfig();
         static map<string, ShopInfo>  &getShopConfig();

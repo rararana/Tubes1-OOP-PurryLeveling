@@ -2,6 +2,7 @@
 #include "Item.hpp"
 #include "SaveLoad.hpp"
 #include "Character.hpp"
+#include "Dungeon.hpp"
 
 #include <iostream>
 #include <string>
@@ -11,7 +12,7 @@ using namespace std;
 map<string, Skill> Game::skillsConfig; // key = name
 map<string, ItemInfo> Game::itemsConfig; // key = id, value = props
 map<string, ShopInfo> Game::shopConfig; // key = itemName
-// Character* player = nullptr;
+Character* player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
@@ -21,6 +22,10 @@ map<string, ItemInfo> &Game::getItemsConfig() {
 }
 map<string, ShopInfo> &Game::getShopConfig() {
     return shopConfig;
+}
+
+Character* &Game::getPlayer()  {
+    return player;
 }
 
 void Game::init() {
@@ -129,6 +134,34 @@ void Game::home() {
                 cin.clear();
                 cin.ignore(1000, '\n');
         }
+    }
+}
+
+
+void Game::startDungeon(){
+    int level = player->getLevel();
+    int gold = player->getGold();
+    string rank;
+    cout << "Select Dungeon Rank:" << endl;
+    cout << "E - D - C - B - A - S - SPECIAL" << endl;
+    cin << rank; 
+    cout << endl;
+    // add try catch block
+    Dungeon d(rank);
+    int countChamber = 0
+    while (countChamber < d.getChamberNum && !d.isCleared()){
+        (while !d.getChambers()[countChamber].isCleared() && player->getHealth > 0){
+            cout << "Choose action: "
+            << "1) Attack "
+            << "2) Use Item "
+            << "3) Use Skill "
+            << "4) Flee "
+            << "> ";
+            int action;
+            cin << action;
+            Dungeon::handleAction(action, countChamber); 
+        }  
+        countChamber++; 
     }
 }
 
