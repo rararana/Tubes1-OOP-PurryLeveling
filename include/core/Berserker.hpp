@@ -30,7 +30,7 @@ class Berserker : public Character {
         void setRageMultiplier(float multiplier);
         
         // other methods
-        void attack(Unit& target) override;
+        void attack(Unit& target);
         void useSkill(Skill skill, Character* target);
         void levelUp() override;
         void reset() override;

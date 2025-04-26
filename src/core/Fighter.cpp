@@ -1,11 +1,13 @@
 #include "../../include/core/Fighter.hpp"
 
 // default constructor
-Fighter::Fighter(std::string name) : Character(name), blockChance(0.1) {}
+Fighter::Fighter(std::string name) : Character(name), type("Fighter"), blockChance(0.1) {}
         
 // user-defined constructor
 Fighter::Fighter(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, 
-int intelligence, int agility, float blockChance) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), blockChance(blockChance) {}
+int intelligence, int agility, float blockChance) : 
+Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), type("Fighter"),
+blockChance(blockChance) {}
 
 // copy constructor
 Fighter::Fighter(const Fighter& other) : Character(other), blockChance(other.blockChance) {}
@@ -33,6 +35,9 @@ void Fighter::setBlockChance(float blockChance) {
 }
 
 // other methods
+void Fighter::attack(Unit& target) {
+    target.takeDamage(getAttackDamage());
+}
 void Fighter::takeDamage(int damage) {
     if (RandomGenerator::getRandomValue() < blockChance) {
         // block the attack

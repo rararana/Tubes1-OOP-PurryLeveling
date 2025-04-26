@@ -1,10 +1,11 @@
 #include "../../include/core/Berserker.hpp"
 // default constructor
-Berserker::Berserker(std::string name) : Character(name), rageMultiplier(1.0) {}
+Berserker::Berserker(std::string name) : Character(name), type("Berserker"), rageMultiplier(1.0) {}
 
 // user-defined constructor
 Berserker::Berserker(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, 
-int intelligence, int agility) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), rageMultiplier(1.0) {}
+int intelligence, int agility) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), 
+type("Berserker"), rageMultiplier(1.0) {}
 
 // copy constructor
 Berserker::Berserker(const Berserker& other) : Character(other), rageMultiplier(other.rageMultiplier) {}

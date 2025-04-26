@@ -1,11 +1,11 @@
 #include "../../include/core/Mage.hpp"
 // default constructor
-Mage::Mage(std::string name) : Character(name), extraMana(3), magicDamage(0) {}
+Mage::Mage(std::string name) : Character(name), type("Mage"), extraMana(3), magicDamage(0) {}
 
 // user-defined constructor
 Mage::Mage(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, 
 int agility, float blockChance, int extraMana) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
-extraMana(extraMana), magicDamage(0) {}
+type("Mage"), extraMana(extraMana), magicDamage(0) {}
 
 // copy constructor
 Mage::Mage(const Mage& other) : Character(other), extraMana(other.extraMana), magicDamage(other.magicDamage) {}

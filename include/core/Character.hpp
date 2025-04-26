@@ -8,6 +8,7 @@ class Character : public Unit {
         int mastery;
         int gold;
         std::vector<std::string> inventory; // temp, nanti vector of Item
+        std::string type;
     public:
         // default constructor
         Character(std::string name);
@@ -25,10 +26,10 @@ class Character : public Unit {
         virtual ~Character();
         
         // getters
-        int getLevel() const;
         int getExp() const;
         int getMastery() const;
         int getGold() const;
+        std::string getType() const; 
         
         // setters
         void setExp(int exp);
@@ -36,6 +37,7 @@ class Character : public Unit {
         void setGold(int gold);
         
         // other methods
+        void attack(Unit& target);
         void useSkill(Skill skill, Character* target); 
         void addExp(int exp);
         void addGold(int gold);

@@ -32,7 +32,7 @@ class Mage : public Character {
         void setMagicDamage(int extraDamage);
         
         // other methods
-        void attack(Unit& target) override;
+        void attack(Unit& target);
         void useSkill(Skill skill, Character* target);
         void levelUp() override;
 };

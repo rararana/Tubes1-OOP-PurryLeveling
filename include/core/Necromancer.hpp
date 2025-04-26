@@ -33,7 +33,7 @@ class Necromancer : public Character {
         void setSummonChance(float chance);
         
         // other methods
-        void attack(Unit& target) override;
+        void attack(Unit& target);
         void useSkill(Skill skill, Character* target);
         void levelUp() override;
         void reset() override;

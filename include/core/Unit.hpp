@@ -4,6 +4,8 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include "../../include/system/Skill.hpp"
+#include "../../include/system/Effect.hpp"
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100
@@ -75,11 +77,11 @@ class Unit {
         void setAgility(int agility);
 
         // other methods
-        virtual void attack(Unit& target); 
-        virtual void takeDamage(int damage);
+        virtual void attack(Unit& target) = 0; // pure virtual function
+        virtual void takeDamage(int damage) 
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(Skill skill, Character* target) = 0; // pure virtual function
+        virtual void useSkill(Skill skill, Character* target);
         void addSkill(Skill skill);
         void removeSkill(Skill skill);
         void addSkillPath(SkillPath skillPath);

@@ -137,9 +137,6 @@ void Unit::setAgility(int agility){
 }
 
 // other methods
-void Unit::attack(Unit& target){
-    target.takeDamage(getAttackDamage());
-}
 void Unit::takeDamage(int damage){
     currentHealth -= damage;
     if (currentHealth < 0) {
@@ -157,6 +154,9 @@ void Unit::restoreMana(int amount){
     if (currentMana > maxMana) {
         currentMana = maxMana;
     }
+}
+void Unit::useSkill(std::string skillName, Unit& target){ 
+    // TO DO!
 }
 void Unit::addSkill(std::string skill){ // temp, nanti vector of Skill
     skills.push_back(skill);

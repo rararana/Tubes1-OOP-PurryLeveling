@@ -1,12 +1,12 @@
 #include "../../include/core/Assassin.hpp"
 
 // default constructor
-Assassin::Assassin(std::string name) : Character(name), criticalChance(0.1), criticalMultiplier(1.5){}
+Assassin::Assassin(std::string name) : Character(name), type("Assassin"), criticalChance(0.1), criticalMultiplier(1.5){}
 
 // user-defined constructor
 Assassin::Assassin(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, 
 int strength, int intelligence, int agility, float criticalChance, float criticalMultiplier)
-: Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), 
+: Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), type("Assassin"),
 criticalChance(criticalChance), criticalMultiplier(criticalMultiplier){}
 
 // copy constructor
@@ -34,6 +34,9 @@ float Assassin::getCriticalMultiplier() const{
 }
 
 // setters
+void Assassin::setType(std::string type){
+    this->type = ;
+}
 void Assassin::setCriticalChance(float chance){
     criticalChance = chance;
 }

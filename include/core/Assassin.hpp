@@ -33,7 +33,7 @@ class Assassin : public Character {
         void setCriticalMultiplier(float multiplier);
         
         // other methods
-        void attack(Unit& target) override;
+        void attack(Unit& target);
         void takeDamage(int damage) override;
         void levelUp() override;
         void reset() override;
