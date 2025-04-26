@@ -46,7 +46,7 @@ static shared_ptr<Item> createItem(const string& id) {
     auto& itemMap = Game::getItemsConfig();
     auto item = itemMap.find(id);
     if (item != itemMap.end()) {
-        ItemType type = item->second.type;
+        ItemType type = item->second.getType();
         switch (type) {
             case ItemType::Armor    : return make_shared<Armor>();
             case ItemType::Pendant  : return make_shared<Pendant>();
@@ -65,18 +65,18 @@ Item::Item(string _id) {
     auto& itemMap = Game::getItemsConfig();
     auto itemIt = itemMap.find(_id);
     if (itemIt != itemMap.end()) {
-        ItemInfo info = itemIt->second;
-        name = info.name;
-        baseStat = info.baseStat;
-        rarity = info.rarity;
-        for (string effectName : info.effectsName) {
+        ItemsConfig info = itemIt->second;
+        name = info.getName();
+        baseStat = info.getBaseStat();
+        rarity = info.getRarity();
+        for (string effectName : info.getEffectName()) {
             effects.push_back(createEffect(effectName));
         }
     
         auto& shopMap = Game::getShopConfig();
-        auto shopIt = shopMap.find(info.name);
+        auto shopIt = shopMap.find(info.getName());
         if (shopIt != shopMap.end()) {
-            basePrice = shopIt->second.price;
+            basePrice = shopIt->second.getBasePrice();
         } else {
             basePrice = 0;
         }
