@@ -1,4 +1,12 @@
 #include "../include/Unit.hpp"
+// attack hp segede 5 remeh, 10 mid
+// nambah multiplier around 0.5 (pembulatan)
+// stats awal semua 5
+// mana regen 5, health regen 5
+// max health 100, max mana 100
+// level up stat + 3, kalo speciality + 2 lagi
+// efek stat ke method 0.3, damage + 0.3 * stats
+// move attr level from character ke unit
 
 // default constructor
 Unit::Unit(std::string name): name(name), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
@@ -54,6 +62,9 @@ Unit::~Unit(){}
 std::string Unit::getName() const {
     return name;
 }
+int Unit::getLevel() const {
+    return level;
+}
 int Unit::getCurrentHealth() const{
     return currentHealth;
 }
@@ -88,6 +99,9 @@ int Unit::getAgility() const {
 // setters
 void Unit::setName(std::string name){
     this->name = name;
+}
+void Unit::setLevel(int level){
+    this->level = level;
 }
 void Unit::setCurrentHealth(int currentHealth){
     this->currentHealth = currentHealth;

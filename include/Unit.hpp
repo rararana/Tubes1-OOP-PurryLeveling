@@ -17,6 +17,7 @@
 class Unit {
     protected:
         std::string name;
+        int level;
         int currentHealth;
         int maxHealth;
         int healthRegen;
@@ -47,6 +48,7 @@ class Unit {
 
         // getters
         std::string getName() const;
+        int getLevel() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
         int getCurrentMana() const;
@@ -60,6 +62,7 @@ class Unit {
 
         // setters
         void setName(std::string name);
+        void setLevel(int level);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
         void setManaRegen(int manaRegen);
