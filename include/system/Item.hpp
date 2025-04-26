@@ -46,6 +46,7 @@ class Item {
         int getStat() const; // get scaled stat based on rarity
         int getPrice() const; // get scaled price based on rarity
         vector<shared_ptr<Effect>>& getEffects() const;
+        static shared_ptr<Item> createItem(const string& id);
 };
 
 class Weapon : public Item {

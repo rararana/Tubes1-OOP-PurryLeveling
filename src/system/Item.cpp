@@ -27,6 +27,7 @@ static int rarityPriceFactor(Rarity rarity) {
     }
 }
 
+// TO DO: pindahin ke class effect
 static shared_ptr<Effect> createEffect(const string& name) {
     if (name == "Burn") return make_shared<Burn>();
     if (name == "Strike") return make_shared<Strike>();
@@ -38,6 +39,23 @@ static shared_ptr<Effect> createEffect(const string& name) {
     if (name == "Immunity") return make_shared<Immunity>();
     if (name == "Resist") return make_shared<Resist>();
     if (name == "Speed") return make_shared<Speed>();
+    return nullptr;
+}
+
+static shared_ptr<Item> createItem(const string& id) {
+    auto& itemMap = Game::getItemsConfig();
+    auto item = itemMap.find(id);
+    if (item != itemMap.end()) {
+        ItemType type = item->second.type;
+        switch (type) {
+            case ItemType::Armor    : return make_shared<Armor>();
+            case ItemType::Pendant  : return make_shared<Pendant>();
+            case ItemType::Potion   : return make_shared<Potion>();
+            case ItemType::Weapon   : return make_shared<Weapon>();
+            default                 : return nullptr;
+        }
+        
+    }
     return nullptr;
 }
 
