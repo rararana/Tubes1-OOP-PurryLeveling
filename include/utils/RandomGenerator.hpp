@@ -11,18 +11,13 @@ private:
 
 public:
     // Constructor
-    RandomGenerator(int lower = 0, int upper = 1): gen(rd()), dist(lower, upper) {}
+    RandomGenerator(int lower = 0, int upper = 1);
 
     // Function to generate a random number
-    int getRandomValue() {
-        return dist(gen);
-    }
+    int getRandomValue();
 
     // Untuk ngecek apakah sukses atau tidak sesuai input probabilitas
-    bool roll(float prob){
-        if(dist(gen) < prob) return true;
-        return false;
-    }
+    bool roll(float prob);
 };
 
 #endif
