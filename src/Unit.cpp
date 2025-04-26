@@ -1,16 +1,16 @@
 #include "../include/Unit.hpp"
-#include "../include/system/Effect.hpp"
-#include "../include/system/Skill.hpp"
+//#include "../include/system/Effect.hpp"
+//#include "../include/system/Skill.hpp"
+#include "gameplay/Skill.cpp"
+#include "gameplay/Effect.cpp"
+#include "gameplay/effects/Speed.cpp"
+#include "utils/RandomGenerator.cpp"
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
 #include <random> 
 using namespace std;
-
-random_device rd;
-mt19937 gen(rd());
-uniform_real_distribution<> dist(0.0, 1.0);
 
 // default constructor
 Unit::Unit(std::string name): name(name), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
@@ -72,9 +72,6 @@ int Unit::getCurrentHealth() const{
 int Unit::getMaxHealth() const {
     return maxHealth;
 }
-int Unit::getHealthRegen() const {
-    return healthRegen;
-}
 int Unit::getCurrentMana() const {
     return currentMana;
 }
@@ -109,9 +106,6 @@ void Unit::setCurrentHealth(int currentHealth){
 }
 void Unit::setMaxHealth(int maxHealth){
     this->maxHealth = maxHealth;
-}
-void Unit::setManaRegen(int manaRegen){
-    this->manaRegen = manaRegen;
 }
 void Unit::setHealthRegen(int healthRegen){
     this->healthRegen = healthRegen;
@@ -161,16 +155,19 @@ void Unit::restoreMana(int amount){
     }
 }
 
-void Unit::useSkill(Skill* skill, Unit& target){
-    vector<Effect*> effectList = skill->getEffects();
-    vector<float> effectChanceList = skill->getEffectChance();
-    int effectCount = skill->getEffectCount();
+void Unit::useSkill(Skill& skill, Unit *target){
+    RandomGenerator rng;
+    vector<Effect*> effectList = skill.getEffects();
+    vector<float> effectChanceList = skill.getEffectChance();
+    int effectCount = skill.getEffectCount();
+    cout << "INI EFFECT COUNT " << effectCount << endl;
     for(int i=0; i<effectCount; i++){
-        if(dist(gen) < effectChanceList[i]){
+        if(rng.roll(effectChanceList[i])){
             cout << effectList[i]->getEffectName() << " effect is now active." << endl;
-            effectList[i]->apply(&target);
+            effectList[i]->apply(target);
         }
     }
+    cout << "Skill " << skill.getSkillName() << " is successfully activated by " << this->getName() << endl; 
 }
 
 void Unit::addSkill(string skill){ // temp, nanti vector of Skill

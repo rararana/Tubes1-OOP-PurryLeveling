@@ -18,7 +18,7 @@ private:
     const int MAX_SKILL_CAPACITY = 100;
 public:
     //User-defined constructor
-    Skill(string skillName, double manaCost, double masteryCost, double damage, vector<float> effectChance, vector<Effect*> effects);
+    Skill(string skillName, double manaCost, double masteryCost, double damage/*, vector<float> effectChance, vector<Effect*> effects*/);
 
     //Copy constructor
     Skill(const Skill&);

@@ -58,7 +58,6 @@ class Unit {
         std::string getName() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
-        int getHealthRegen() const;
         int getCurrentMana() const;
         int getMaxMana() const;
         int getHealthRegen() const;
@@ -72,7 +71,6 @@ class Unit {
         void setName(std::string name);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
-        void setManaRegen(int manaRegen);
         void setHealthRegen(int healthRegen);
         void setCurrentMana(int currentMana);
         void setMaxMana(int maxMana);
@@ -87,7 +85,7 @@ class Unit {
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(Skill* skill, Unit& target);
+        virtual void useSkill(Skill& skill, Unit *target);
         void addSkill(std::string skill);
         void removeSkill(std::string skill);
         void addSkillPath(std::string skillPath);

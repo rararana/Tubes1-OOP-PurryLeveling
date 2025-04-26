@@ -1,18 +1,18 @@
-#include "../include/system/Skill.hpp"
-#include "../include/system/Effect.hpp"
+#include "../../include/system/Skill.hpp"
+#include "../../include/system/Effect.hpp"
+//#include "Effect.cpp"
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
 
 //User-defined constructor
-Skill::Skill(string skillName, double manaCost, double masteryCost, double damage, vector<float> effectChance, vector<Effect*> effects): 
+Skill::Skill(string skillName, double manaCost, double masteryCost, double damage/*, vector<float> effectChance, vector<Effect*> effects*/): 
 skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage){
+    // this->effects = effects; 
+    // this->effectChance = effectChance;
+    // this->effectCount = effects.size();
     effectCount = 0;
-    for (int i = 0; i < MAX_SKILL_CAPACITY; i++) {
-        effects[i] = nullptr;
-        effectChance[i] = 0;
-    }
 }
 
 //Copy constructor
@@ -23,9 +23,11 @@ Skill::Skill(const Skill& other): skillName(other.skillName), manaCost(other.man
 
 //Destructor
 Skill::~Skill(){
-    for(int i=0; i<MAX_SKILL_CAPACITY; i++){
-        delete effects[i];
-        effects[i] = nullptr;
+    for(int i = 0; i < effectCount; i++){
+        if(effects[i]){
+            delete effects[i];
+            effects[i] = nullptr;
+        }
     }
 }
 
@@ -39,10 +41,11 @@ Skill& Skill::operator=(const Skill& other){
 }
 
 void Skill::addEffect(Effect* effect, float chance){
-    if(effectCount == MAX_SKILL_CAPACITY) cout << "Penuh:(" << endl; // NTAR KASIH EXCEPTION
-    else{
-        effects[effectCount] = effect;
-        effectChance[effectCount] = chance;
+    if (effectCount >= MAX_SKILL_CAPACITY) {
+        cout << "Penuh:(" << endl;
+    } else {
+        effects.push_back(effect); 
+        effectChance.push_back(chance);
         effectCount++;
     }
 }

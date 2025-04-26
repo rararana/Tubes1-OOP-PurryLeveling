@@ -1,8 +1,8 @@
-#include "../include/utils/RandomGenerator.hpp"
+#include "../../include/utils/RandomGenerator.hpp"
 #include <random>
 
 // Constructor
-RandomGenerator::RandomGenerator(int lower = 0, int upper = 1): gen(rd()), dist(lower, upper) {}
+RandomGenerator::RandomGenerator(int lower, int upper): gen(rd()), dist(lower, upper) {}
 
 // Function to generate a random number
 int RandomGenerator::getRandomValue() {

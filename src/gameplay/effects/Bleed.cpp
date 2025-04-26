@@ -1,6 +1,6 @@
-#include "../include/system/effects/Bleed.hpp"
-#include "../include/Unit.hpp"
-#include "../include/Character.hpp"
+#include "../../../include/system/effects/Bleed.hpp"
+#include "../../../include/Unit.hpp"
+#include "../../../include/Character.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
