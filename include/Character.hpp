@@ -4,7 +4,6 @@
 
 class Character : public Unit {
     protected:
-        int level;
         int exp;
         int mastery;
         int gold;
@@ -32,7 +31,6 @@ class Character : public Unit {
         int getGold() const;
         
         // setters
-        void setLevel(int level);
         void setExp(int exp);
         void setMastery(int mastery);
         void setGold(int gold);

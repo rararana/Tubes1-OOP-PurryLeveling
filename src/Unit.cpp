@@ -9,7 +9,7 @@
 // move attr level from character ke unit
 
 // default constructor
-Unit::Unit(std::string name): name(name), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
+Unit::Unit(std::string name): name(name), level(0), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
 maxMana(MAX_MANA), manaRegen(DEFAULT_MANA_REGEN), attackDamage(DEFAULT_ATTACK_DAMAGE){
     setStrength(DEFAULT_STRENGTH);
     setIntelligence(DEFAULT_INTELLIGENCE);
@@ -17,8 +17,8 @@ maxMana(MAX_MANA), manaRegen(DEFAULT_MANA_REGEN), attackDamage(DEFAULT_ATTACK_DA
 }
 
 // user-defined constructor
-Unit::Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility): 
-name(name), currentHealth(maxHealth), maxHealth(maxHealth), healthRegen(healthRegen), currentMana(maxMana), maxMana(maxMana), manaRegen(manaRegen),
+Unit::Unit(std::string name, int level, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility): 
+name(name), level(level), currentHealth(maxHealth), maxHealth(maxHealth), healthRegen(healthRegen), currentMana(maxMana), maxMana(maxMana), manaRegen(manaRegen),
 attackDamage(attackDamage){
     setStrength(strength);
     setIntelligence(intelligence);
@@ -26,7 +26,7 @@ attackDamage(attackDamage){
 }
 
 // copy constructor
-Unit::Unit(const Unit& other) : name(other.name), currentHealth(other.currentHealth), maxHealth(other.maxHealth), healthRegen(other.healthRegen),
+Unit::Unit(const Unit& other) : name(other.name), level(other.level), currentHealth(other.currentHealth), maxHealth(other.maxHealth), healthRegen(other.healthRegen),
 currentMana(other.currentMana), maxMana(other.maxMana), manaRegen(other.manaRegen), attackDamage(other.attackDamage), skills(other.skills), 
 skillPaths(other.skillPaths), activeEffects(other.activeEffects) {
     setStrength(other.getStrength());
@@ -38,6 +38,7 @@ skillPaths(other.skillPaths), activeEffects(other.activeEffects) {
 Unit& Unit::operator=(const Unit& other){
     if (this != &other) {
         name = other.name;
+        level = other.level;
         currentHealth = other.currentHealth;
         maxHealth = other.maxHealth;
         healthRegen = other.healthRegen;

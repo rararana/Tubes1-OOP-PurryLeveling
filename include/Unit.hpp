@@ -35,7 +35,7 @@ class Unit {
         Unit(std::string name);
 
         // user-defined constructor
-        Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
+        Unit(std::string name, int level, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
         
         // copy constructor
         Unit(const Unit& other);

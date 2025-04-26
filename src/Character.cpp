@@ -1,20 +1,19 @@
 #include "../include/Character.hpp"
 
 // default constructor
-Character::Character(std::string name) : Unit(name), level(0), exp(0), mastery(0), gold(0) {}
+Character::Character(std::string name) : Unit(name), exp(0), mastery(0), gold(0) {}
 
 // user-defined constructor
 Character::Character(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility) :
-Unit(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), level(0), exp(0), mastery(0), gold(0) {}
+Unit(name, 0, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), exp(0), mastery(0), gold(0) {}
 
 // copy constructor
-Character::Character(const Character& other) : Unit(other), level(other.level), exp(other.exp), mastery(other.mastery), gold(other.gold), inventory(other.inventory) {}
+Character::Character(const Character& other) : Unit(other), exp(other.exp), mastery(other.mastery), gold(other.gold), inventory(other.inventory) {}
 
 // assignment operator
 Character& Character::operator=(const Character& other) {
     if (this != &other) {
         Unit::operator=(other);
-        level = other.level;
         exp = other.exp;
         mastery = other.mastery;
         gold = other.gold;
@@ -27,9 +26,6 @@ Character& Character::operator=(const Character& other) {
 Character::~Character() {}
 
 // getters
-int Character::getLevel() const {
-    return level;
-}
 int Character::getExp() const{
     return exp;
 }
@@ -41,9 +37,6 @@ int Character::getGold() const{
 }
 
 // setters
-void Character::setLevel(int level){
-    this->level = level;
-}
 void Character::setExp(int exp){
     this->exp = exp;
 }
@@ -69,7 +62,7 @@ void Character::addMastery(int mastery){
     this->mastery += mastery;
 }
 void Character::levelUp(){
-    level++;
+    setLevel(getLevel() + 1);
     std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
 void Character::buyItem(std::string item){ // temp, nanti type Item
