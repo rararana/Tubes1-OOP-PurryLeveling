@@ -59,14 +59,15 @@ void SaveLoad::loadItemsConfig(const string& filePath) {
         char rarity; int baseStat;
         while (getline(file, line)) {
             istringstream iss(line);
-            vector<string> effectsName;
             iss >> itemID >> itemName >> itemType >> rarity >> baseStat;
 
+            ItemsConfig item(itemID, itemName, convertItemType(itemType), convertRarity(rarity), baseStat);
+
             while (iss >> effect) {
-                effectsName.push_back(effect);
+                item.addEffect(effect);
             }
 
-            Game::itemsConfig.insert({itemID, {itemName, convertItemType(itemType), convertRarity(rarity), baseStat, effectsName}});
+            Game::itemsConfig.insert({itemID, item});
         }
         file.close();
     } else {
@@ -84,7 +85,7 @@ void SaveLoad::loadShopConfig(const string& filePath) {
             istringstream iss(line);
             iss >> itemName >> rarity >> basePrice >> stock;
 
-            Game::shopConfig.insert({itemName, {convertRarity(rarity), basePrice, stock}});
+            Game::shopConfig.insert({itemName, ShopConfig(itemName, convertRarity(rarity), basePrice, stock)});
         }
         file.close();
     } else {
