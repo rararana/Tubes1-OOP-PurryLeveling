@@ -1,6 +1,7 @@
 
 #include <iostream>
 #include <vector>
+#include <random>
 #include "Chamber.hpp"
 #include "Character.hpp"
 #include "Mob.hpp"
@@ -15,113 +16,74 @@ using namespace std;
     //     int penalty;
     //     int mobMinLevel;
     //     int mobMaxLevel;
+    // int mobNum
 
-Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max){
+Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossLevel, int mobNum){
     this->bossRoom = bossRoom;
-    this->cleared = false;
     this->scalingFactor = scalingFactor;
     this->penalty = 0;
     this->mobMinLevel = min;
     this->mobMaxLevel = max;
-    this-> chamberReward = 0;
+    this->bossLevel = bossLevel;
+    this->chamberReward.first = 0;
+    this->chamberReward.second = 0;
+    this->mobNum = mobNum;
     // if(bossRoom){
-    //     BossMob m;
-    //     mobList.push_back(m);
+    //      for (int i = 0; i < mobNum//2; i++){
+        //     BossMob m; ada levelnya, buat sesuai level mob aja either min or max blm tau
+        //     mobList.push_back(m);
+        //     cout << "membuat Bossmob level" << bossLevel << endl;
+    //      }
     // } else {
-    //     for (int i = 0; i < 5; i++){
-    //         //random pilih mob
-    //         mobList.push_back();
-    //     }
+    //     random_device rd;
+        // mt19937 gen(rd());
+        // uniform_int_distribution<> distrib(mobMinLevel, mobMaxLevel);
+        // for (int i = 0; i < mobNum; i++){
+        //     int randomLevel = distrib(gen);
+        //     // ctor mob level sekian, masukin ke mobList
+        //     cout << "membuat Mob level" << randomLevel << endl;
+        //     // addReward() sesuai stat mob
+        //     // add penalty sesuai stat mob
+        // }
     // }
 }
 
-int Chamber::startBattle(Character& player){
-    while (!mobList.empty() && player.getCurrentHealth() > 0) {
-        // PLAYER
-        cout << " [HP:" << player.getCurrentHealth()
-                  << "/" << player.getMaxHealth()
-                  << "  Mana:" << player.getCurrentMana()
-                  << "/" << player.getMaxMana() << "] ";
-
-        cout << "Enemies: ";
-        for (size_t i = 0; i < mobList.size(); ++i) {
-            cout << " [" << i << "] " 
-                      <<  mobList[i].getName()
-                      << " (HP " <<  mobList[i].getCurrentHealth()
-                      << ") ";
-        }
-
-        cout << "Choose action: "
-                  << "1) Attack "
-                  << "2) Heal "
-                  << "3) Use Item "
-                  << "4) Use Skill "
-                  << "5) Flee "
-                  << "> ";
-
-        int choice;
-        cin >> choice;
-
-        if (choice == 1) {
-            cout << "Select target's index: ";
-            size_t idx; std::cin >> idx;
-            if (idx <  mobList.size()) {
-                int dmg = player.getAttackDamage();
-                mobList[idx].takeDamage(dmg);
-                cout << "You hit " <<  mobList[idx].getName() << " for " << dmg << " dmg. ";
-                if (mobList[idx].getCurrentHealth() <= 0) {
-                    cout <<  mobList[idx].getName() << " died. ";
-                    mobList.erase(mobList.begin()+idx);
-                    setReward(); // belum dimasukin
-                }
-            }
-        }
-        else if (choice == 2) { //heal
-            player.heal(player.getManaRegen()); 
-            cout << "You healed yourself. ";
-        }
-        else if (choice == 3) { // item
-            // if (player.getInventory().empty()) {
-            //     cout << "No items! ";
-            // } else {
-            //     string it = player.getInventory().back();
-            //     player.useItem(it);
-            //     cout << "Used item: " << it << " ";
-            // }
-        }
-        else if (choice == 4) { // skills
-            // if (player.getSkills().empty()) {
-            //     cout << "No skills! ";
-            // } else {
-            //     string sk = player.getSkills().front();
-            //     cout << "Using skill " << sk << " ";
-            // }
-        }
-        else if (choice == 5) { //fled
-            penalty = 100;   
-            return 2;
-        }
-
-        // MOB
-        for (auto& m :  mobList) {
-            int md = m.getAttackDamage();
-            player.takeDamage(md);
-            cout << m.getName()
-                      << " hits you for " << md << " dmg. ";
-            if (player.getCurrentHealth()<=0) { //lost
-                penalty += 200;
-                return 1;
-            }
-        }
+int Chamber::initializeMobs(){
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<> distrib(mobMinLevel, mobMaxLevel);
+    for (int i = 0; i < mobNum; i++){
+        int randomLevel = distrib(gen);
+        // ctor mob level sekian, masukin ke mobList
+        cout << "membuat Mob level" << randomLevel << endl;
+        // addReward() sesuai stat mob
+        // add penalty sesuai stat mob
     }
-    return 0;
 }
-void Chamber::setReward(int e, int g){
-    chamberReward.exp = e;
-    chamberReward.gold = g;
+
+void Chamber::addReward(int e, int g){
+    chamberReward.first += e;
+    chamberReward.second += g;
 }
-Reward Chamber::getReward() const{}
+
+pair<int,int> Chamber::getReward() const{
+    return chamberReward;
+}
+
+void Chamber::addPenalty(int p){
+    penalty += p;
+}
+
 int Chamber::getPenalty() const {
     return penalty;
+}
+
+bool Chamber::isCleared() const {
+    if (mobList.empty()) return true;
+    else return false
+}
+
+vector<Mob> getMobs() const{
+    return mobList;
 }
 

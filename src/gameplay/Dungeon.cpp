@@ -2,59 +2,77 @@
 #include <vector>
 #include <string>
 #include "Dungeon.hpp"
+#include <random>
 
 using namespace std;
-
 
     // protected:
     //     DungeonRank rank;
     //     int minLevel;
-    //     int mobMinLevel;
-    //     int mobMaxLevel;
     //     int cost;
     //     int chamberNum;
-    //     int mobNum;
+    //     vector<Chamber> chambers;
+    //     int totalReward;
 
 Dungeon::Dungeon(string r) : rank(r){
+    random_device rd;
+    mt19937 gen(rd());
+    uniform_int_distribution<> distrib(1, 5);
+    if (distrib(gen) == 1){
+        scale = 2.0;
+        cout << "Double Dungeon!" << endl;
+    } else {
+        scale = 1.0;
+    }
+
     if (rank == "E") {
         minLevel = 0;
         cost  = 0;
         chamberNum = 1;
-        mobMinLevel = 0;
-        mobMaxLevel = 10;
-        scalingFactor =  1.0;
+        Chamber c(false, 1.0*scale, 0, 10, 0, 1);
+        chambers.push_back(c); 
     }
     else if (rank == "D") {
         minLevel = 10;
         cost = 0;
         chamberNum = 2;
-        mobMinLevel = 0;
-        mobMaxLevel = 25;
-        scalingFactor =  1.5;
+        for (int i = 0; i < chamberNum; i++){
+            Chamber c(false, 1.5*scale, 0, 25, 0, i+1);
+            chambers.push_back(c); 
+        }
     }
     else if (rank == "C") {
         minLevel = 20;
         cost = 150;
         chamberNum = 3;
-        mobMinLevel = 10;
-        mobMaxLevel = 35;
-        scalingFactor =  2.0;
+        for (int i = 0; i < chamberNum-1; i++){
+            Chamber c(false, 2.0*scale, 10, 35, 1, i+1);
+            chambers.push_back(c); 
+        }
+        Chamber c(true, 2.0*scale, 10, 35, 1, 1);
+        chambers.push_back(c);
     }
     else if (rank == "B") {
         minLevel     = 25;
         cost         = 300;
         chamberNum   = 4;
-        mobMinLevel  = 20;
-        mobMaxLevel  = 50;
-        scalingFactor =  3.0;
+        for (int i = 0; i < chamberNum-1; i++){
+            Chamber c(false, 3.0*scale, 20, 50, 2, i+1);
+            chambers.push_back(c); 
+        }
+        Chamber c(true, 3.0*scale, 20, 50, 2, 2);
+        chambers.push_back(c);
     }
     else if (rank == "A") {
         minLevel     = 35;
         cost         = 500;
         chamberNum   = 5;
-        mobMinLevel  = 30;
-        mobMaxLevel  = 70;
-        scalingFactor =  4.0;
+        for (int i = 0; i < chamberNum-1; i++){
+            Chamber c(false, 4.0*scale, 30, 70, 3, i+1);
+            chambers.push_back(c); 
+        }
+        Chamber c(true, 4.0*scale, 30, 70, 3, 3);
+        chambers.push_back(c);
     }
     else if (rank == "S") {
         minLevel     = 50;
@@ -63,13 +81,28 @@ Dungeon::Dungeon(string r) : rank(r){
         mobMinLevel  = 50;
         mobMaxLevel  = 100;
         scalingFactor = 5.0;
+        for (int i = 0; i < chamberNum-1; i++){
+            Chamber c(false, 5.0*scale, 50, 100, 4, i+1);
+            chambers.push_back(c); 
+        }
+        Chamber c(true, 5.0*scale, 50, 100, 3, 4);
+        chambers.push_back(c);
     }
     else if (rank == "SPECIAL") {
+        random_device rd;
+        mt19937 gen(rd());
+        uniform_int_distribution<> distrib(0, 100);
+        uniform_int_distribution<> distrib1(1, 5);
         minLevel     = 0;
         cost         = 0;
         chamberNum   = 100;
-        mobMinLevel  = 0;
-        mobMaxLevel  = 999;  // or any upper bound you like
+        int mobNum  = distrib(gen);  
+        for (int i = 0; i < chamberNum-1; i++){
+            Chamber c(false, 5.0*scale, 0, i, distrib1(gen), mobNum);
+            chambers.push_back(c); 
+        }
+        Chamber c(true, 5.0*scale, 0, 10, distrib1(gen), mobNum);
+        chambers.push_back(c);
     }
 }
 

@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include "Chamber.hpp"
 
 using namespace std;
 
@@ -16,8 +17,11 @@ class Dungeon {
         int mobMaxLevel;
         int cost;
         int chamberNum;
-        // int mobNum;
+        int bossLevel;
         float scalingFactor;
+        vector<Chamber> chambers;
+        int totalReward;
+        float scale;
     public:
         Dungeon(string rank);
         int getCost() const; // return bdskn rank

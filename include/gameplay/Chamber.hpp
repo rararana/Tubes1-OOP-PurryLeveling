@@ -3,18 +3,11 @@
 
 #include <iostream>
 #include <vector>
+#include <utility>
 #include "./core/Character.hpp"
 
 class Mob;
 class Item;
-
-struct Reward {
-    int exp;
-    int gold;
-    //Item bonusItem;
-
-    //ctor
-};
 
 using namespace std;
 
@@ -27,16 +20,18 @@ class Chamber {
         int penalty;
         int mobMinLevel;
         int mobMaxLevel;
+        int bossLevel;
         int mobNum;
-        Reward chamberReward;
+        pair<int, int> chamberReward;
 
     public:
-        Chamber(bool bossRoom, float scalingFactor, int min, int max);
-        int startBattle(); //0 klo menang, 1 kalau  kalah, 2 kalau kabur
-        void setReward(int exp, int gold); 
-        Reward getReward() const;
-        void setPenalty();
+        Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossLevel, int mobNum);
+        int initializeMobs(); 
+        void addReward(int exp, int gold); 
+        pair<int, int> getReward() const;
+        void addPenalty(int p);
         int getPenalty() const;
+        vector<Mob> getMobs() const;
 
 };
 
