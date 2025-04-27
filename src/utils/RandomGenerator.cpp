@@ -1,16 +1,19 @@
-#include "../../include/utils/RandomGenerator.hpp"
-#include <random>
+#include "RandomGenerator.hpp"
 
-// Constructor
-RandomGenerator::RandomGenerator(int lower, int upper): gen(rd()), dist(lower, upper) {}
+std::random_device RandomGenerator::rd;
+std::mt19937 RandomGenerator::gen(RandomGenerator::rd());
 
-// Function to generate a random number
-int RandomGenerator::getRandomValue() {
+
+void RandomGenerator::init() {
+    gen.seed(rd());
+}
+
+int RandomGenerator::getRandomValue(int lower, int upper) {
+    std::uniform_int_distribution<> dist(lower, upper);
     return dist(gen);
 }
 
-// Untuk ngecek apakah sukses atau tidak sesuai input probabilitas
-bool RandomGenerator::roll(float prob){
-    if(dist(gen) < prob) return true;
-    return false;
+bool RandomGenerator::roll(float prob) {
+    std::uniform_real_distribution<> dist(0.0, 1.0);
+    return dist(gen) < prob;
 }

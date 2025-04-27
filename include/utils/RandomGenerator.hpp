@@ -5,19 +5,18 @@
 
 class RandomGenerator {
 private:
-    std::random_device rd;
-    std::mt19937 gen;
-    std::uniform_real_distribution<> dist;
+    static std::random_device rd;
+    static std::mt19937 gen;
 
 public:
-    // Constructor
-    RandomGenerator(int lower = 0, int upper = 1);
+    // Inisialisasi generator (optional)
+    static void init();
 
-    // Function to generate a random number
-    int getRandomValue();
+    // Method to generate a random integer dalam range
+    static int getRandomValue(int lower = 0, int upper = 1);
 
-    // Untuk ngecek apakah sukses atau tidak sesuai input probabilitas
-    bool roll(float prob);
+    // Method to generate success from a probability value
+    static bool roll(float prob);
 };
 
 #endif
