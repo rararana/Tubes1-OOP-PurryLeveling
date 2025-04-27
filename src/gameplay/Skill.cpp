@@ -74,6 +74,10 @@ void Skill::removeEffect(string effectName){
     }
 }
 
+void Skill::setManaCost(double mana) {
+    manaCost = mana;
+}
+
 string Skill::getSkillName() const{
     return skillName;
 }
@@ -89,9 +93,9 @@ double Skill::getDamage() const{
 int Skill::getEffectCount() const{
     return effectCount;
 }
-vector<float> Skill::getEffectChance() const{
+const vector<float>& Skill::getEffectChance() const{
     return effectChance;
 }
-vector<Effect*> Skill::getEffects() const{
+const vector<Effect*>& Skill::getEffects() const{
     return effects;
 }

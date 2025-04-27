@@ -1,4 +1,5 @@
-#include "../include/system/SkillPath.hpp"
+#include "SkillPath.hpp"
+#include "SkillException.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -40,6 +41,9 @@ void SkillPath::addSkill(Skill *skill){
 }
 
 Skill& SkillPath::learn(){
+    if (advancedSkills.empty()) {
+        throw AllSkillPathLearned();
+    }
     Skill *newSkill = advancedSkills.front();
     advancedSkills.pop();
     return *newSkill;

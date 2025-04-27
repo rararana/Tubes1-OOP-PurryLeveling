@@ -25,4 +25,11 @@ class NoEffectFound : public exception {
         }
 };
 
-#endif // !SKILL_EXCEPTION_HPP
+class AllSkillPathLearned : public exception {
+    public:
+        const char* what() const noexcept override {
+            return "You have learned all skills in this Skill Path.";
+        }
+};
+
+#endif  // !SKILL_EXCEPTION_HPP

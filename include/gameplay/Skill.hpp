@@ -13,7 +13,8 @@ class Effect;
 class Skill {
 private:
     const string skillName;
-    const double manaCost, masteryCost, damage;
+    const double masteryCost, damage;
+    double manaCost;
     vector<float> effectChance; //[0..1]
     vector<Effect*> effects;
     int effectCount;
@@ -36,13 +37,14 @@ public:
     void addEffect(Effect* effect, float chance);
     void removeEffect(string effectName);
 
+    void setManaCost(double mana);
     string getSkillName() const;
     double getManaCost() const;
     double getMasteryCost() const;
     double getDamage() const;
     int getEffectCount() const;
-    vector<float> getEffectChance() const;
-    vector<Effect*> getEffects() const;
+    const vector<float>& getEffectChance() const;
+    const vector<Effect*>& getEffects() const;
 };
 
 #endif
