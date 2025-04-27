@@ -8,12 +8,14 @@ Character::Character(std::string name, int maxHealth, int healthRegen, int maxMa
 Unit(name, 0, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), exp(0), mastery(0), gold(0) {}
 
 // copy constructor
-Character::Character(const Character& other) : Unit(other), exp(other.exp), mastery(other.mastery), gold(other.gold), inventory(other.inventory) {}
+Character::Character(const Character& other) : Unit(other), type(other.type), exp(other.exp), mastery(other.mastery), gold(other.gold), 
+inventory(other.inventory) {}
 
 // assignment operator
 Character& Character::operator=(const Character& other) {
     if (this != &other) {
         Unit::operator=(other);
+        type = other.type;
         exp = other.exp;
         mastery = other.mastery;
         gold = other.gold;
@@ -26,6 +28,9 @@ Character& Character::operator=(const Character& other) {
 Character::~Character() {}
 
 // getters
+std::string Character::getType() const{
+    return type;
+}
 int Character::getExp() const{
     return exp;
 }
@@ -37,6 +42,9 @@ int Character::getGold() const{
 }
 
 // setters
+void Character::setType(std::string type){
+    this->type = type;
+}
 void Character::setExp(int exp){
     this->exp = exp;
 }
@@ -69,6 +77,7 @@ void Character::levelUp(){
     setAgility(getAgility() + 3);
     setStrength(getStrength() + 3);
     setIntelligence(getIntelligence() + 3); 
+    level++;
     std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
 void Character::buyItem(std::string item){ // temp, nanti type Item

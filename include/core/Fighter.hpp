@@ -29,6 +29,7 @@ class Fighter : public Character {
         void setBlockChance(float blockChance);
         
         // other methods
+        void attack(Unit& target);
         void takeDamage(int damage) override;
         void useSkill(Skill skill, Character* target) ;
         void levelUp() override;

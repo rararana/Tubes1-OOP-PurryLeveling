@@ -1,0 +1,46 @@
+#include "../include/system/SkillPath.hpp"
+#include <iostream>
+#include <string>
+#include <vector>
+using namespace std;
+
+SkillPath::SkillPath(string skillPathName, Skill *baseSkill): skillPathName(skillPathName), baseSkill(baseSkill){
+    advancedSkills.push(baseSkill);
+}
+
+//Copy constructor
+SkillPath::SkillPath(const SkillPath& other): skillPathName(other.skillPathName), baseSkill(other.baseSkill){
+    this->advancedSkills = other.advancedSkills;
+}
+
+//Destructor
+SkillPath::~SkillPath(){
+    while(!advancedSkills.empty()){
+        delete advancedSkills.front(); 
+        advancedSkills.pop();      
+    }
+}
+
+//Assignment operator
+SkillPath& SkillPath::operator=(const SkillPath& other){
+    if(this != &other) this->advancedSkills = other.advancedSkills;
+    return *this;
+}
+
+string SkillPath::getSkillPathName() const{
+    return skillPathName;
+}
+
+Skill& SkillPath::getBaseSkill() const{
+    return *baseSkill;
+}
+
+void SkillPath::addSkill(Skill *skill){
+    advancedSkills.push(skill);
+}
+
+Skill& SkillPath::learn(){
+    Skill *newSkill = advancedSkills.front();
+    advancedSkills.pop();
+    return *newSkill;
+}

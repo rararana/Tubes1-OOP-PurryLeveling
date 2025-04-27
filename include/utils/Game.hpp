@@ -6,22 +6,10 @@
 #include "Inventory.hpp"
 #include "Skill.hpp"
 #include "Mob.hpp"
+#include "Config.hpp"
 #include <vector>
 #include <map>
 #include <variant>
-
-struct ShopInfo {
-    Rarity rarity;
-    int price, stock;
-};
-
-struct ItemInfo {
-    string name;
-    ItemType type;
-    Rarity rarity;
-    int baseStat;
-    vector<string> effectsName;
-};
 
 /* TO DO */
 // 1. is mob bikin derived class nya sendiri?
@@ -35,8 +23,8 @@ class Game {
     private:
         // Game
         static map<string, Skill> skillsConfig; // key = name
-        static map<string, ItemInfo> itemsConfig; // key = id, value = props
-        static map<string, ShopInfo> shopConfig; // key = itemName
+        static map<string, ItemsConfig> itemsConfig; // key = id, value = props
+        static map<string, ShopConfig> shopConfig; // key = itemName
 
         // user
         // static Character* player;
@@ -47,8 +35,8 @@ class Game {
         static void end();
         void startDungeon();
         static map<string, Skill> &getSkillsConfig();
-        static map<string, ItemInfo> &getItemsConfig();
-        static map<string, ShopInfo>  &getShopConfig();
+        static map<string, ItemsConfig> &getItemsConfig();
+        static map<string, ShopConfig>  &getShopConfig();
 };
 
 #endif // GAME_HPP

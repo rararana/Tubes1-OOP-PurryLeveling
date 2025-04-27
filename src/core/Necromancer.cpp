@@ -1,12 +1,13 @@
 #include "../../include/core/Necromancer.hpp"
 
 // default constructor
-Necromancer::Necromancer(std::string name) : Character(name), summon(0), summonChance(0.1) {}
+Necromancer::Necromancer(std::string name) : Character(name), type("Necromancer"), summon(0), summonChance(0.1) {}
 
 // user-defined constructor
 Necromancer::Necromancer(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, 
 int intelligence, int agility, float blockChance, float summonChance) 
-: Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), summon(0), summonChance(summonChance) {}
+: Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), type("Necromancer"),
+summon(0), summonChance(summonChance) {}
 
 // copy constructor
 Necromancer::Necromancer(const Necromancer& other) : Character(other), summon(other.summon), summonChance(other.summonChance) {}

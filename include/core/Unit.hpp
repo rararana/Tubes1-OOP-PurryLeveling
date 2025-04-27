@@ -1,9 +1,12 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
+
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
+#include "../../include/system/Skill.hpp"
+#include "../../include/system/Effect.hpp"
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100
@@ -13,6 +16,9 @@
 #define DEFAULT_STRENGTH 10
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
+
+class Skill; // forward declaration
+class Effect;
 
 class Unit {
     protected:
@@ -36,7 +42,7 @@ class Unit {
 
         // user-defined constructor
         Unit(std::string name, int level, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
-        
+  
         // copy constructor
         Unit(const Unit& other);
         
@@ -79,10 +85,10 @@ class Unit {
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(Skill skill, Character* target) = 0; // pure virtual function
+        virtual void useSkill(Skill& skill, Unit *target);
         void addSkill(Skill skill);
-        void removeSkill(Skill skill);
-        void addSkillPath(SkillPath skillPath);
+        void removeSkill(std::string skill);
+        void addSkillPath(std::string skillPath);
         void addEffect(std::string effect);
         void removeEffect(std::string effect);
         virtual void reset();
