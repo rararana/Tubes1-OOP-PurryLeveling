@@ -1,4 +1,4 @@
-#include "../../include/core/Unit.hpp"
+#include "Unit.hpp"
 // attack hp segede 5 remeh, 10 mid
 // nambah multiplier 0.2 
 // stats awal semua 5
@@ -155,27 +155,27 @@ void Unit::restoreMana(int amount){
         currentMana = maxMana;
     }
 }
-void Unit::useSkill(std::string skillName, Unit& target){ 
+void Unit::useSkill(Skill& skillName, Unit& target){ 
     // TO DO!
 }
-void Unit::addSkill(std::string skill){ // temp, nanti vector of Skill
+void Unit::addSkill(Skill skill){ // temp, nanti vector of Skill
     skills.push_back(skill);
 }
-void Unit::removeSkill(std::string skill){ // temp, nanti cari nama skill di vector of Skill
+void Unit::removeSkill(Skill& skill){ // temp, nanti cari nama skill di vector of Skill
     auto it = find(skills.begin(), skills.end(), skill);
     if (it != skills.end()) {
         skills.erase(it);
     }
 }
 
-void Unit::addSkillPath(std::string skillPath){ // temp, nanti vector of SkillPath
+void Unit::addSkillPath(SkillPath skillPath){ // temp, nanti vector of SkillPath
     skillPaths.push_back(skillPath);
 }
 
-void Unit::addEffect(std::string effect){ // temp, nanti vector of Effect
+void Unit::addEffect(Effect& effect){ // temp, nanti vector of Effect
     activeEffects.push_back(effect);
 }
-void Unit::removeEffect(std::string effect){ // temp, nanti cari nama effect di vector of Effect
+void Unit::removeEffect(Effect& effect){ // temp, nanti cari nama effect di vector of Effect
     auto it = find(activeEffects.begin(), activeEffects.end(), effect);
     if (it != activeEffects.end()) {
         activeEffects.erase(it);

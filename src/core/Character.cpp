@@ -1,4 +1,4 @@
-#include "../../include/core/Character.hpp"
+#include "Character.hpp"
 
 // default constructor
 Character::Character(std::string name) : Unit(name), exp(0), mastery(0), gold(0) {}
@@ -56,7 +56,7 @@ void Character::setGold(int gold){
 }
 
 // other methods
-void Character::useSkill(std::string skillName, Character& target){
+void Character::useSkill(Skill& skillName, Unit& target){
     // temp, nanti cari nama Skill di vector of Skill
 }
 void Character::addExp(int exp){
@@ -88,13 +88,13 @@ void Character::buyItem(std::string item){ // temp, nanti type Item
         std::cout << "Not enough gold!" << std::endl;
     }
 } 
-void Character::sellItem(std::string item){ // temp, nanti type Item
+void Character::sellItem(Item& item){ // temp, nanti type Item
     bool found = false;
     // find the item in the inventory, not done
     auto it = find(inventory.begin(), inventory.end(), item);
     if (found){
         inventory.erase(it);
-        gold += 100; // nanti change 100 to item.getPrice()
+        gold += item.getPrice(); // nanti change 100 to item.getPrice()
     } else {
         std::cout << "Item not found in inventory!" << std::endl;
     }
