@@ -41,7 +41,7 @@ void Berserker::attack(Unit& target) {
     target.takeDamage(getAttackDamage() * rageMultiplier);
     setRageMultiplier(getRageMultiplier() + 0.2); 
 }
-void Berserker::useSkill(Skill& skill, Character& target) {
+void Berserker::useSkill(Skill& skill, Unit& target) {
     Character::useSkill(skill, target);
     setRageMultiplier(getRageMultiplier() + 0.5);
 }

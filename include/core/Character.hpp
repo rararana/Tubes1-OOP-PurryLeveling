@@ -9,7 +9,7 @@ class Character : public Unit {
         int exp;
         int mastery;
         int gold;
-        std::vector<std::string> inventory; // temp, nanti vector of Item
+        std::vector<Item> inventory; // temp, nanti vector of Item
         std::string type;
   
     public:
@@ -42,13 +42,13 @@ class Character : public Unit {
   
         
         // other methods
-        virtual void attack(Unit& target);
-        virtual void useSkill(Skill& skill, Unit& target); 
+        void attack(Unit& target);
         void addExp(int exp);
         void addGold(int gold);
         void addMastery(int mastery);
         virtual void levelUp();
-        void buyItem(std::string item); // temp, nanti type Item
-        void sellItem(Item& item); // temp, nanti type Item
+        void buyItem(Item& item);
+        void sellItem(Item& item);
+        void useItem(Item& item);
 };
 #endif

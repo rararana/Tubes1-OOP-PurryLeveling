@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include <algorithm>
+#include "Effect.hpp"
 #include "Skill.hpp"
 #include "SkillPath.hpp"
 
@@ -17,7 +18,7 @@
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
 
-class Skill; // forward declaration
+class Skill;
 class Effect;
 
 class Unit {
@@ -81,7 +82,7 @@ class Unit {
         void setAgility(int agility);
 
         // other methods
-        virtual void attack(Unit& target); 
+        virtual void attack(Unit& target) = 0;
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);

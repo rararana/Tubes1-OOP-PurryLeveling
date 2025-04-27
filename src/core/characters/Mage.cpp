@@ -56,8 +56,8 @@ void Mage::attack(Unit& target) {
         setCurrentMana(getCurrentMana() + extraMana);
     }
 }
-void Mage::useSkill(Skill& skill, Character& target) {
-    skill.setManaCost(skill.getManaCost() - extraMana); // harusnya only ganti copy of the object, aka kurangin 1 kali aja
+void Mage::useSkill(Skill& skill, Unit& target) {
+    skill.setManaCost(skill.getManaCost() - extraMana);
     Character::useSkill(skill, target);
     setMagicDamage(getMagicDamage() + 0.2 * getIntelligence());
 }

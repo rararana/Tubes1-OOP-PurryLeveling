@@ -1,13 +1,6 @@
 #include "Unit.hpp"
-// attack hp segede 5 remeh, 10 mid
-// nambah multiplier 0.2 
-// stats awal semua 5
-// multiplier default 1.5
-// mana regen 5, health regen 5
-// max health 100, max mana 100
-// level up stat + 3, kalo speciality + 2 lagi
-// efek stat ke method 0.3, damage + 0.3 * stats
-// move attr level from character ke unit
+#include "RandomGenerator.hpp"
+#include "UnitException.hpp"
 
 // default constructor
 Unit::Unit(std::string name): name(name), level(0), currentHealth(MAX_HEALTH), maxHealth(MAX_HEALTH), healthRegen(DEFAULT_HEALTH_REGEN), currentMana(MAX_MANA), 
@@ -155,31 +148,41 @@ void Unit::restoreMana(int amount){
         currentMana = maxMana;
     }
 }
-void Unit::useSkill(Skill& skillName, Unit& target){ 
-    // TO DO!
-}
-void Unit::addSkill(Skill skill){ // temp, nanti vector of Skill
-    skills.push_back(skill);
-}
-void Unit::removeSkill(Skill& skill){ // temp, nanti cari nama skill di vector of Skill
-    auto it = find(skills.begin(), skills.end(), skill);
-    if (it != skills.end()) {
-        skills.erase(it);
+void Unit::useSkill(Skill& skill, Unit& target){ 
+    // TO DO -- PERLU DICEK LAGII BENER GINI GAAAAAAAA
+    target.takeDamage(skill.getDamage());
+    int i = 0;
+    for (Effect* eff : skill.getEffects()) {
+        if (RandomGenerator::roll(skill.getEffectChance()[i])) {
+            eff->apply(target);
+        }
+        i++;
     }
 }
+void Unit::addSkill(Skill skill){
+    skills.push_back(skill);
+}
+void Unit::removeSkill(Skill& skill){
+    auto it = find(skills.begin(), skills.end(), skill);
+    if (it == skills.end()) {
+        throw SkillNotFound();
+    }
+    skills.erase(it);
+}
 
-void Unit::addSkillPath(SkillPath skillPath){ // temp, nanti vector of SkillPath
+void Unit::addSkillPath(SkillPath skillPath){
     skillPaths.push_back(skillPath);
 }
 
-void Unit::addEffect(Effect& effect){ // temp, nanti vector of Effect
+void Unit::addEffect(Effect& effect){
     activeEffects.push_back(effect);
 }
-void Unit::removeEffect(Effect& effect){ // temp, nanti cari nama effect di vector of Effect
+void Unit::removeEffect(Effect& effect){
     auto it = find(activeEffects.begin(), activeEffects.end(), effect);
-    if (it != activeEffects.end()) {
-        activeEffects.erase(it);
+    if (it == activeEffects.end()) {
+        throw EffectNotFound();
     }
+    activeEffects.erase(it);
 }
 void Unit::reset(){ 
     currentHealth = maxHealth;

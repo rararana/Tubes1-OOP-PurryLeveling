@@ -32,7 +32,7 @@ class Fighter : public Character {
         // other methods
         void attack(Unit& target);
         void takeDamage(int damage) override;
-        void useSkill(Skill& skillName, Character& target) ;
+        void useSkill(Skill& skillName, Unit& target) ;
         void levelUp() override;
         void reset() override;
 };

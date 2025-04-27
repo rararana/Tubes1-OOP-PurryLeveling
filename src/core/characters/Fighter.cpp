@@ -50,7 +50,7 @@ void Fighter::takeDamage(int damage) {
     // normal damage
     Character::takeDamage(damage);
 }
-void Fighter::useSkill(Skill& skill, Character& target){
+void Fighter::useSkill(Skill& skill, Unit& target){
     Character::useSkill(skill, target);
     int healAmt = getMaxHealth() * 0.2;
     if (healAmt > 0.5 * getMaxHealth()) {
