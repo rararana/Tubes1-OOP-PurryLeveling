@@ -1,19 +1,17 @@
-#include "../../include/system/Skill.hpp"
-#include "../../include/system/Effect.hpp"
-//#include "Effect.cpp"
+#include "Skill.hpp"
+#include "Effect.hpp"
+#include "SkillException.hpp"
+
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
 
-Skill::Skill() : skillName("default"), manaCost(0), masteryCost(0), damage(0), effectCount(0);
+Skill::Skill() : skillName("noname"), manaCost(0), masteryCost(0), damage(0), effectCount(0) {};
 
 //User-defined constructor
-Skill::Skill(string skillName, double manaCost, double masteryCost, double damage/*, vector<float> effectChance, vector<Effect*> effects*/): 
+Skill::Skill(string skillName, double manaCost, double masteryCost, double damage): 
 skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage){
-    // this->effects = effects; 
-    // this->effectChance = effectChance;
-    // this->effectCount = effects.size();
     effectCount = 0;
 }
 
@@ -43,8 +41,8 @@ Skill& Skill::operator=(const Skill& other){
 }
 
 void Skill::addEffect(Effect* effect, float chance){
-    if (effectCount >= MAX_SKILL_CAPACITY) {
-        cout << "Penuh:(" << endl;
+    if (effectCount >= MAX_EFFECT_CAPACITY) {
+        throw EffectCapacityFull();
     } else {
         effects.push_back(effect); 
         effectChance.push_back(chance);
@@ -52,8 +50,9 @@ void Skill::addEffect(Effect* effect, float chance){
     }
 }
 void Skill::removeEffect(string effectName){
-    if(effectCount == 0) cout << "Kosong:(" << endl; //NTAR KASIH EXCEPTION
-    else{
+    if (effectCount == 0) {
+        throw NoEffectInSkill();
+    } else {
         int idx = -1;
         for(int i=0; i<effectCount; i++){
             if(effects[i]->getEffectName() == effectName){
@@ -64,10 +63,13 @@ void Skill::removeEffect(string effectName){
                 break;
             }
         }
-        if(idx == -1) cout << "Effect dengan nama " << effectName << " tidak ditemukan" << endl; //JADIIN EXCEPTION
+
+        if(idx == -1) {
+            throw NoEffectFound();
+        }
         else{
-            for(int i=idx; i<MAX_SKILL_CAPACITY-1; i++) effects[i] = effects[i+1];
-            for(int i=idx; i<MAX_SKILL_CAPACITY-1; i++) effectChance[i] = effectChance[i+1];
+            for(int i=idx; i<MAX_EFFECT_CAPACITY-1; i++) effects[i] = effects[i+1];
+            for(int i=idx; i<MAX_EFFECT_CAPACITY-1; i++) effectChance[i] = effectChance[i+1];
         }
     }
 }

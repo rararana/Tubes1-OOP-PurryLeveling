@@ -6,6 +6,8 @@
 #include <vector>
 using namespace std;
 
+#define MAX_EFFECT_CAPACITY 100
+
 class Effect;
 
 class Skill {
@@ -15,12 +17,12 @@ private:
     vector<float> effectChance; //[0..1]
     vector<Effect*> effects;
     int effectCount;
-    const int MAX_SKILL_CAPACITY = 100;
+
 public:
     Skill();
 
     //User-defined constructor
-    Skill(string skillName, double manaCost, double masteryCost, double damage/*, vector<float> effectChance, vector<Effect*> effects*/);
+    Skill(string skillName, double manaCost, double masteryCost, double damage);
 
     //Copy constructor
     Skill(const Skill&);
