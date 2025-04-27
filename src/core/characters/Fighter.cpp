@@ -1,13 +1,17 @@
-#include "../../include/core/Fighter.hpp"
+#include "Fighter.hpp"
 
 // default constructor
-Fighter::Fighter(std::string name) : Character(name), type("Fighter"), blockChance(0.1) {}
+Fighter::Fighter(std::string name) : Character(name), blockChance(0.1) {
+    setType("Fighter");
+}
         
 // user-defined constructor
 Fighter::Fighter(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, 
 int intelligence, int agility, float blockChance) : 
-Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), type("Fighter"),
-blockChance(blockChance) {}
+Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
+blockChance(blockChance) {
+    setType("Fighter");
+}
 
 // copy constructor
 Fighter::Fighter(const Fighter& other) : Character(other), blockChance(other.blockChance) {}
@@ -39,14 +43,14 @@ void Fighter::attack(Unit& target) {
     target.takeDamage(getAttackDamage());
 }
 void Fighter::takeDamage(int damage) {
-    if (RandomGenerator::getRandomValue() < blockChance) {
+    if (RandomGenerator::roll(blockChance)) {
         // block the attack
         return;
     }
     // normal damage
     Character::takeDamage(damage);
 }
-void Fighter::useSkill(Skill skill, Character* target){
+void Fighter::useSkill(Skill& skill, Character& target){
     Character::useSkill(skill, target);
     int healAmt = getMaxHealth() * 0.2;
     if (healAmt > 0.5 * getMaxHealth()) {

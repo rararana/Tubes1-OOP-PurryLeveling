@@ -1,9 +1,10 @@
 #ifndef FIGHTER_HPP
 #define FIGHTER_HPP
 #include "Character.hpp"
+#include "RandomGenerator.hpp"
 
 class Fighter : public Character {
-    protected:
+    private:
         float blockChance;
     public:
         // default constructor
@@ -29,8 +30,9 @@ class Fighter : public Character {
         void setBlockChance(float blockChance);
         
         // other methods
+        void attack(Unit& target);
         void takeDamage(int damage) override;
-        void useSkill(std::string skillName, Character& target) ;
+        void useSkill(Skill& skillName, Character& target) ;
         void levelUp() override;
         void reset() override;
 };

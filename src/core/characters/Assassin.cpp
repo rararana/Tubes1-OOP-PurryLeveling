@@ -1,23 +1,27 @@
 #include "Assassin.hpp"
 
 // default constructor
-Assassin::Assassin(std::string name) : Character(name), criticalChance(0.1), criticalMultiplier(1){}
+Assassin::Assassin(std::string name) : Character(name), criticalChance(0.1), criticalMultiplier(1.5){
+    type = "Assassin";
+}
 
 // user-defined constructor
 Assassin::Assassin(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, 
-int strength, int intelligence, int agility, float criticalChance)
-: Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), 
-criticalChance(criticalChance), criticalMultiplier(1){}
+int strength, int intelligence, int agility, float criticalChance, float criticalMultiplier)
+    : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
+    criticalChance(criticalChance), criticalMultiplier(criticalMultiplier){
+    type = "Assassin";
+}
 
 // copy constructor
-Assassin::Assassin(const Assassin& other) : Character(other), criticalChance(other.criticalChance), criticalMultiplier(1){}
+Assassin::Assassin(const Assassin& other) : Character(other), criticalChance(other.criticalChance), criticalMultiplier(other.criticalMultiplier){}
 
 // assignment operator
 Assassin& Assassin::operator=(const Assassin& other){
     if (this != &other) {
         Character::operator=(other);
         criticalChance = other.criticalChance;
-        criticalMultiplier = 1;
+        criticalMultiplier = other.criticalMultiplier;
     }
     return *this;
 }
@@ -42,23 +46,29 @@ void Assassin::setCriticalMultiplier(float multiplier){
 }
 
 // other methods
-void Assassin::attack(Unit& target){
-    float randomValue = static_cast<float>(rand()) / static_cast<float>(RAND_MAX);
-    if (randomValue < criticalChance) {
-        // Critical hit
-        target.takeDamage(getAttackDamage() * criticalMultiplier);
+void Assassin::attack(Unit& target){ 
+    if (RandomGenerator::getRandomValue() < criticalChance) {
+        // critical hit
+        target.takeDamage(getAttackDamage() * getCriticalMultiplier());
     } else {
-        // Normal hit
+        // normal hit
         target.takeDamage(getAttackDamage());
     }
 }
 void Assassin::takeDamage(int damage){
-    // miss chance based on agility
-    currentHealth -= damage;
+    float agilityRatio = getAgility() / 100.0;
+    float maxMissChance = 0.8;
+    if (agilityRatio > maxMissChance) {
+        agilityRatio = maxMissChance;
+    }
+    if (RandomGenerator::roll(agilityRatio)) {
+        // missed attack
+        return;
+    } 
+    // normal damage
+    Character::takeDamage(damage);
 }
 void Assassin::levelUp(){
     Character::levelUp();
-    setAgility(getAgility() + 5); // temp dulu soalnya rumus pake agility etc blm dibikin 
-    setStrength(getStrength() + 3);
-    setIntelligence(getIntelligence() + 3);
+    setAgility(getAgility() + 2);
 }   

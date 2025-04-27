@@ -17,26 +17,25 @@ using namespace std;
 
 /* TO DO */
 
-class BasicMob : public Unit {
-    private:
+class Mob : public Unit {
+    protected:
         const int healValue;
         shared_ptr<Item> itemLoot = nullptr;
         float lootChance = 0.0;
-
     public:
-        BasicMob(int id, int level, int scalingFactor);
-        shared_ptr<Item> dropLoot();
+        Mob(string name, int healValue);
+        shared_ptr<Item> dropLoot(); // return nullptr if not loot
+        int getHealValue() const;
 };
 
-class BossMob : public Unit {
-    private:
-        const int healValue;
-        shared_ptr<Item> itemLoot = nullptr;
-        float lootChance = 0.0;
+class BasicMob : public Mob {
+    public:
+        BasicMob(int id, int level, int scalingFactor);
+};
 
+class BossMob : public Mob {
     public:
         BossMob(int id, int level, int scalingFactor);
-        shared_ptr<Item> dropLoot();
 };
 
 #endif // MOB_HPP

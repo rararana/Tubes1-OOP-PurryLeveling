@@ -1,4 +1,4 @@
-#include "../../include/core/Necromancer.hpp"
+#include "Necromancer.hpp"
 
 // default constructor
 Necromancer::Necromancer(std::string name) : Character(name), type("Necromancer"), summon(0), summonChance(0.1) {}

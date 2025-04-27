@@ -1,14 +1,20 @@
-#include "../../include/core/Mage.hpp"
+#include "Mage.hpp"
 // default constructor
-Mage::Mage(std::string name) : Character(name), type("Mage"), extraMana(3), magicDamage(0) {}
+Mage::Mage(std::string name) : Character(name), extraMana(3), magicDamage(0) {
+    type = "Mage";
+}
 
 // user-defined constructor
 Mage::Mage(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, 
 int agility, float blockChance, int extraMana) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
-type("Mage"), extraMana(extraMana), magicDamage(0) {}
+extraMana(extraMana), magicDamage(0) {
+    type = "Mage";
+}
 
 // copy constructor
-Mage::Mage(const Mage& other) : Character(other), extraMana(other.extraMana), magicDamage(other.magicDamage) {}
+Mage::Mage(const Mage& other) : Character(other), extraMana(other.extraMana), magicDamage(other.magicDamage) {
+    type = "Mage";
+}
 
 // assignment operator
 Mage& Mage::operator=(const Mage& other) {
@@ -50,8 +56,8 @@ void Mage::attack(Unit& target) {
         setCurrentMana(getCurrentMana() + extraMana);
     }
 }
-void Mage::useSkill(Skill skill, Character* target) {
-    skill.Skill::setManaCost(skill.getManaCost() - extraMana); // harusnya only ganti copy of the object, aka kurangin 1 kali aja
+void Mage::useSkill(Skill& skill, Character& target) {
+    skill.setManaCost(skill.getManaCost() - extraMana); // harusnya only ganti copy of the object, aka kurangin 1 kali aja
     Character::useSkill(skill, target);
     setMagicDamage(getMagicDamage() + 0.2 * getIntelligence());
 }

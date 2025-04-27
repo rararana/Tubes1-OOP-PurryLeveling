@@ -1,15 +1,16 @@
-#include "../../include/system/Effect.hpp"
-#include "../../include/Unit.hpp"
+#include "Effect.hpp"
+#include "Unit.hpp"
+
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
 
-Effect::Effect(string effectName, string description, int duration): effectName(effectName), description(description), duration(duration){
+Effect::Effect(string effectName, string description, int duration)
+    : effectName(effectName), description(description), duration(duration){
     this->remainingDuration = duration;
 }
 
-//Destructor
 Effect::~Effect(){}
 
 void Effect::setRemainingDuration(int remainingDuration){

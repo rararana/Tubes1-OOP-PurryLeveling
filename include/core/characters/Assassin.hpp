@@ -1,9 +1,10 @@
 #ifndef ASSASSIN_HPP
 #define ASSASSIN_HPP
 #include "Character.hpp"
+#include "RandomGenerator.hpp"
 
 class Assassin : public Character {
-    protected:
+    private:
         float criticalChance;
         float criticalMultiplier;
     
@@ -13,7 +14,7 @@ class Assassin : public Character {
         
         // user-defined constructor
         Assassin(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, 
-        int strength, int intelligence, int agility, float criticalChance);
+        int strength, int intelligence, int agility, float criticalChance, float criticalMultiplier);
         
         // copy constructor
         Assassin(const Assassin& other);

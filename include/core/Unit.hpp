@@ -5,8 +5,8 @@
 #include <string>
 #include <vector>
 #include <algorithm>
-#include "../../include/system/Skill.hpp"
-#include "../../include/system/Effect.hpp"
+#include "Skill.hpp"
+#include "SkillPath.hpp"
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100
@@ -31,10 +31,10 @@ class Unit {
         int maxMana;
         int manaRegen;
         int attackDamage;
-        std::vector<std::string> skills; // temp, nanti vector of Skill
-        std::vector<std::string> activeEffects; // temp, nanti vector of Effect
+        std::vector<Skill> skills;
+        std::vector<Effect> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
-        std::vector<std::string> skillPaths; // temp, nanti vector of SkillPath
+        std::vector<SkillPath>skillPaths;
 
     public:
         // default constructor
@@ -85,12 +85,13 @@ class Unit {
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(Skill& skill, Unit *target);
+        virtual void useSkill(Skill& skill, Unit& target);
         void addSkill(Skill skill);
-        void removeSkill(std::string skill);
-        void addSkillPath(std::string skillPath);
-        void addEffect(std::string effect);
-        void removeEffect(std::string effect);
+        void removeSkill(Skill& skill);
+        void addSkillPath(SkillPath skillPath);
+        void addEffect(Effect& effect);
+        void removeEffect(Effect& effect);
         virtual void reset();
-};  
+};
+
 #endif // UNIT_HPP

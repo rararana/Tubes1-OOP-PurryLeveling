@@ -1,5 +1,5 @@
+#include "Character.hpp"
 #include "Enchant.hpp"
-#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -10,12 +10,12 @@ Enchant::Enchant(): Effect("Enchant", "For 4 turns, basic attacks scale with hal
 Enchant::~Enchant(){}
 
 //Ngasih effect di suatu unit
-void Enchant::apply(Unit *unit, Unit *other = nullptr){ 
-    attackDamageDiff = (unit->getAttackDamage()*0.5*unit->getIntelligence())-unit->getAttackDamage();
-    unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff);
+void Enchant::apply(Unit& unit, Unit *other = nullptr){ 
+    attackDamageDiff = (unit.getAttackDamage()*0.5*unit.getIntelligence())-unit.getAttackDamage();
+    unit.setAttackDamage(unit.getAttackDamage()+attackDamageDiff);
 }
 
 //Menghilangkan effect di suatu unit
-void Enchant::remove(Unit *unit, Unit *other = nullptr){ 
-    unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
+void Enchant::remove(Unit& unit, Unit *other = nullptr){ 
+    unit.setAttackDamage(unit.getAttackDamage()-attackDamageDiff); 
 }

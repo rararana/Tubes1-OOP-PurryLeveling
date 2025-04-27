@@ -1,5 +1,5 @@
+#include "Character.hpp"
 #include "Defense.hpp"
-#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -9,11 +9,11 @@ Defense::Defense(): Effect("Defense", "Increases resistance to incoming damage, 
 Defense::~Defense(){}
 
 //Ngasih effect di suatu unit
-void Defense::apply(Unit *unit, Unit *other = nullptr){ 
-    unit->setAttackDamage(unit->getAttackDamage()-3);
+void Defense::apply(Unit& unit, Unit *other = nullptr){ 
+    unit.setAttackDamage(unit.getAttackDamage()-3);
 }
 
 //Menghilangkan effect di suatu unit
-void Defense::remove(Unit *unit, Unit *other = nullptr){ 
-    unit->setAttackDamage(unit->getAttackDamage()+3); 
+void Defense::remove(Unit& unit, Unit *other = nullptr){ 
+    unit.setAttackDamage(unit.getAttackDamage()+3); 
 }

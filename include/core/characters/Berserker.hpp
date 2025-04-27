@@ -3,7 +3,7 @@
 #include "Character.hpp"
 
 class Berserker : public Character {
-    protected:
+    private:
         float rageMultiplier;
     
     public:
@@ -31,7 +31,7 @@ class Berserker : public Character {
         
         // other methods
         void attack(Unit& target) override;
-        void useSkill(std::string skillName, Character& target);
+        void useSkill(Skill& skillName, Character& target);
         void levelUp() override;
         void reset() override;
 };

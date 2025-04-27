@@ -23,8 +23,22 @@ vector<tuple<string, int, string>> bossMobData = {
 map<string, Skill> skillData; // dari Game
 map<string, pair<string, float>> mobLoot; // dari Game <mobName, <idItem, chance>>
 
+Mob::Mob(string name, int healVal) : Unit(name), healValue(healVal) {}
+
+int Mob::getHealValue() const {
+    return healValue;
+}
+
+shared_ptr<Item> Mob::dropLoot() {
+    RandomGenerator rng;
+    if (itemLoot != nullptr && rng.roll(lootChance)) {
+        return itemLoot;
+    }
+    return nullptr;
+}
+
 BasicMob::BasicMob(int id, int _level, int scalingFactor) 
-    : Unit(get<0>(basicMobData[id])), healValue(get<1>(basicMobData[id])) {
+    : Mob(get<0>(basicMobData[id]), get<1>(basicMobData[id])) {
     string name = get<0>(basicMobData[id]);
     setLevel(_level);
     setStrength(scalingFactor * (DEFAULT_STRENGTH + (3*_level)));
@@ -40,16 +54,8 @@ BasicMob::BasicMob(int id, int _level, int scalingFactor)
     }
 }
 
-shared_ptr<Item> BasicMob::dropLoot() {
-    RandomGenerator rng;
-    if (itemLoot != nullptr && rng.roll(lootChance)) {
-        return itemLoot;
-    }
-    return nullptr;
-}
-
 BossMob::BossMob(int id, int _level, int scalingFactor) 
-    : Unit(get<0>(bossMobData[id])), healValue(get<1>(bossMobData[id])) {
+    : Mob(get<0>(bossMobData[id]), get<1>(bossMobData[id])) {
     string name = get<0>(basicMobData[id]);
     setLevel(_level);
     setStrength(scalingFactor * (STRENGTH_BOSS + (3*_level)));
@@ -67,12 +73,4 @@ BossMob::BossMob(int id, int _level, int scalingFactor)
         itemLoot = Item::createItem(lootItem->first);
         lootChance = lootItem->second.second;
     }
-}
-
-shared_ptr<Item> BossMob::dropLoot() {
-    RandomGenerator rng;
-    if (itemLoot != nullptr && rng.roll(lootChance)) {
-        return itemLoot;
-    }
-    return nullptr;
 }

@@ -1,5 +1,5 @@
+#include "Character.hpp"
 #include "Absorb.hpp"
-#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -8,14 +8,14 @@ Absorb::Absorb(): Effect("Absorb", "Next turn target loses 30% of dealt damage. 
 
 Absorb::~Absorb(){}
 
-//Ngasih effect di suatu unit
+// Ngasih effect di suatu unit
 // unit = self, other = enemy
-void Absorb::apply(Unit *unit, Unit *other){
+void Absorb::apply(Unit& unit, Unit *other){
     if(getRemainingDuration() == 1){
-        unit->setCurrentHealth(unit->getCurrentHealth()+0.3*unit->getAttackDamage());
-        other->setCurrentHealth(unit->getCurrentHealth()-0.3*unit->getAttackDamage());
+        unit.setCurrentHealth(unit.getCurrentHealth()+0.3*unit.getAttackDamage());
+        if (other != nullptr) other->setCurrentHealth(unit.getCurrentHealth()-0.3*unit.getAttackDamage());
     }
 }
 
 //Menghilangkan effect di suatu unit
-void Absorb::remove(Unit *unit, Unit *other){}
+void Absorb::remove(Unit& unit, Unit *other){}

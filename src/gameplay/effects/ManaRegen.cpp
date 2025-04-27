@@ -1,6 +1,5 @@
-#include "ManaRegen.hpp"
-#include "Unit.hpp"
 #include "Character.hpp"
+#include "ManaRegen.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -10,11 +9,11 @@ ManaRegen::ManaRegen(): Effect("Mana Regen", "Restores a portion of the target's
 ManaRegen::~ManaRegen(){}
 
 //Ngasih effect di suatu unit
-void ManaRegen::apply(Unit *unit, Unit *other = nullptr){
-    Character* player = dynamic_cast<Character*>(unit);
+void ManaRegen::apply(Unit& unit, Unit *other = nullptr){
+    Character* player = dynamic_cast<Character*>(&unit);
     int manaMultiplier = max(1, player->getLevel()/2);
-    unit->setManaRegen(min(100, unit->getManaRegen()*manaMultiplier)); 
+    unit.setManaRegen(min(100, unit.getManaRegen()*manaMultiplier)); 
 }
 
 //Menghilangkan effect di suatu unit
-void ManaRegen::remove(Unit *unit, Unit *other = nullptr){}
+void ManaRegen::remove(Unit& unit, Unit *other = nullptr){}

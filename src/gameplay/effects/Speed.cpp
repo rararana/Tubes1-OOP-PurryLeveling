@@ -1,5 +1,5 @@
+#include "Character.hpp"
 #include "Speed.hpp"
-#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -9,12 +9,12 @@ Speed::Speed(): Effect("Speed", "Increases resistance to incoming damage, reduci
 Speed::~Speed(){}
 
 //Ngasih effect di suatu unit
-void Speed::apply(Unit *unit, Unit *other){
-    attackDamageDiff = unit->getAttackDamage();
-    unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff);
+void Speed::apply(Unit& unit, Unit *other){
+    attackDamageDiff = unit.getAttackDamage();
+    unit.setAttackDamage(unit.getAttackDamage()+attackDamageDiff);
 }
 
 //Menghilangkan effect di suatu unit
-void Speed::remove(Unit *unit, Unit *other){ 
-    unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
+void Speed::remove(Unit& unit, Unit *other){ 
+    unit.setAttackDamage(unit.getAttackDamage()-attackDamageDiff); 
 }

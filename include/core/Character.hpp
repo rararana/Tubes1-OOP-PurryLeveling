@@ -1,6 +1,7 @@
 #ifndef CHARACTER_HPP
 #define CHARACTER_HPP
 #include "Unit.hpp"
+#include "Item.hpp"
 
 class Character : public Unit {
     protected:
@@ -36,18 +37,18 @@ class Character : public Unit {
         // setters
         void setExp(int exp);
         void setMastery(int mastery);
-        void setGold(int gold);
+        void setGold(int gold); 
         void setType(std::string); 
   
         
         // other methods
-        void attack(Unit& target);
-        void useSkill(Skill skill, Character* target); 
+        virtual void attack(Unit& target);
+        virtual void useSkill(Skill& skill, Unit& target); 
         void addExp(int exp);
         void addGold(int gold);
         void addMastery(int mastery);
         virtual void levelUp();
         void buyItem(std::string item); // temp, nanti type Item
-        void sellItem(std::string item); // temp, nanti type Item
+        void sellItem(Item& item); // temp, nanti type Item
 };
 #endif

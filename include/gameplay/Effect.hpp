@@ -15,13 +15,10 @@ private:
     int remainingDuration;
 
 public:
-    //User-defined constructor
-    Effect(string effectName, string description, int duration); //set remainingDuration = duration
+    Effect(string effectName, string description, int duration);
 
-    //Destructor
     virtual ~Effect();
     
-    //Assignment operator
     Effect& operator=(const Effect&);
     
     void setRemainingDuration(int remainingDuration);
@@ -34,9 +31,9 @@ public:
     //Ngasih effect di suatu unit
     //Saat hanya menggunakan satu param, definisi unit sesuai dengan kamus effect
     //Saat menggunakan dua param, unit adalah self dan other adalah enemy
-    virtual void apply(Unit *unit, Unit *other = nullptr) = 0;
+    virtual void apply(Unit& unit, Unit *other = nullptr) = 0;
     //Menghilangkan effect di suatu unit
-    virtual void remove(Unit *unit, Unit *other = nullptr) = 0;
+    virtual void remove(Unit& unit, Unit *other = nullptr) = 0;
 };
 
 #endif
