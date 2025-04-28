@@ -89,7 +89,7 @@ void Character::levelUp(){
 }
 void Character::buyItem(Item& item){ 
     if (gold >= item.getPrice()) {
-        inventory.push_back(Item::createItem(item.getId()));
+        inventory.addItem(Item::createItem(item.getId()));
         gold -= 100;
     } else {
         throw NotEnoughGold();

@@ -29,13 +29,14 @@ class Game {
         static map<string, Effect*> effectsConfig; // key = name
 
         // user
-        // static Character* player;
+        static shared_ptr<Character> player;
 
     public:
         static void init();
         static void home();
         static void end();
         void startDungeon();
+        static shared_ptr<Character> getPlayer();
         static map<string, Skill> &getSkillsConfig();
         static map<string, ItemsConfig> &getItemsConfig();
         static map<string, ShopConfig>  &getShopConfig();

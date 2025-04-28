@@ -32,5 +32,4 @@ class ShopConfig {
         Rarity getRarity() const;
         int getBasePrice() const;
         int getStock() const;
-        void setStock(int _stock);
 };

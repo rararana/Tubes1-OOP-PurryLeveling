@@ -27,6 +27,12 @@
 // #include "Immunity.hpp"
 // #include "Reflect.hpp"
 
+// INCLUDE CHARACTER TYPES
+#include "Assassin.hpp"
+#include "Berserker.hpp"
+#include "Fighter.hpp"
+#include "Mage.hpp"
+#include "Necromancer.hpp"
 
 #include <iostream>
 #include <string>
@@ -58,7 +64,7 @@ Effect* &Game::getEffectsConfig(string& name) {
     return effectsConfig[name];
 }
 
-Character* &Game::getPlayer()  {
+shared_ptr<Character> Game::getPlayer() {
     return player;
 }
 
@@ -160,23 +166,23 @@ void Game::init() {
                 cin >> choice; cout << endl;
                 switch (choice) {
                     case 1:
-                        // player = new Fighter();
+                        player = make_shared<Fighter>();
                         valid = true;
                         break;
                     case 2:
-                        // player = new Mage();
+                        player = make_shared<Mage>();
                         valid = true;
                         break;
                     case 3:
-                        // player = new Assassin();
+                        player = make_shared<Assassin>();
                         valid = true;
                         break;
                     case 4:
-                        // player = new Necromancer();
+                        player = make_shared<Necromancer>();
                         valid = true;
                         break;
                     case 5:
-                        // player = new Berserker();
+                        player = make_shared<Berserker>();
                         valid = true;
                         break;
                     default:

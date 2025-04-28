@@ -42,7 +42,3 @@ int ShopConfig::getBasePrice() const {
 int ShopConfig::getStock() const {
     return stock;
 }
-void ShopConfig::setStock(int _stock) {
-    stock = _stock;
-    return stock;
-}

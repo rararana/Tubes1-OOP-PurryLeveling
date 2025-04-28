@@ -2,6 +2,7 @@
 #define CHARACTER_HPP
 #include "Unit.hpp"
 #include "Item.hpp"
+#include "Inventory.hpp"
 
 class Character : public Unit {
     protected:
@@ -9,7 +10,7 @@ class Character : public Unit {
         int exp;
         int mastery;
         int gold;
-        std::vector<shared_ptr<Item>> inventory;
+        Inventory inventory;
         std::vector<shared_ptr<Item>> equipment;
         std::string type;
   
@@ -53,5 +54,6 @@ class Character : public Unit {
         void useItem(Item& item, Unit& target);
         void addEquipment(shared_ptr<Item> item);
         void reset();
+        Inventory& getInventory();
 };
 #endif
