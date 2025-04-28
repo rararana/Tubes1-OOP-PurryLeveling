@@ -47,6 +47,7 @@ void Assassin::setCriticalMultiplier(float multiplier){
 
 // other methods
 void Assassin::attack(Unit& target){ 
+    Unit::handleEffects(target);
     if (RandomGenerator::roll(criticalChance)) {
         // critical hit
         target.takeDamage(getAttackDamage() * getCriticalMultiplier());

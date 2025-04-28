@@ -30,22 +30,23 @@ class Item {
         Rarity rarity;
         int baseStat;
         int basePrice;
-        vector<shared_ptr<Effect>> effects;
+        vector<Effect*> effects;
     public:
         Item(string _id);
         virtual ItemType getType() const = 0;
         void setRarity(Rarity _rarity);
+        string getId() const;
         int getStat() const; // get scaled stat based on rarity
         int getPrice() const; // get scaled price based on rarity
-        vector<shared_ptr<Effect>>& getEffects() const;
-        static shared_ptr<Item> createItem(const string& id);
-        static string getId(const string& itemName);
+        vector<Effect*>& getEffects() const;
         string getName() const;
         Rarity getRarity() const { return rarity; }
         // Operator Overloading untuk ==
         bool operator==(const Item& other) const {
             return id == other.id; // Item dianggap sama kalau id sama
         }
+        static string getId(const string& itemName);
+        static shared_ptr<Item> createItem(const string& id);
 };
 
 // Turunan Item

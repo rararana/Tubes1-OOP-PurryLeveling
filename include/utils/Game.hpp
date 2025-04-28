@@ -25,7 +25,8 @@ class Game {
         static map<string, Skill> skillsConfig; // key = name
         static map<string, ItemsConfig> itemsConfig; // key = id, value = props
         static map<string, ShopConfig> shopConfig; // key = itemName
-        static map<string, pair<string, float>> mobLoot;
+        static map<string, pair<string, float>> mobLoot; // <mobName, <item id, chanceLoot>>
+        static map<string, Effect*> effectsConfig; // key = name
 
         // user
         // static Character* player;
@@ -39,6 +40,11 @@ class Game {
         static map<string, ItemsConfig> &getItemsConfig();
         static map<string, ShopConfig>  &getShopConfig();
         static map<string, pair<string, float>> &getMobLoot();
+        static map<string, Effect*> &getEffectsConfig();
+        static Effect* &Game::getEffectsConfig(string& name);
+
+        // TO DO: move to factory
+        static unique_ptr<Effect> cloneEffect(const Effect* name);
 };
 
 #endif // GAME_HPP

@@ -19,6 +19,14 @@
 #include "Absorb.hpp"
 #include "Enchant.hpp"
 #include "Drain.hpp"
+#include "Strike.hpp"
+#include "Defense.hpp"
+#include "Heal.hpp"
+#include "ManaRegen.hpp"
+// #include "Resist.hpp"
+// #include "Immunity.hpp"
+// #include "Reflect.hpp"
+
 
 #include <iostream>
 #include <string>
@@ -26,6 +34,7 @@
 using namespace std;
 
 map<string, Skill> Game::skillsConfig; // key = name
+map<string, Effect*> Game::effectsConfig; // key = name
 map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
 map<string, ShopConfig> Game::shopConfig; // key = itemName
 map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
@@ -39,6 +48,14 @@ map<string, ItemsConfig> &Game::getItemsConfig() {
 }
 map<string, ShopConfig> &Game::getShopConfig() {
     return shopConfig;
+}
+
+map<string, Effect*> &Game::getEffectsConfig() {
+    return effectsConfig;
+}
+
+Effect* &Game::getEffectsConfig(string& name) {
+    return effectsConfig[name];
 }
 
 Character* &Game::getPlayer()  {
@@ -94,7 +111,17 @@ void Game::init() {
     skillsConfig["Withering Touch"].addEffect(new Enchant(), 1);
     skillsConfig["Withering Touch"].addEffect(new Drain(), 1);
 
-
+    // EFFECT INITIALIZATION
+    effectsConfig.insert({"Burn", new Burn()});
+    effectsConfig.insert({"Strike", new Strike()});
+    effectsConfig.insert({"Bleed", new Bleed()});
+    effectsConfig.insert({"Defense", new Defense()});
+    effectsConfig.insert({"Heal", new Heal()});
+    effectsConfig.insert({"ManaRegen", new ManaRegen()});
+    effectsConfig.insert({"Speed", new Speed()});
+    // effectsConfig.insert({"Reflect", new Reflect()});
+    // effectsConfig.insert({"Immunity", new Immunity()});
+    // effectsConfig.insert({"Resist", new Resist()});
 
     cout << "Welcome to Purry Levelling!" << endl;
 
@@ -252,4 +279,21 @@ void Game::end() {
         cin.clear();
         cin.ignore(1000, '\n');
     }
+}
+
+
+// Move to Factory
+unique_ptr<Effect> Game::cloneEffect(const Effect* effect) {
+    string name = effect->getEffectName();
+    if (name == "Burn") return make_unique<Burn>();
+    if (name == "Strike") return make_unique<Strike>();
+    if (name == "Bleed") return make_unique<Bleed>();
+    if (name == "Defense") return make_unique<Defense>();
+    if (name == "Heal") return make_unique<Heal>();
+    if (name == "ManaRegen") return make_unique<ManaRegen>();
+    if (name == "Speed") return make_unique<Speed>();
+    // if (name == "Immunity") return make_shared<Immunity>();
+    // if (name == "Resist") return make_shared<Resist>();
+    // if (name == "Reflect") return make_shared<Reflect>();
+    return nullptr;
 }

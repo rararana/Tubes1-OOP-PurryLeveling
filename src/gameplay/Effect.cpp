@@ -4,6 +4,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+
 using namespace std;
 
 Effect::Effect(string effectName, string description, int duration)
@@ -11,10 +12,18 @@ Effect::Effect(string effectName, string description, int duration)
     this->remainingDuration = duration;
 }
 
+Effect::Effect(const Effect& e, int _duration) : Effect(e.effectName, description, _duration) {
+    remainingDuration = _duration;
+}
+
 Effect::~Effect(){}
 
 void Effect::setRemainingDuration(int remainingDuration){
     this->remainingDuration = remainingDuration;
+}
+
+void Effect::setDuration(int dur) {
+    duration = dur;
 }
 
 string Effect::getEffectName() const{

@@ -11,18 +11,20 @@ class Unit;
 class Effect {
 private:
     const string effectName, description;
-    const int duration;
+    int duration;
     int remainingDuration;
 
 public:
     Effect(string effectName, string description, int duration);
+    Effect(const Effect& e, int duration);
 
     virtual ~Effect();
     
     Effect& operator=(const Effect&);
     
     void setRemainingDuration(int remainingDuration);
-
+    void setDuration(int dur);
+    
     string getEffectName() const;
     string getDescription() const;
     int getDuration() const;

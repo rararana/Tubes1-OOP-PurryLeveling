@@ -27,22 +27,7 @@ static int rarityPriceFactor(Rarity rarity) {
     }
 }
 
-// TO DO: pindahin ke class effect
-static shared_ptr<Effect> createEffect(const string& name) {
-    if (name == "Burn") return make_shared<Burn>();
-    if (name == "Strike") return make_shared<Strike>();
-    if (name == "Bleed") return make_shared<Bleed>();
-    if (name == "Defense") return make_shared<Defense>();
-    if (name == "Reflect") return make_shared<Reflect>();
-    if (name == "Heal") return make_shared<Heal>();
-    if (name == "ManaRegen") return make_shared<ManaRegen>();
-    if (name == "Immunity") return make_shared<Immunity>();
-    if (name == "Resist") return make_shared<Resist>();
-    if (name == "Speed") return make_shared<Speed>();
-    return nullptr;
-}
-
-static shared_ptr<Item> createItem(const string& id) {
+shared_ptr<Item> Item::createItem(const string& id) {
     auto& itemMap = Game::getItemsConfig();
     auto item = itemMap.find(id);
     if (item != itemMap.end()) {
@@ -70,7 +55,7 @@ Item::Item(string _id) {
         baseStat = info.getBaseStat();
         rarity = info.getRarity();
         for (string effectName : info.getEffectName()) {
-            effects.push_back(createEffect(effectName));
+            effects.push_back(Game::getEffectsConfig(effectName));
         }
     
         auto& shopMap = Game::getShopConfig();
@@ -91,7 +76,9 @@ int Item::getPrice() const {
     return basePrice * rarityPriceFactor(rarity);
 }
 
-// ini tambahan
+string Item::getId() const {
+    return id;
+}
 
 string Item::getId(const string& itemName) {
     auto& itemMap = Game::getItemsConfig();

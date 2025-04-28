@@ -154,10 +154,11 @@ void Unit::useSkill(Skill& skill, Unit& target){
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance()[i])) {
-            eff->apply(target);
+            addEffect(eff);
         }
         i++;
     }
+    handleEffects(target);
 }
 void Unit::addSkill(Skill skill){
     skills.push_back(skill);
@@ -174,7 +175,7 @@ void Unit::addSkillPath(SkillPath skillPath){
     skillPaths.push_back(skillPath);
 }
 
-void Unit::addEffect(Effect& effect){
+void Unit::addEffect(Effect* effect){
     activeEffects.push_back(effect);
 }
 void Unit::removeEffect(Effect& effect){
@@ -184,6 +185,17 @@ void Unit::removeEffect(Effect& effect){
     }
     activeEffects.erase(it);
 }
+
+void Unit::handleEffects(Unit& target){
+    for (Effect* eff : activeEffects) {
+        eff->apply(target);
+        eff->setRemainingDuration(eff->getDuration()-1);
+        if (eff->getRemainingDuration() == 0) {
+            removeEffect(*eff);
+        }
+    }
+}
+
 void Unit::reset(){ 
     currentHealth = maxHealth;
     currentMana = maxMana;

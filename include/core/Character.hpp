@@ -9,7 +9,8 @@ class Character : public Unit {
         int exp;
         int mastery;
         int gold;
-        std::vector<Item> inventory; // temp, nanti vector of Item
+        std::vector<shared_ptr<Item>> inventory;
+        std::vector<shared_ptr<Item>> equipment;
         std::string type;
   
     public:
@@ -49,6 +50,8 @@ class Character : public Unit {
         virtual void levelUp();
         void buyItem(Item& item);
         void sellItem(Item& item);
-        void useItem(Item& item);
+        void useItem(Item& item, Unit& target);
+        void addEquipment(shared_ptr<Item> item);
+        void reset();
 };
 #endif

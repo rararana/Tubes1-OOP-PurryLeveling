@@ -1,5 +1,6 @@
 #include "Character.hpp"
 #include "UnitException.hpp"
+#include "Game.hpp"
 #include <iostream>
 
 using namespace std;
@@ -61,6 +62,7 @@ void Character::setGold(int gold){
 
 // other methods
 void Character::attack(Unit& target) {
+    Unit::handleEffects(target);
     target.takeDamage(attackDamage);
 }
 
@@ -87,7 +89,7 @@ void Character::levelUp(){
 }
 void Character::buyItem(Item& item){ 
     if (gold >= item.getPrice()) {
-        inventory.push_back(item);
+        inventory.push_back(Item::createItem(item.getId()));
         gold -= 100;
     } else {
         throw NotEnoughGold();
@@ -102,6 +104,35 @@ void Character::sellItem(Item& item){
     }
 }
 
-void Character::useItem(Item& item) {
-    // TO DO: implement!
+void Character::useItem(Item& item, Unit& target) {
+    for (const auto& eff : item.getEffects()) {
+        addEffect(eff);
+    }
+    handleEffects(target);
+}
+
+void Character::addEquipment(shared_ptr<Item> item) {
+    equipment.push_back(item);
+    for (const Effect* eff : item->getEffects()) {
+        // TO DO: change from factory
+        Effect* effect = Game::cloneEffect(eff).get();
+        effect->setDuration(MAX_BATTLE_TURN);
+        addEffect(effect);
+    }
+}
+
+void Character::reset() {
+    Unit::reset();
+    // reset effect and add effect from equipment
+    for (auto& eff : activeEffects) {
+        removeEffect(*eff);
+    }
+    for (auto& equip : equipment) {
+        for (const Effect* eff : equip->getEffects()) {
+            // TO DO: change from factory
+            Effect* effect = Game::cloneEffect(eff).get();
+            effect->setDuration(MAX_BATTLE_TURN);
+            addEffect(effect);
+        }
+    }
 }

@@ -33,7 +33,7 @@ class Unit {
         int manaRegen;
         int attackDamage;
         std::vector<Skill> skills;
-        std::vector<Effect> activeEffects;
+        std::vector<Effect*> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
         std::vector<SkillPath>skillPaths;
 
@@ -90,9 +90,10 @@ class Unit {
         void addSkill(Skill skill);
         void removeSkill(Skill& skill);
         void addSkillPath(SkillPath skillPath);
-        void addEffect(Effect& effect);
+        void addEffect(Effect* effect);
         void removeEffect(Effect& effect);
         virtual void reset();
+        void handleEffects(Unit& target);
 };
 
 #endif // UNIT_HPP
