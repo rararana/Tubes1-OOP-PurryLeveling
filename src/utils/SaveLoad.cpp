@@ -2,11 +2,32 @@
 #include "Game.hpp"
 #include "SaveLoadException.hpp"
 #include "Item.hpp"
+#include "Inventory.hpp"
 #include <sstream>
 
 using namespace std;
 
 string SaveLoad::folderPath = "./data/default"; // default config
+
+static string convertItemTypetoString(const ItemType type) {
+    if (type == ItemType::Weapon) return "Weapon";
+    if (type == ItemType::Armor)  return "Armor";
+    if (type == ItemType::Potion) return "Potion";
+    if (type == ItemType::Pendant) return "Pendant";
+    return "Weapon";
+}
+
+static string convertRaritytoString(Rarity rarity) {
+    switch (rarity) {
+        case Rarity::Common     : return "E";
+        case Rarity::Uncommon   : return "D";
+        case Rarity::Rare       : return "C";
+        case Rarity::Epic       : return "B";
+        case Rarity::Legendary  : return "A";
+        case Rarity::Mythic     : return "S";
+        default                 : return "E";
+    }
+}
 
 static Rarity convertRarity(const char& c) {
     switch (c) {
@@ -198,15 +219,21 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
             Game::player->learnSkillPath(1);
         }
 
-        // TO DO: setup inventory based on backpack.txt
+        for (const auto& entry : Game::getBackpackConfig()) {
+            int row = get<0>(entry);
+            int col = get<1>(entry);
+            const string& idItem = get<2>(entry);
+            int totStack = get<3>(entry);
+            shared_ptr<Item> item = Item::createItem(idItem);
+
+            Game::player->getInventory().insertItemAt(item, totStack, row, col);
+        }
         
         for (auto& equipment : Game::getEquipmentConfig()) {
             if (equipment.second != "") {
                 Game::player->addEquipment(Item::createItem(equipment.first));
             }
         }
-
-
 
         file.close();
     } else {
@@ -215,94 +242,147 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
 }
 
 
-// void SaveLoad::saveGame() {
-//     try {
-//         // validate folder path
-//         if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
-//             std::cerr << "Folder path is invalid." << std::endl;
-//             return;
-//         } 
-//         // save state file
-//         for (const auto& entry : fs::directory_iterator(folderPath)) {
-//             // save each file
-//             if (entry.is_regular_file() && entry.path().extension() == ".txt") {
-//                 saveFile(entry.path().string());
-//             }
-//         }
-//     } catch (const exception& e) {
-//         cerr << "Error saving state: " << e.what() << endl;
-//     }
-// }
+void SaveLoad::saveGame() {
+    try {
+        // validate folder path
+        if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
+            std::cerr << "Folder path is invalid." << std::endl;
+            return;
+        } 
 
-// void SaveLoad::loadFile(const string& filePath) {
-//     ifstream file(filePath);
-//     if (file.is_open()) {
-//         string line;
-//         while (getline(file, line)) {
-//             // extract filename
-//             string filename = fs::path(filePath).filename().string();
-//             cout << "Loaded from " << filename << ": " << line << endl;
-//             // item.txt
-//             if (filename == "item.txt"){ extractItemsConf(line);}
-//             // shop.txt
-//             if (filename == "shop.txt"){ extractShopConf(line); }
-//             // mobloot.txt
-//             if (filename == "mobloot.txt") { extractMobLootConf(line); }
-//             // mob.txt
-//             // skill.txt
-//             // effect.txt
-//             // backpak.txt
-//             // equipment.txt
-//             // player.txt
-//         }
-//         file.close();
-//     } else {
-//         cerr << "Failed to open file: " << filePath << endl;
-//     }
-// }
+        // save state file
+        saveItemsConfig(folderPath + "/item.txt");
+        saveShopConfig(folderPath + "/shop.txt");
+        saveMobLootConfig(folderPath + "/mobloot.txt");
+        saveBackpackConfig(folderPath + "/backpack.txt");
+        saveEquipmentConfig(folderPath + "/equipment.txt");
+        savePlayerConfig(folderPath + "/player.txt");
 
-// void SaveLoad::saveFile(const std::string& filePath) {
-//     ofstream file(filePath);
-//     if (file.is_open()) {
-//         file << "Game state data\n";
-//         file.close();
-//     } else {
-//         cerr << "Failed to open file: " << filePath << endl;
-//     }
-// }
+    } catch (const exception& e) {
+        cerr << "Error saving state: " << e.what() << endl;
+    }
+}
 
-// // TO DO: more than 1 effect
-// void SaveLoad::extractItemsConf(const string& line) {
-//     // #<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
-//     istringstream iss(line);
+void SaveLoad::saveItemsConfig(const string& filePath) {
+    // #<Item ID> <Item Name> <Item Type> <Rarity> <Base Atk> <Effect 1> <Effect 2> <Effect 3>
+    ofstream file(filePath);
+    if (file.is_open()) {
+        auto& items = Game::getItemsConfig();
+        int count = 0;
+        int size = items.size();
+        for (auto& item : items) {
+            file << item.second.getId() << " " << item.second.getName() << " " <<
+            convertItemTypetoString(item.second.getType()) << " " <<
+            convertRaritytoString(item.second.getRarity()) << item.second.getBaseStat() << " ";
+            for (auto& effect : item.second.getEffectName()) {
+                file << effect;
+            }
+            count++;
+            if (count != size) file << "\n";
+        }
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
 
-//     string itemID, itemName, itemType, effect;
-//     char rarity;
-//     int baseAtk;
-    
-//     iss >> itemID >> itemName >> itemType >> rarity >> baseAtk >> effect;
+void SaveLoad::saveMobLootConfig(const string& filePath) {
+    // #<Mob> <ITEM ID> <PROBABILITY>
+    ofstream file(filePath);
+    if (file.is_open()) {
+        auto& mobLoots = Game::getMobLoot();
+        int count = 0;
+        int size = mobLoots.size();
+        for (auto& loot : mobLoots) {
+            file << loot.first << " " << loot.second.first << " " << loot.second.first;
+            count++;
+            if (count != size) file << "\n";
+        }
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
 
-//     Game::itemsConf.insert({itemID, {itemName, itemType, rarity, baseAtk, effect}});
-// }
+void SaveLoad::saveBackpackConfig(const string& filePath) {
+    // #<ROW INDEX> <COL INDEX> <ITEM ID> <TOTAL STACK>
+    ofstream file(filePath);
+    if (file.is_open()) {
+        bool firstEntry = true;
+        for (int i = 0; i < BACKPACK_ROWS; i++) {
+            for (int j = 0; j < BACKPACK_COLS; j++) { 
+                shared_ptr<Item> item = get<0>(Game::getPlayer()->getInventory().getBackpack()[i][j]);
+                if (item != nullptr) {
+                    if (!firstEntry) {
+                        file << "\n";
+                    }
+                    file << i << " " << j << " " << item->getId() << " "
+                         << get<1>(Game::getPlayer()->getInventory().getBackpack()[i][j]);
+                    firstEntry = false;
+                }
+            }
+        }
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
 
-// void SaveLoad::extractShopConf(const string& line) {
-//     // #<Item Name> <Item Rarity> <Base Price> <Stock>
-//     istringstream iss(line);
+void SaveLoad::savePlayerConfig(const string& filePath) {
+    // #nama level exp mastery gold type maxHealth healthRegen maxMana manaRegen attackDamage
+    // #strength intelligence aglity
+    // #numskillpath udah dipake <sp1> <sp2>
+    ofstream file(filePath);
+    if (file.is_open()) {
+        shared_ptr<Character> player = Game::getPlayer();
+        file << player->getName() << " " << player->getLevel() << " " << player->getExp() << " " << player->getMastery() << " " <<
+        player->getGold() << " " << player->getType() << " " << player->getMaxHealth() << " " << player->getHealthRegen() << " " <<
+        player->getMaxMana() << " " << player->getManaRegen() << " " << player->getAttackDamage() << "\n";
+        
+        file << player->getStrength() << " " << player->getIntelligence() << " " << player->getAgility() << "\n";
+        
+        int skillPathLearned1 = Game::getSkillsPathConfig()[player->getType()][0].numOfSkillLeft() - player->getSkillPaths(0).numOfSkillLeft();
+        int skillPathLearned2 = Game::getSkillsPathConfig()[player->getType()][1].numOfSkillLeft() - player->getSkillPaths(1).numOfSkillLeft();
+        file << skillPathLearned1 << " " << skillPathLearned2;
 
-//     string itemName;
-//     char itemRarity;
-//     int basePrice, stock;
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
 
-//     iss >> itemName >> itemRarity >> basePrice >> stock;
-
-//     Game::shop.push_back({itemName, itemRarity, basePrice, stock});
-// }
-
-// void SaveLoad::extractMobLootConf(const string& line) {
-//     // #<Mob> <ITEM ID> <PROBABILITY>
-//     istringstream iss(line);
-
-//     string mobName, itemId;
-//     float probability;
-//     Game::mobLoot.insert({mobName, {itemId, probability}});
-// }
+void SaveLoad::saveEquipmentConfig(const string& filePath) {
+    // #<itemName> <itemId - opt>
+    // WEAPON WEP
+    // ARMOR_HEAD 
+    // ARMOR_BODY ABY
+    // ARMOR_FOOT AFT
+    // PENDANT PPP
+    ofstream file(filePath);
+    if (file.is_open()) {
+        shared_ptr<Character> player = Game::getPlayer();
+        file << "WEAPON";
+        if (player->getInventory().getInfoEquipped()[0].first) {
+            file << " " <<  player->getInventory().getInfoEquipped()[0].second << "\n";
+        }
+        file << "ARMOR_HEAD";
+        if (player->getInventory().getInfoEquipped()[1].first) {
+            file << " " <<  player->getInventory().getInfoEquipped()[1].second << "\n";
+        }
+        file << "ARMOR_BODY";
+        if (player->getInventory().getInfoEquipped()[2].first) {
+            file << " " <<  player->getInventory().getInfoEquipped()[2].second << "\n";
+        }
+        file << "ARMOR_FOOT";
+        if (player->getInventory().getInfoEquipped()[3].first) {
+            file << " " <<  player->getInventory().getInfoEquipped()[3].second << "\n";
+        }
+        file << "PENDANT";
+        if (player->getInventory().getInfoEquipped()[4].first) {
+            file << " " <<  player->getInventory().getInfoEquipped()[4].second;
+        }
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
