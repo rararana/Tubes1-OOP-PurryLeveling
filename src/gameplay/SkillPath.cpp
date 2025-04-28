@@ -34,7 +34,7 @@ string SkillPath::getBaseSkill() const{
     return baseSkill;
 }
 
-void SkillPath::addSkill(Skill *skill){
+void SkillPath::addToSkillPath(Skill *skill){
     advancedSkills.push(skill);
 }
 
@@ -47,7 +47,7 @@ Skill& SkillPath::learn(){
     return *newSkill;
 }
 
-void SkillPath::removeSkill() {
+void SkillPath::removeFromSkillPath() {
     advancedSkills.pop();
 }
 

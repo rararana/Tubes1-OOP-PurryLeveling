@@ -181,34 +181,34 @@ void Game::init() {
 
     // SKILL PATH INITIALIZATION
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 1", "Slash"));
-    skillPathConfig["Fighter"].at(0).addSkill(&Game::skillsConfig["Quick Slash"]);
+    skillPathConfig["Fighter"].at(0).addToSkillPath(&Game::skillsConfig["Quick Slash"]);
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 2", "Slash"));
-    skillPathConfig["Fighter"].at(1).addSkill(&Game::skillsConfig["Power String"]);
-    skillPathConfig["Fighter"].at(1).addSkill(&Game::skillsConfig["Crushing"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(&Game::skillsConfig["Power String"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(&Game::skillsConfig["Crushing"]);
 
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 1", "Fireball"));
-    skillPathConfig["Mage"].at(0).addSkill(&Game::skillsConfig["Firestorm"]);
+    skillPathConfig["Mage"].at(0).addToSkillPath(&Game::skillsConfig["Firestorm"]);
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 2", "Fireball"));
-    skillPathConfig["Mage"].at(1).addSkill(&Game::skillsConfig["Exploding Fireball"]);
-    skillPathConfig["Mage"].at(1).addSkill(&Game::skillsConfig["Ember Shackles"]);
+    skillPathConfig["Mage"].at(1).addToSkillPath(&Game::skillsConfig["Exploding Fireball"]);
+    skillPathConfig["Mage"].at(1).addToSkillPath(&Game::skillsConfig["Ember Shackles"]);
 
     skillPathConfig["Assassin"].push_back(SkillPath("Lethal Arts 1", "Stab"));
-    skillPathConfig["Assassin"].at(0).addSkill(&Game::skillsConfig["Hemorrhage"]);
+    skillPathConfig["Assassin"].at(0).addToSkillPath(&Game::skillsConfig["Hemorrhage"]);
     skillPathConfig["Assassin"].push_back(SkillPath("Lethal Arts 2", "Stab"));
-    skillPathConfig["Assassin"].at(1).addSkill(&Game::skillsConfig["Poisoned Blade"]);
-    skillPathConfig["Assassin"].at(1).addSkill(&Game::skillsConfig["Lingering Venom"]);
+    skillPathConfig["Assassin"].at(1).addToSkillPath(&Game::skillsConfig["Poisoned Blade"]);
+    skillPathConfig["Assassin"].at(1).addToSkillPath(&Game::skillsConfig["Lingering Venom"]);
 
     skillPathConfig["Necromancer"].push_back(SkillPath("Dark Rituals 1", "Profone Touch"));
-    skillPathConfig["Necromancer"].at(0).addSkill(&Game::skillsConfig["Blood Surge"]);
+    skillPathConfig["Necromancer"].at(0).addToSkillPath(&Game::skillsConfig["Blood Surge"]);
     skillPathConfig["Necromancer"].push_back(SkillPath("Dark Rituals 2", "Profone Touch"));
-    skillPathConfig["Necromancer"].at(1).addSkill(&Game::skillsConfig["Nerve Hex"]);
-    skillPathConfig["Necromancer"].at(1).addSkill(&Game::skillsConfig["Overload Pulse"]);
+    skillPathConfig["Necromancer"].at(1).addToSkillPath(&Game::skillsConfig["Nerve Hex"]);
+    skillPathConfig["Necromancer"].at(1).addToSkillPath(&Game::skillsConfig["Overload Pulse"]);
 
     skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 1", "Heavy Swing"));
-    skillPathConfig["Berserker"].at(0).addSkill(&Game::skillsConfig["Axe Slam"]);
+    skillPathConfig["Berserker"].at(0).addToSkillPath(&Game::skillsConfig["Axe Slam"]);
     skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 2", "Heavy Swing"));
-    skillPathConfig["Berserker"].at(1).addSkill(&Game::skillsConfig["Earth Break"]);
-    skillPathConfig["Berserker"].at(1).addSkill(&Game::skillsConfig["Groundbreaker"]);
+    skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Earth Break"]);
+    skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Groundbreaker"]);
 
 
     cout << "Welcome to Purry Levelling!" << endl;

@@ -13,7 +13,8 @@ public:
     static void init();
 
     // Method to generate a random integer dalam range
-    static int getRandomValue(int lower = 0, int upper = 1);
+    static float getFloatRandomValue(int lower = 0, int upper = 1);
+    static int getIntRandomValue(int lower = 0, int upper = 1);
 
     // Method to generate success from a probability value
     static bool roll(float prob);
