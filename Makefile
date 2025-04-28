@@ -2,7 +2,7 @@
 
 # Compiler settings
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -I include -I include/core -I include/gameplay -I include/system -I include/utils
+CXXFLAGS = -Wall -Wextra -std=c++17 -I include -I include/core -I include/gameplay -I include/gameplay/effects -I include/system -I include/utils -I include/core/characters
 
 # Directories
 SRC_DIR = src
