@@ -1,16 +1,18 @@
-#ifndef BURN_HPP
-#define BURN_HPP
+#ifndef INFUSE_HPP
+#define INFUSE_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Burn: public Effect{
+class Infuse: public Effect{
+private:
+    int attackDamageDiff;
 public:
-    Burn();
-    ~Burn();
+    Infuse();
+    ~Infuse();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

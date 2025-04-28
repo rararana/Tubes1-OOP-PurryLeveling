@@ -1,18 +1,18 @@
-#ifndef BRITTLE_HPP
-#define BRITTLE_HPP
+#ifndef AMPLIFY_HPP
+#define AMPLIFY_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Brittle: public Effect{
+class Amplify: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Brittle();
-    ~Brittle();
+    Amplify();
+    ~Amplify();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

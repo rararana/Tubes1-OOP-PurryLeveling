@@ -1,11 +1,11 @@
-#include "../../include/system/Effect.hpp"
-#include "../../include/Unit.hpp"
+#include "Effect.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
 
-Effect::Effect(string effectName, string description, int duration): effectName(effectName), description(description), duration(duration){
+Effect::Effect(string effectName, string description, int duration, bool isSelf): effectName(effectName), description(description), duration(duration), isSelf(isSelf){
     this->remainingDuration = duration;
 }
 
@@ -27,4 +27,14 @@ int Effect::getDuration() const{
 }
 int Effect::getRemainingDuration() const{
     return remainingDuration;
+}
+bool Effect::getTarget() const{
+    return isSelf;
+}
+int Effect::getRarity() const{
+    return rarity;
+}
+
+void Effect::setRemainingDuration(int remainingDuration){
+    this->remainingDuration = remainingDuration;
 }

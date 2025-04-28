@@ -1,18 +1,18 @@
-#ifndef SPEED_HPP
-#define SPEED_HPP
+#ifndef RESIST_HPP
+#define RESIST_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Speed: public Effect{
+class Resist: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Speed();
-    ~Speed();
+    Resist();
+    ~Resist();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

@@ -1,18 +1,19 @@
-#ifndef INFUSE_HPP
-#define INFUSE_HPP
+#ifndef EMPOWER_HPP
+#define EMPOWER_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
+class Character;
 
-class Infuse: public Effect{
+class Empower: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Infuse();
-    ~Infuse();
+    Empower();
+    ~Empower();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

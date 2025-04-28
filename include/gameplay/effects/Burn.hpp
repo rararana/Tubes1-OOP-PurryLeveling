@@ -1,16 +1,16 @@
-#ifndef DRAIN_HPP
-#define DRAIN_HPP
+#ifndef BURN_HPP
+#define BURN_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Drain: public Effect{
+class Burn: public Effect{
 public:
-    Drain();
-    ~Drain();
+    Burn();
+    ~Burn();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

@@ -1,18 +1,18 @@
-#ifndef HEAL_HPP
-#define HEAL_HPP
+#ifndef BRITTLE_HPP
+#define BRITTLE_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Heal: public Effect{
+class Brittle: public Effect{
 private:
-    int healValue = 2;
+    int attackDamageDiff;
 public:
-    Heal();
-    ~Heal();
+    Brittle();
+    ~Brittle();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

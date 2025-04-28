@@ -1,18 +1,18 @@
-#ifndef WEAK_HPP
-#define WEAK_HPP
+#ifndef BLEED_HPP
+#define BLEED_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Weak: public Effect{
+class Bleed: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Weak();
-    ~Weak();
+    Bleed();
+    ~Bleed();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

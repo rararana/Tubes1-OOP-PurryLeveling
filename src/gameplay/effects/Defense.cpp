@@ -1,19 +1,20 @@
-#include "../../../include/system/effects/Defense.hpp"
-#include "../../../include/Unit.hpp"
+#include "Defense.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 
-Defense::Defense(): Effect("Defense", "Increases resistance to incoming damage, reducing physical or magical harm.", 1){}
+Defense::Defense(): Effect("Defense", "Increases resistance to incoming damage, reducing physical or magical harm.", 1, false){}
 
 Defense::~Defense(){}
 
 //Ngasih effect di suatu unit
-void Defense::apply(Unit *unit, Unit *other = nullptr){ 
-    unit->setAttackDamage(unit->getAttackDamage()-3);
+void Defense::apply(Unit *unit, Unit *other){ 
+    cout << "Defense effect is activated!" << endl;
+    unit->setAttackDamage(unit->getAttackDamage()-3*Effect::getRarity());
 }
 
 //Menghilangkan effect di suatu unit
-void Defense::remove(Unit *unit, Unit *other = nullptr){ 
-    unit->setAttackDamage(unit->getAttackDamage()+3); 
+void Defense::remove(Unit *unit, Unit *other){ 
+    unit->setAttackDamage(unit->getAttackDamage()+3*Effect::getRarity()); 
 }

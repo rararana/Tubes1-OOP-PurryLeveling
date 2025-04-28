@@ -1,18 +1,18 @@
-#ifndef POISON_HPP
-#define POISON_HPP
+#ifndef ENCHANT_HPP
+#define ENCHANT_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
 
-class Poison: public Effect{
+class Enchant: public Effect{
 private:
-    int healthRegenDiff;
+    int attackDamageDiff;
 public:
-    Poison();
-    ~Poison();
+    Enchant();
+    ~Enchant();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

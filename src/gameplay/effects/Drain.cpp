@@ -1,16 +1,17 @@
-#include "../../../include/system/effects/Drain.hpp"
-#include "../../../include/Unit.hpp"
+#include "Drain.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 
-Drain::Drain(): Effect("Drain", "Instantly reduces enemy's mana by 20.", 1){}
+Drain::Drain(): Effect("Drain", "Instantly reduces enemy's mana by 20.", 1, false){}
 
 Drain::~Drain(){}
 
 //Ngasih effect di suatu unit
-void Drain::apply(Unit *unit, Unit *other = nullptr){ 
-    unit->setCurrentMana(unit->getCurrentMana()-20); 
+void Drain::apply(Unit *unit, Unit *other){ 
+    cout << "Drain effect is activated!" << endl;
+    unit->setCurrentMana(unit->getCurrentMana()-20*Effect::getRarity()); 
 }
 
 //Menghilangkan effect di suatu unit

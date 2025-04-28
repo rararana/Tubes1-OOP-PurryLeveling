@@ -1,16 +1,19 @@
-#ifndef DAZE_HPP
-#define DAZE_HPP
+#ifndef HEAL_HPP
+#define HEAL_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
+class Mob;
 
-class Daze: public Effect{
+class Heal: public Effect{
+private:
+    int healValue = 2;
 public:
-    Daze();
-    ~Daze();
+    Heal();
+    ~Heal();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

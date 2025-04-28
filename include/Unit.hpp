@@ -1,15 +1,13 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
-// #include "../include/system/Skill.hpp"
-// #include "../include/system/Effect.hpp"
-// #include "../src/gameplay/Skill.cpp"
-// #include "../src/gameplay/Effect.cpp"
+
 #include <iostream>
 #include <string>
 #include <vector>
 #include <algorithm>
-#include <random>
-using namespace std;
+#include "Effect.hpp"
+#include "Skill.hpp"
+#include "SkillPath.hpp"
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100
@@ -20,12 +18,13 @@ using namespace std;
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
 
-class Skill; // forward declaration
+class Skill;
 class Effect;
 
 class Unit {
     protected:
         std::string name;
+        int level;
         int currentHealth;
         int maxHealth;
         int healthRegen;
@@ -33,18 +32,19 @@ class Unit {
         int maxMana;
         int manaRegen;
         int attackDamage;
-        std::vector<std::string> skills; // temp, nanti vector of Skill
-        std::vector<std::string> activeEffects; // temp, nanti vector of Effect
+        bool isStunned = false;
+        std::vector<Skill> skills;
+        std::vector<Effect> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
-        std::vector<std::string> skillPaths; // temp, nanti vector of SkillPath
+        std::vector<SkillPath>skillPaths;
 
     public:
         // default constructor
         Unit(std::string name);
 
         // user-defined constructor
-        Unit(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
-        
+        Unit(std::string name, int level, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, int agility);
+  
         // copy constructor
         Unit(const Unit& other);
         
@@ -56,6 +56,7 @@ class Unit {
 
         // getters
         std::string getName() const;
+        int getLevel() const;
         int getCurrentHealth() const;
         int getMaxHealth() const;
         int getCurrentMana() const;
@@ -66,31 +67,35 @@ class Unit {
         int getStrength() const;
         int getIntelligence() const;
         int getAgility() const;
+        bool getStunned() const;
 
         // setters
         void setName(std::string name);
+        void setLevel(int level);
         void setCurrentHealth(int currentHealth);
         void setMaxHealth(int maxHealth);
+        void setManaRegen(int manaRegen);
         void setHealthRegen(int healthRegen);
         void setCurrentMana(int currentMana);
         void setMaxMana(int maxMana);
-        void setManaRegen(int manaRegen);
         void setAttackDamage(int attackDamage);
         void setStrength(int strength);
         void setIntelligence(int intelligence);
         void setAgility(int agility);
+        void setStunned(bool isStunned);
 
         // other methods
-        virtual void attack(Unit& target); 
+        virtual void attack(Unit& target) = 0;
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(Skill& skill, Unit *target);
-        void addSkill(std::string skill);
-        void removeSkill(std::string skill);
-        void addSkillPath(std::string skillPath);
-        void addEffect(std::string effect);
-        void removeEffect(std::string effect);
+        virtual void useSkill(Skill& skill, Unit& target);
+        void addSkill(Skill skill);
+        void removeSkill(Skill& skill);
+        void addSkillPath(SkillPath skillPath);
+        void addEffect(Effect& effect);
+        void removeEffect(Effect& effect);
         virtual void reset();
-};  
+};
+
 #endif // UNIT_HPP

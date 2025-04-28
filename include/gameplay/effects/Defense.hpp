@@ -1,19 +1,18 @@
-#ifndef STRIKE_HPP
-#define STRIKE_HPP
+#ifndef DEFENSE_HPP
+#define DEFENSE_HPP
 
-#include "../Effect.hpp"
+#include "Effect.hpp"
 #include <string>
 #include <iostream>
 
 class Unit;
-class Character;
 
-class Strike: public Effect{
+class Defense: public Effect{
 private:
     int attackDamageDiff;
 public:
-    Strike();
-    ~Strike();
+    Defense();
+    ~Defense();
     //Ngasih effect di suatu unit
     void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit

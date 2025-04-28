@@ -1,16 +1,17 @@
-#include "../../../include/system/effects/Speed.hpp"
-#include "../../../include/Unit.hpp"
+#include "Speed.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 
-Speed::Speed(): Effect("Speed", "Increases resistance to incoming damage, reducing physical or magical harm.", 1){}
+Speed::Speed(): Effect("Speed", "Attacking over time (twice) every turn.", 1, true){}
 
 Speed::~Speed(){}
 
 //Ngasih effect di suatu unit
 void Speed::apply(Unit *unit, Unit *other){
-    attackDamageDiff = unit->getAttackDamage();
+    cout << "Speed effect is activated!" << endl;
+    attackDamageDiff = unit->getAttackDamage()*Effect::getRarity();
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff);
 }
 
