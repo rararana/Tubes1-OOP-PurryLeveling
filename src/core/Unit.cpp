@@ -150,15 +150,19 @@ void Unit::restoreMana(int amount){
 }
 void Unit::useSkill(Skill& skill, Unit& target){ 
     // TO DO -- PERLU DICEK LAGII BENER GINI GAAAAAAAA
+    int newMana = currentMana - skill.getManaCost();
+    if (newMana < 0) throw ManaCostNotEnough();
+    setCurrentMana(newMana);
     target.takeDamage(skill.getDamage());
+    handleEffects();
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance()[i])) {
-            addEffect(eff);
+            addEffect(eff);    // TODO effect ke kita or lawan?
+            eff->apply(target);
         }
         i++;
     }
-    handleEffects(target);
 }
 void Unit::addSkill(Skill skill){
     skills.push_back(skill);
@@ -183,12 +187,13 @@ void Unit::removeEffect(Effect& effect){
     if (it == activeEffects.end()) {
         throw EffectNotFound();
     }
-    activeEffects.erase(it);
+    // TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+    // it->remove()
+    // activeEffects.erase(it);
 }
 
-void Unit::handleEffects(Unit& target){
+void Unit::handleEffects(){
     for (Effect* eff : activeEffects) {
-        eff->apply(target);
         eff->setRemainingDuration(eff->getDuration()-1);
         if (eff->getRemainingDuration() == 0) {
             removeEffect(*eff);
