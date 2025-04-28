@@ -66,6 +66,7 @@ class Unit {
         int getStrength() const;
         int getIntelligence() const;
         int getAgility() const;
+        const SkillPath& getSkillPaths(int idx) const;
 
         // setters
         void setName(std::string name);

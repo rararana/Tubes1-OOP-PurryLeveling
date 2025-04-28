@@ -159,7 +159,7 @@ void Unit::useSkill(Skill& skill, Unit& target){
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance()[i])) {
             addEffect(eff);    // TODO effect ke kita or lawan?
-            eff->apply(target);
+            eff->apply(*this, target);
         }
         i++;
     }
@@ -204,4 +204,8 @@ void Unit::handleEffects(){
 void Unit::reset(){ 
     currentHealth = maxHealth;
     currentMana = maxMana;
+}
+
+const SkillPath& Unit::getSkillPaths(int idx) const {
+    return skillPaths[idx];
 }
