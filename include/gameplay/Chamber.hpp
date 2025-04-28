@@ -4,7 +4,11 @@
 #include <iostream>
 #include <vector>
 #include <utility>
-#include "./core/Character.hpp"
+#include <cstdlib>
+#include "Character.hpp"
+#include "RandomGenerator.hpp"
+#include "Mob.hpp"
+#include "Game.hpp"
 
 class Mob;
 class Item;
@@ -27,12 +31,13 @@ class Chamber {
     public:
         Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossLevel, int mobNum);
         int initializeMobs(); 
-        void addReward(int exp, int gold); 
+        void setReward(int exp, int gold); 
         pair<int, int> getReward() const;
-        void addPenalty(int p);
+        void setPenalty(int p);
         int getPenalty() const;
-        bool Chamber::isCleared() const;
+        void setCleared();
         vector<Mob> getMobs() const;
+        bool getCleared() const;
 
 };
 

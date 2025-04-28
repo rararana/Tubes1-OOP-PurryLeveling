@@ -42,6 +42,7 @@ class Game {
         static map<string, pair<string, float>> &getMobLoot();
         static map<string, Effect*> &getEffectsConfig();
         static Effect* &Game::getEffectsConfig(string& name);
+        static Character* &Game::getPlayer();
 
         // TO DO: move to factory
         static unique_ptr<Effect> cloneEffect(const Effect* name);

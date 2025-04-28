@@ -1,10 +1,5 @@
-
-#include <iostream>
-#include <vector>
-#include <random>
 #include "Chamber.hpp"
-#include "Character.hpp"
-#include "Mob.hpp"
+
 
 using namespace std;
 
@@ -20,6 +15,7 @@ using namespace std;
 
 Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossLevel, int mobNum){
     this->bossRoom = bossRoom;
+    this->cleared = false;
     this->scalingFactor = scalingFactor;
     this->penalty = 0;
     this->mobMinLevel = min;
@@ -30,47 +26,34 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     this->mobNum = mobNum;
     if(bossRoom){
          for (int i = 0; i < (int) mobNum/2; i++){
-            BossMob m("Slime", 1, 1.0); 
-            mobList.push_back(m);
+            // BossMob m("Slime", 1, 1.0); 
+            // mobList.push_back(m);
             cout << "membuat Bossmob level" << bossLevel << endl;
          }
     } else {
-        random_device rd;
-        mt19937 gen(rd());
-        uniform_int_distribution<> distrib(mobMinLevel, mobMaxLevel);
         for (int i = 0; i < mobNum; i++){
-            int randomLevel = distrib(gen);
-            // ctor mob level sekian, masukin ke mobList
-            cout << "membuat Mob level" << randomLevel << endl;
-            // addReward() sesuai stat mob
+            int randomLevel = RandomGenerator::getRandomValue(mobMinLevel, mobMaxLevel);
+            int randomMobId = RandomGenerator::getRandomValue(0,3);
+            BasicMob bm(randomMobId, randomLevel, scalingFactor);
+            mobList.push_back(bm);
+            cout << "Membuat Mob level" << randomLevel << endl;
+            int charaLevel = Game::getPlayer()->getLevel();
+            //setReward(getReward() + abs(charaLevel - randomLevel) * 10);
             // add penalty sesuai stat mob
         }
     }
 }
 
-int Chamber::initializeMobs(){
-    random_device rd;
-    mt19937 gen(rd());
-    uniform_int_distribution<> distrib(mobMinLevel, mobMaxLevel);
-    for (int i = 0; i < mobNum; i++){
-        int randomLevel = distrib(gen);
-        // ctor mob level sekian, masukin ke mobList
-        cout << "membuat Mob level" << randomLevel << endl;
-        // addReward() sesuai stat mob
-        // add penalty sesuai stat mob
-    }
-}
-
-void Chamber::addReward(int e, int g){
-    chamberReward.first += e;
-    chamberReward.second += g;
+void Chamber::setReward(int e, int g){
+    chamberReward.first = e;
+    chamberReward.second = g;
 }
 
 pair<int,int> Chamber::getReward() const{
     return chamberReward;
 }
 
-void Chamber::addPenalty(int p){
+void Chamber::setPenalty(int p){
     penalty += p;
 }
 
@@ -78,9 +61,17 @@ int Chamber::getPenalty() const {
     return penalty;
 }
 
-bool Chamber::isCleared() const {
-    if (mobList.empty()) return true;
-    else return false;
+void Chamber::setCleared() {
+    if (mobList.empty()) {
+        cleared = true;
+    }
+    else {
+        cleared = false;
+    }
+}
+
+bool Chamber::getCleared() const{
+    return cleared;
 }
 
 vector<Mob> getMobs() const{

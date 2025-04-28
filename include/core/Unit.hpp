@@ -66,6 +66,7 @@ class Unit {
         int getStrength() const;
         int getIntelligence() const;
         int getAgility() const;
+        std::vector<Skill> getSkills() const;
 
         // setters
         void setName(std::string name);

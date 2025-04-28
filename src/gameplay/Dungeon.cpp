@@ -6,19 +6,29 @@
 #include "Mob.hpp"
 #include "Character.hpp"
 #include "Unit.hpp"
+#include "Item.hpp"
 #include <random>
 
 using namespace std;
 
-    // protected:
-    //     DungeonRank rank;
-    //     int minLevel;
-    //     int cost;
-    //     int chamberNum;
-    //     vector<Chamber> chambers;
-    //     int totalReward;
+    // string rank;
+    // int minLevel;
+    // int mobMinLevel;
+    // int mobMaxLevel;
+    // int cost;
+    // int chamberNum;
+    // int bossLevel;
+    // float scalingFactor;
+    // vector<Chamber> chambers;
+    // pair<int,int> totalReward;
+    // float scale;
+    // bool fled;
 
 Dungeon::Dungeon(string r) : rank(r){
+    totalReward.first = 0;
+    totalReward.second = 0;
+    totalPenalty = 0;
+
     random_device rd;
     mt19937 gen(rd());
     uniform_int_distribution<> distrib(1, 5);
@@ -35,6 +45,9 @@ Dungeon::Dungeon(string r) : rank(r){
         chamberNum = 1;
         Chamber c(false, 1.0*scale, 0, 10, 0, 1);
         chambers.push_back(c); 
+        totalReward.first += c.getReward().first;
+        totalReward.second += c.getReward().second;
+        totalPenalty += c.getPenalty();
     }
     else if (rank == "D") {
         minLevel = 10;
@@ -42,7 +55,10 @@ Dungeon::Dungeon(string r) : rank(r){
         chamberNum = 2;
         for (int i = 0; i < chamberNum; i++){
             Chamber c(false, 1.5*scale, 0, 25, 0, i+1);
-            chambers.push_back(c); 
+            chambers.push_back(c);
+            totalReward.first += c.getReward().first;
+            totalReward.second += c.getReward().second; 
+            totalPenalty += c.getPenalty();
         }
     }
     else if (rank == "C") {
@@ -51,10 +67,16 @@ Dungeon::Dungeon(string r) : rank(r){
         chamberNum = 3;
         for (int i = 0; i < chamberNum-1; i++){
             Chamber c(false, 2.0*scale, 10, 35, 1, i+1);
-            chambers.push_back(c); 
+            chambers.push_back(c);
+            totalReward.first += c.getReward().first;
+            totalReward.second += c.getReward().second;
+            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 2.0*scale, 10, 35, 1, 1);
         chambers.push_back(c);
+        totalReward.first += c.getReward().first;
+        totalReward.second += c.getReward().second;
+        totalPenalty += c.getPenalty();
     }
     else if (rank == "B") {
         minLevel     = 25;
@@ -63,9 +85,15 @@ Dungeon::Dungeon(string r) : rank(r){
         for (int i = 0; i < chamberNum-1; i++){
             Chamber c(false, 3.0*scale, 20, 50, 2, i+1);
             chambers.push_back(c); 
+            totalReward.first += c.getReward().first;
+            totalReward.second += c.getReward().second;
+            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 3.0*scale, 20, 50, 2, 2);
         chambers.push_back(c);
+        totalReward.first += c.getReward().first;
+        totalReward.second += c.getReward().second;
+        totalPenalty += c.getPenalty();
     }
     else if (rank == "A") {
         minLevel     = 35;
@@ -74,9 +102,15 @@ Dungeon::Dungeon(string r) : rank(r){
         for (int i = 0; i < chamberNum-1; i++){
             Chamber c(false, 4.0*scale, 30, 70, 3, i+1);
             chambers.push_back(c); 
+            totalReward.first += c.getReward().first;
+            totalReward.second += c.getReward().second;
+            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 4.0*scale, 30, 70, 3, 3);
         chambers.push_back(c);
+        totalReward.first += c.getReward().first;
+        totalReward.second += c.getReward().second;
+        totalPenalty += c.getPenalty();
     }
     else if (rank == "S") {
         minLevel     = 50;
@@ -88,9 +122,15 @@ Dungeon::Dungeon(string r) : rank(r){
         for (int i = 0; i < chamberNum-1; i++){
             Chamber c(false, 5.0*scale, 50, 100, 4, i+1);
             chambers.push_back(c); 
+            totalReward.first += c.getReward().first;
+            totalReward.second += c.getReward().second;
+            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 5.0*scale, 50, 100, 3, 4);
         chambers.push_back(c);
+        totalReward.first += c.getReward().first;
+        totalReward.second += c.getReward().second;
+        totalPenalty += c.getPenalty();
     }
     else if (rank == "SPECIAL") {
         random_device rd;
@@ -104,9 +144,15 @@ Dungeon::Dungeon(string r) : rank(r){
         for (int i = 0; i < chamberNum-1; i++){
             Chamber c(false, 5.0*scale, 0, i, distrib1(gen), mobNum);
             chambers.push_back(c); 
+            totalReward.first += c.getReward().first;
+            totalReward.second += c.getReward().second;
+            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 5.0*scale, 0, 10, distrib1(gen), mobNum);
         chambers.push_back(c);
+        totalReward.first += c.getReward().first;
+        totalReward.second += c.getReward().second;
+        totalPenalty += c.getPenalty();
     }
 }
 
@@ -120,66 +166,112 @@ vector<Chamber> Dungeon::getChambers() const {
     return chambers;
 }
 
-bool isCleared(){
+void Dungeon::setFled(bool f) {
+    fled = f;
+}
+
+bool Dungeon::getFled(){
+    return fled;
+}
+
+pair<int,int> Dungeon::getTotalReward(){
+    return totalReward;
+}
+
+void Dungeon::setTotalPenalty(int p){
+    totalPenalty = p;
+}
+
+int Dungeon::getTotalPenalty(){
+    return totalPenalty;
+}
+
+bool Dungeon::isFinished(){
     for (auto chamber : chambers){
-        if (!chamber.isCleared()){
+        if (!chamber.getCleared()){
             return false;
         }
     }
     return true;
 }
 
-void Dungeon::showStats() {
-    cout << " [HP:" << player.getCurrentHealth()
-    << "/" << player.getMaxHealth() << endl;
-    cout << "  Mana:" << player.getCurrentMana()
-    << "/" << player.getMaxMana() << "] ";
+void Dungeon::showStats(int chamberIdx) {
+    Character* player = Game::getPlayer();
+    cout << " [HP:" << player->getCurrentHealth()
+    << "/" << player->getMaxHealth() << endl;
+    cout << "  Mana:" << player->getCurrentMana()
+    << "/" << player->getMaxMana() << "] ";
 
     cout << "Enemies: ";
     for (size_t i = 0; i < chambers[chamberIdx].getMobs().size(); ++i) {
-    cout << " [" << i << "] " 
-            <<  chambers[i].getMobs().getName()
-            << " (HP " <<  chambers[i].getMobs()[i].getCurrentHealth()
-            << ") ";
+        cout << " [" << i << "] " 
+        <<  chambers[i].getMobs()[i].getName()
+        << " (HP " <<  chambers[i].getMobs()[i].getCurrentHealth()
+        << ") ";
     }
 }
 
-void handleAction(int action, int chamberIdx){
+void Dungeon::handleAction(int action, int chamberIdx){
+    Character* player = Game::getPlayer();
     if (action == 1){
-        Character* player = &Game::getPlayer();
-        player->attack();
         cout << "Select target's index: ";
         int idx; 
         cin >> idx;
         if (idx < chambers[chamberIdx].getMobs().size()) {
-            int dmg = player.getAttackDamage();
             Mob m = chambers[chamberIdx].getMobs()[idx];
-            m.takeDamage(dmg);
-            cout << "You hit " <<  m.getName() << " for " << dmg << " dmg. ";
+            player->attack(m);
+            cout << "You hit " <<  m.getName() << " for " << player->getAttackDamage() << " dmg. ";
             if (m.getCurrentHealth() <= 0) {
                 cout <<  m.getName() << " died. ";
-                m.dropLoot();
+                shared_ptr<Item> loot = m.dropLoot();
                 chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
             }
         }
     } else if (action == 2) { // item
-        // if (player.getInventory().empty()) {
-        //     cout << "No items! ";
-        // } else {
-        //     string it = player.getInventory().back();
-        //     player.useItem(it);
-        //     cout << "Used item: " << it << " ";
-        // }
+        if (player->getInventory().empty()) {
+            cout << "No items! ";
+        } else {
+            string it = player->getInventory().back();
+            player->useItem(it);
+            cout << "Used item: " << it << " ";
+        }
     }
     else if (action == 3) { // skills
-        // if (player.getSkills().empty()) {
-        //     cout << "No skills! ";
-        // } else {
-        //     string sk = player.getSkills().front();
-        //     cout << "Using skill " << sk << " ";
-        // }
+        if (player->getSkills().empty()) {
+            cout << "No skills! ";
+        } else {
+            std::vector<Skill> skills = player->getSkills();
+            string sk;
+            int skillChoice; 
+            int counter = 0;
+            cout << "Select skill: " << endl;
+            for (auto& skill : player->getSkills()) {
+                cout << counter+1 << ". ";
+                sk = skill.getSkillName();
+            }
+            cin >> skillChoice;
+            // player->useSkill(skills[skillChoice-1], );
+            cout << "Using skill " << sk << " ";
+        }
     }
     else if (action == 4) { //fled
-        chambers[chamberIdx].setPenalty() = 100;   
+        cout << "You Fled!" << endl;
+        setTotalPenalty((int) getTotalPenalty()/2);   
+        setFled(true);
+    }
+}
+
+void Dungeon::finishDungeon(){
+    Character* player = Game::getPlayer();
+    if (player->getCurrentHealth() <= 0){
+        cout << "You got a penalty for losing!" << endl;
+        player->addGold((-1) * getTotalPenalty());
+    } else if (isFinished()){
+        cout << "You finished the dungeon!" << endl;
+        player->addExp(getTotalReward().first);
+        player->addGold(getTotalReward().second);
+    } else {
+        cout << "For fleeing you got a penalty!" << endl;
+        player->addGold((-1) * getTotalPenalty());
     }
 }

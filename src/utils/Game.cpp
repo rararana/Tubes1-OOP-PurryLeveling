@@ -4,6 +4,7 @@
 #include "Character.hpp"
 #include "Skill.hpp"
 #include "Effect.hpp"
+#include "Dungeon.hpp"
 
 //INCLUDE EFFECT
 #include "Speed.hpp"
@@ -38,7 +39,7 @@ map<string, Effect*> Game::effectsConfig; // key = name
 map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
 map<string, ShopConfig> Game::shopConfig; // key = itemName
 map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
-// Character* player = nullptr;
+Character* player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
@@ -238,25 +239,27 @@ void Game::startDungeon(){
     string rank;
     cout << "Select Dungeon Rank:" << endl;
     cout << "E - D - C - B - A - S - SPECIAL" << endl;
-    cin << rank; 
+    cin >> rank; 
     cout << endl;
     // add try catch block
     Dungeon d(rank);
-    int countChamber = 0
-    while (countChamber < d.getChamberNum && !d.isCleared()){
-        (while !d.getChambers()[countChamber].isCleared() && player->getHealth > 0){
-            cout << "Choose action: "
-            << "1) Attack "
-            << "2) Use Item "
-            << "3) Use Skill "
-            << "4) Flee "
+    int countChamber = 0;
+    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()){
+        while (!d.getChambers()[countChamber].getCleared() && player->getCurrentHealth() > 0 && !d.getFled()){
+            d.showStats(countChamber);
+            cout << "Choose action: " << endl
+            << "1) Attack " << endl
+            << "2) Use Item " << endl
+            << "3) Use Skill " << endl
+            << "4) Flee " << endl
             << "> ";
             int action;
-            cin << action;
-            Dungeon::handleAction(action, countChamber); 
+            cin >> action;
+            d.handleAction(action, countChamber); 
         }  
         countChamber++; 
     }
+    d.finishDungeon();
 }
 
 void Game::end() {
