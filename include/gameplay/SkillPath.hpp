@@ -11,11 +11,11 @@ using namespace std;
 class SkillPath {
 private:
     const string skillPathName;
-    Skill* baseSkill;
+    const string baseSkill;
     queue<Skill*> advancedSkills;
 public:
     //By default, baseSkill sudah ada di advancedSkills
-    SkillPath(string skillPathName, Skill *baseSkill);
+    SkillPath(string skillPathName, string baseSkill);
 
     //Copy constructor
     SkillPath(const SkillPath&);
@@ -27,9 +27,10 @@ public:
     SkillPath& operator=(const SkillPath&);
 
     string getSkillPathName() const;
-    Skill& getBaseSkill() const;
+    string getBaseSkill() const;
 
     void addSkill(Skill *skill);
+    void removeSkill();
     Skill& learn();
 };
 
