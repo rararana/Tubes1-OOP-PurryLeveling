@@ -44,7 +44,11 @@ map<string, Effect*> Game::effectsConfig; // key = name
 map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
 map<string, ShopConfig> Game::shopConfig; // key = itemName
 map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
-// Character* player = nullptr;
+vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem, totStack>
+map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
+map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
+
+shared_ptr<Character> Game::player;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
@@ -60,6 +64,10 @@ map<string, Effect*> &Game::getEffectsConfig() {
     return effectsConfig;
 }
 
+map<string, vector<SkillPath>> &Game::getSkillsPathConfig() {
+    return skillPathConfig;
+}
+
 Effect* &Game::getEffectsConfig(string& name) {
     return effectsConfig[name];
 }
@@ -70,6 +78,10 @@ shared_ptr<Character> Game::getPlayer() {
 
 map<string, pair<string, float>> &Game::getMobLoot() {
     return mobLoot;
+}
+
+map<string, string>& Game::getEquipmentConfig() {
+    return equipmentConfig;
 }
 
 void Game::init() {
@@ -100,7 +112,6 @@ void Game::init() {
     skillsConfig["Withering Touch"] = Skill("Withering Touch", 0, 0, 10);
     
     skillsConfig["Power Strike"] = Skill("Quick Slash", 0, 3, 11);
-    skillsConfig["Power Strike"] = Skill("Quick Slash", 0, 3, 11);
 
     //ADD EFFECT
     skillsConfig["Quick Slash"].addEffect(new Speed(), 0.7);
@@ -128,6 +139,38 @@ void Game::init() {
     // effectsConfig.insert({"Reflect", new Reflect()});
     // effectsConfig.insert({"Immunity", new Immunity()});
     // effectsConfig.insert({"Resist", new Resist()});
+
+    // SKILL PATH INITIALIZATION
+    skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 1", "Slash"));
+    skillPathConfig["Fighter"].at(0).addSkill(&Game::skillsConfig["Quick Slash"]);
+    skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 2", "Slash"));
+    skillPathConfig["Fighter"].at(1).addSkill(&Game::skillsConfig["Power String"]);
+    skillPathConfig["Fighter"].at(1).addSkill(&Game::skillsConfig["Crushing"]);
+
+    skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 1", "Fireball"));
+    skillPathConfig["Mage"].at(0).addSkill(&Game::skillsConfig["Firestorm"]);
+    skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 2", "Fireball"));
+    skillPathConfig["Mage"].at(1).addSkill(&Game::skillsConfig["Exploding Fireball"]);
+    skillPathConfig["Mage"].at(1).addSkill(&Game::skillsConfig["Ember Shackles"]);
+
+    skillPathConfig["Assassin"].push_back(SkillPath("Lethal Arts 1", "Stab"));
+    skillPathConfig["Assassin"].at(0).addSkill(&Game::skillsConfig["Hemorrhage"]);
+    skillPathConfig["Assassin"].push_back(SkillPath("Lethal Arts 2", "Stab"));
+    skillPathConfig["Assassin"].at(1).addSkill(&Game::skillsConfig["Poisoned Blade"]);
+    skillPathConfig["Assassin"].at(1).addSkill(&Game::skillsConfig["Lingering Venom"]);
+
+    skillPathConfig["Necromancer"].push_back(SkillPath("Dark Rituals 1", "Profone Touch"));
+    skillPathConfig["Necromancer"].at(0).addSkill(&Game::skillsConfig["Blood Surge"]);
+    skillPathConfig["Necromancer"].push_back(SkillPath("Dark Rituals 2", "Profone Touch"));
+    skillPathConfig["Necromancer"].at(1).addSkill(&Game::skillsConfig["Nerve Hex"]);
+    skillPathConfig["Necromancer"].at(1).addSkill(&Game::skillsConfig["Overload Pulse"]);
+
+    skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 1", "Heavy Swing"));
+    skillPathConfig["Berserker"].at(0).addSkill(&Game::skillsConfig["Axe Slam"]);
+    skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 2", "Heavy Swing"));
+    skillPathConfig["Berserker"].at(1).addSkill(&Game::skillsConfig["Earth Break"]);
+    skillPathConfig["Berserker"].at(1).addSkill(&Game::skillsConfig["Groundbreaker"]);
+
 
     cout << "Welcome to Purry Levelling!" << endl;
 
@@ -218,7 +261,7 @@ void Game::home() {
                 // print inventory backpack
                 break;
             case 3:
-                // print skill tree
+                // print skill tree and is mau learn? + opsi mau learn apa?
                 break;
             case 4: 
                 // go to shop, leaving Game::home()

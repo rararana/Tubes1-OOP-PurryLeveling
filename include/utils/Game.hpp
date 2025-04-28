@@ -7,14 +7,22 @@
 #include "Skill.hpp"
 #include "Mob.hpp"
 #include "Config.hpp"
+#include "SkillPath.hpp"
 #include <vector>
 #include <map>
 #include <variant>
 
 /* TO DO */
-// 1. is mob bikin derived class nya sendiri?
 // 2. destructor class game
-// 3. change Skill to SkillInfo
+
+static shared_ptr<Character> createCharacter(string& name) {
+    if (name == "Assassin")     return shared_ptr<Assassin>();
+    if (name == "Berserker")    return shared_ptr<Berserker>();
+    if (name == "Fighter")      return shared_ptr<Fighter>();
+    if (name == "Mage")         return shared_ptr<Mage>();
+    if (name == "Necromancer")  return shared_ptr<Necromancer>();
+    return nullptr;
+}
 
 class Game {
 
@@ -27,6 +35,9 @@ class Game {
         static map<string, ShopConfig> shopConfig; // key = itemName
         static map<string, pair<string, float>> mobLoot; // <mobName, <item id, chanceLoot>>
         static map<string, Effect*> effectsConfig; // key = name
+        static vector<tuple<int, int, string, int>> backpackConfig;
+        static map<string, string> equipmentConfig;
+        static map<string, vector<SkillPath>> skillPathConfig;
 
         // user
         static shared_ptr<Character> player;
@@ -43,6 +54,8 @@ class Game {
         static map<string, pair<string, float>> &getMobLoot();
         static map<string, Effect*> &getEffectsConfig();
         static Effect* &Game::getEffectsConfig(string& name);
+        static map<string, vector<SkillPath>> &Game::getSkillsPathConfig();
+        static map<string, string>& getEquipmentConfig();
 
         // TO DO: move to factory
         static unique_ptr<Effect> cloneEffect(const Effect* name);
