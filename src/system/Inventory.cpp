@@ -5,21 +5,27 @@
 using namespace std;
 
 Inventory::Inventory() {
-    backpack = vector<vector<BackpackSlot>>(BACKPACK_ROWS, vector<BackpackSlot>(BACKPACK_COLS, {nullptr, 0}));
+    backpack = vector<vector<BackpackSlot>>(BACKPACK_ROWS, vector<BackpackSlot>(BACKPACK_COLS, {nullptr, 0, 0, 0}));
+    for (int row = 0; row < BACKPACK_ROWS; ++row) {
+        for (int col = 0; col < BACKPACK_COLS; ++col) {
+            std::get<2>(backpack[row][col]) = row; // set row
+            std::get<3>(backpack[row][col]) = col; // set col
+        }
+    }
 }
 
 // Getter and Setter Inventory
 bool Inventory::hasItem(const BackpackSlot& slot) const {
-    return slot.first != nullptr;
+    return get<0>(slot) != nullptr;
 }
 string Inventory::getItemId(const BackpackSlot& slot) const {
-    return slot.first ? slot.first->getId() : "";
+    return get<0>(slot) ? get<0>(slot)->getId() : "";
 }
 string Inventory::getItemName(const BackpackSlot& slot) const {
-    return slot.first ? slot.first->getName() : "";
+    return get<0>(slot) ? get<0>(slot)->getName() : "";
 }
 int Inventory::getItemCount(const BackpackSlot& slot) const {
-    return slot.second;
+    return get<1>(slot);
 }
 
 bool Inventory::addItem(shared_ptr<Item> item) {
@@ -30,10 +36,10 @@ bool Inventory::addItem(shared_ptr<Item> item) {
     for (int i = 0; i < BACKPACK_ROWS; ++i) {
         for (int j = 0; j < BACKPACK_COLS; ++j) {
             auto& slot = backpack[i][j];
-            if (slot.first && slot.first->getId() == item->getId() && slot.second < MAX_STACK) { // whole ->getId() masih bermasalah huhuhu
-                int space = MAX_STACK - slot.second;
+            if (get<0>(slot) && get<0>(slot)->getId() == item->getId() && get<1>(slot) < MAX_STACK) { // whole ->getId() masih bermasalah huhuhu
+                int space = MAX_STACK - get<1>(slot);
                 int add = min(space, count);
-                slot.second += add;
+                get<1>(slot) += add;
                 count -= add;
                 if (count == 0) return true;
             }
@@ -44,10 +50,10 @@ bool Inventory::addItem(shared_ptr<Item> item) {
     for (int i = 0; i < BACKPACK_ROWS && count > 0; ++i) {
         for (int j = 0; j < BACKPACK_COLS && count > 0; ++j) {
             auto& slot = backpack[i][j];
-            if (!slot.first) {
-                slot.first = item;
+            if (!get<0>(slot)) {
+                get<0>(slot) = item;
                 int add = min(MAX_STACK, count);
-                slot.second = add;
+                get<1>(slot) = add;
                 count -= add;
                 spaceAvailable = true;
             }
@@ -62,12 +68,12 @@ void Inventory::useItem(const string& itemId) {
     for (int i = 0; i < BACKPACK_ROWS; ++i) {
         for (int j = 0; j < BACKPACK_COLS; ++j) {
             auto& slot = backpack[i][j];
-            if (slot.first && slot.first->getId() == itemId) {
+            if (get<0>(slot) && get<0>(slot)->getId() == itemId) {
                 // Assume using item just decreases the count
-                --slot.second;
-                if (slot.second <= 0) {
-                    slot.first = nullptr;
-                    slot.second = 0;
+                --get<1>(slot);
+                if (get<1>(slot) <= 0) {
+                    get<0>(slot) = nullptr;
+                    get<1>(slot) = 0;
                 }
                 cout << "Item " << itemId << " used.\n";
                 return;
@@ -75,6 +81,10 @@ void Inventory::useItem(const string& itemId) {
         }
     }
     throw ItemNotFoundException();
+}
+
+vector<std::vector<BackpackSlot>> Inventory::getBackpack() const {
+    return backpack;
 }
 
 void Inventory::printBackpack() const {
@@ -90,8 +100,8 @@ void Inventory::printBackpack() const {
         cout << setw(2) << setfill('0') << (i + 1) << " | ";
         for (int j = 0; j < BACKPACK_COLS; ++j) {
             const auto& slot = backpack[i][j];
-            if (slot.first)
-                cout << slot.first->getId() << " (" << setw(2) << slot.second << ") | ";
+            if (get<0>(slot))
+                cout << get<0>(slot)->getId() << " (" << setw(2) << get<1>(slot) << ") | ";
             else {
                 cout << "         | ";
                 ++emptySlot;
@@ -140,12 +150,12 @@ Inventory& Inventory::operator+(const shared_ptr<Item>& item) {
 bool Inventory::operator==(const Inventory& other) const {
     for (int i = 0; i < BACKPACK_ROWS; ++i) {
         for (int j = 0; j < BACKPACK_COLS; ++j) {
-            if (backpack[i][j].first && other.backpack[i][j].first) {
-                if (backpack[i][j].first->getId() != other.backpack[i][j].first->getId() ||
-                    backpack[i][j].second != other.backpack[i][j].second)
+            if (get<0>(backpack[i][j]) && get<0>(other.backpack[i][j])) {
+                if (get<0>(backpack[i][j])->getId() != get<0>(other.backpack[i][j])->getId() ||
+                    get<1>(backpack[i][j]) != get<1>(other.backpack[i][j]))
                     return false;
             }
-            else if (backpack[i][j].first || other.backpack[i][j].first) {
+            else if (get<0>(backpack[i][j]) || get<0>(other.backpack[i][j])) {
                 return false;
             }
         }
@@ -164,4 +174,26 @@ T Inventory::findItem(const std::string& id) const {
         }
     }
     throw ItemNotFoundException();
+}
+
+vector<pair<bool, string>> Inventory::getInfoEquipped() {
+    vector<pair<bool, string>> info;
+    info.push_back({equippedWeapon != nullptr, equippedWeapon == nullptr ? "" : equippedWeapon->getId()});
+    info.push_back({equippedArmorHead != nullptr, equippedArmorHead == nullptr ? "" : equippedArmorHead->getId()});
+    info.push_back({equippedArmorBody != nullptr, equippedArmorBody == nullptr ? "" : equippedArmorBody->getId()});
+    info.push_back({equippedArmorLegs != nullptr, equippedArmorLegs == nullptr ? "" : equippedArmorLegs->getId()});
+    info.push_back({equippedPendant != nullptr, equippedPendant == nullptr ? "" : equippedPendant->getId()});
+    return info;
+}
+
+void Inventory::insertItemAt(std::shared_ptr<Item> item, int amount, int row, int col) {
+    if (!isValidSlot(row, col)) {
+        throw std::out_of_range("Invalid inventory slot.");
+    }
+
+    backpack[row][col] = {item, amount, row, col};
+}
+
+bool Inventory::isValidSlot(int row, int col) const {
+    return (row >= 0 && row < BACKPACK_ROWS && col >= 0 && col < BACKPACK_COLS);
 }
