@@ -88,6 +88,10 @@ map<string, string>& Game::getEquipmentConfig() {
     return equipmentConfig;
 }
 
+vector<tuple<int, int, string, int>>& Game::getBackpackConfig() {
+    return backpackConfig;
+}
+
 void Game::init() {
     //SKILLS INITIALIZATION
     skillsConfig["Slash"] = Skill("Slash", 0, 0, 5);
