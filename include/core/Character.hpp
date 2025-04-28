@@ -4,9 +4,16 @@
 #include "Item.hpp"
 #include "Inventory.hpp"
 
+enum class CharacterType {
+    Assassin,
+    Berserker,
+    Fighter,
+    Mage,
+    Necromancer,
+};
+
 class Character : public Unit {
     protected:
-        int level;
         int exp;
         int mastery;
         int gold;
@@ -55,5 +62,6 @@ class Character : public Unit {
         void addEquipment(shared_ptr<Item> item);
         void reset();
         Inventory& getInventory();
+        void learnSkillPath(int skillPathIdx);
 };
 #endif

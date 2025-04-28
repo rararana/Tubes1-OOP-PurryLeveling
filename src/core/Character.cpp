@@ -62,8 +62,8 @@ void Character::setGold(int gold){
 
 // other methods
 void Character::attack(Unit& target) {
-    Unit::handleEffects(target);
     target.takeDamage(attackDamage);
+    Unit::handleEffects();
 }
 
 void Character::addExp(int exp){
@@ -105,10 +105,11 @@ void Character::sellItem(Item& item){
 }
 
 void Character::useItem(Item& item, Unit& target) {
+    Unit::handleEffects();
     for (const auto& eff : item.getEffects()) {
         addEffect(eff);
+        eff->apply(target);
     }
-    handleEffects(target);
 }
 
 void Character::addEquipment(shared_ptr<Item> item) {
@@ -135,4 +136,8 @@ void Character::reset() {
             addEffect(effect);
         }
     }
+}
+
+void Character::learnSkillPath(int idx) {
+    skillPaths[idx].learn();
 }
