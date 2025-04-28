@@ -158,7 +158,6 @@ void Unit::useSkill(Skill& skill, Unit& target){
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance()[i])) {
-            addEffect(eff);
             if(!eff->getTarget()){ // targetnya lawan
                 target.addEffect(eff); 
                 eff->apply(&target);
