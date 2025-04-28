@@ -1,8 +1,11 @@
 #include "Assassin.hpp"
+#include "Game.hpp"
 
 // default constructor
 Assassin::Assassin(std::string name) : Character(name), criticalChance(0.1), criticalMultiplier(1.5){
     type = "Assassin";
+    addSkill(Game::getSkillsConfig()["Stab"]);
+    // TO DO add skill pathsssss
 }
 
 // user-defined constructor
@@ -47,7 +50,6 @@ void Assassin::setCriticalMultiplier(float multiplier){
 
 // other methods
 void Assassin::attack(Unit& target){ 
-    Unit::handleEffects(target);
     if (RandomGenerator::roll(criticalChance)) {
         // critical hit
         target.takeDamage(getAttackDamage() * getCriticalMultiplier());
@@ -55,6 +57,7 @@ void Assassin::attack(Unit& target){
         // normal hit
         target.takeDamage(getAttackDamage());
     }
+    Unit::handleEffects();
 }
 void Assassin::takeDamage(int damage){
     float agilityRatio = getAgility() / 100.0;
