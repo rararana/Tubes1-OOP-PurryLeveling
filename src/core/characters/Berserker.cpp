@@ -1,7 +1,12 @@
 #include "Berserker.hpp"
+#include "Game.hpp"
+
 // default constructor
 Berserker::Berserker(std::string name) : Character(name), rageMultiplier(1.0) {
     type = "Berserker";
+    addSkill(Game::getSkillsConfig()["Heavy Swing"]);
+    addSkillPath(Game::getSkillsPathConfig()["Berserker"].at(0));
+    addSkillPath(Game::getSkillsPathConfig()["Berserker"].at(1));
 }
 
 // user-defined constructor

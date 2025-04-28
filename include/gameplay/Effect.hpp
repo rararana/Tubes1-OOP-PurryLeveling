@@ -13,7 +13,7 @@ private:
     const string effectName, description;
     int duration;
     int remainingDuration;
-    int rarity = 1;
+    float rarity = 1.0f;
     bool isSelf;
 public:
     //User-defined constructor
@@ -25,16 +25,16 @@ public:
     //Assignment operator
     Effect& operator=(const Effect&);
     
+    void setDuration(int duration);
     void setRemainingDuration(int remainingDuration);
+    void setRarity(float rarity);
 
     string getEffectName() const;
     string getDescription() const;
     int getDuration() const;
     int getRemainingDuration() const;
     bool getTarget() const; //cek tujuan effect ke self atau enemy, kalo self nilainya true, false kalo ke lawan
-    int getRarity() const;
-
-    void setRemainingDuration(int remainingDuration);
+    float getRarity() const;
 
     //Ngasih effect di suatu unit
     //Saat menggunakan dua param, unit adalah self dan other adalah enemy

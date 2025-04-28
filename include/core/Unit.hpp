@@ -32,6 +32,7 @@ class Unit {
         int maxMana;
         int manaRegen;
         int attackDamage;
+        bool isStunned;
         std::vector<Skill> skills;
         std::vector<Effect*> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
@@ -66,6 +67,7 @@ class Unit {
         int getStrength() const;
         int getIntelligence() const;
         int getAgility() const;
+        bool getStunned() const;
 
         // setters
         void setName(std::string name);

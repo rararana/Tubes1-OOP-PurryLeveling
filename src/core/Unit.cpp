@@ -158,8 +158,14 @@ void Unit::useSkill(Skill& skill, Unit& target){
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance()[i])) {
-            addEffect(eff);    // TODO effect ke kita or lawan?
-            eff->apply(target);
+            addEffect(eff);
+            if(!eff->getTarget()){ // targetnya lawan
+                target.addEffect(eff); 
+                eff->apply(&target);
+            } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
+                addEffect(eff); 
+                eff->apply(this, &target);
+            }
         }
         i++;
     }
@@ -188,8 +194,12 @@ void Unit::removeEffect(Effect& effect){
         throw EffectNotFound();
     }
     // TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
-    // it->remove()
-    // activeEffects.erase(it);
+    // if(!effect.getTarget()){
+    //     (*it)->remove(this); //emm cara hapus dari musuhnya gmn yah
+    // }else{
+
+    // }
+    activeEffects.erase(it);
 }
 
 void Unit::handleEffects(){

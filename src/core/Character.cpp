@@ -105,10 +105,17 @@ void Character::sellItem(Item& item){
 }
 
 void Character::useItem(Item& item, Unit& target) {
+    //TO DO: CEK YAA PLS PLS
     Unit::handleEffects();
     for (const auto& eff : item.getEffects()) {
-        addEffect(eff);
-        eff->apply(target);
+        eff->setRarity(Item::rarityStatFactor(item.getRarity()));
+        if(!eff->getTarget()){ // targetnya lawan
+            target.addEffect(eff); 
+            eff->apply(&target);
+        } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
+            addEffect(eff); 
+            eff->apply(this, &target);
+        }
     }
 }
 

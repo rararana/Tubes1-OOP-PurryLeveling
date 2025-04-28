@@ -1,9 +1,13 @@
 #include "Necromancer.hpp"
 #include "RandomGenerator.hpp"
+#include "Game.hpp"
 
 // default constructor
 Necromancer::Necromancer(std::string name) : Character(name), summon(0), summonChance(0.1) {
     type = "Necromancer";
+    addSkill(Game::getSkillsConfig()["Profane Touch"]);
+    addSkillPath(Game::getSkillsPathConfig()["Necromancer"].at(0));
+    addSkillPath(Game::getSkillsPathConfig()["Necromancer"].at(1));
 }
 
 // user-defined constructor
@@ -48,7 +52,7 @@ void Necromancer::setSummonChance(float chance) {
 
 // other methods
 void Necromancer::attack(Unit& target) {
-    Unit::handleEffects(target);
+    Unit::handleEffects();
     target.takeDamage(getAttackDamage() + summon * 0.2 * getIntelligence());
     if (RandomGenerator::roll(summonChance)) {
         // summon a minion

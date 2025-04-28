@@ -33,6 +33,7 @@ class Item {
         vector<Effect*> effects;
     public:
         Item(string _id);
+        static float rarityStatFactor(Rarity rarity);
         virtual ItemType getType() const = 0;
         void setRarity(Rarity _rarity);
         string getId() const;

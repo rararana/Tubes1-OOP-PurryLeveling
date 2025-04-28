@@ -12,8 +12,14 @@ Effect::Effect(string effectName, string description, int duration, bool isSelf)
 //Destructor
 Effect::~Effect(){}
 
+void Effect::setDuration(int duration){
+    this->duration = duration;
+}
 void Effect::setRemainingDuration(int remainingDuration){
     this->remainingDuration = remainingDuration;
+}
+void Effect::setRarity(float rarity){
+    this->rarity = rarity;
 }
 
 string Effect::getEffectName() const{
@@ -31,10 +37,6 @@ int Effect::getRemainingDuration() const{
 bool Effect::getTarget() const{
     return isSelf;
 }
-int Effect::getRarity() const{
+float Effect::getRarity() const{
     return rarity;
-}
-
-void Effect::setRemainingDuration(int remainingDuration){
-    this->remainingDuration = remainingDuration;
 }
