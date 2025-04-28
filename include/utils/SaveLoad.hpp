@@ -19,6 +19,10 @@ class SaveLoad {
 
         static void loadItemsConfig(const string& filePath);
         static void loadShopConfig(const string& filePath);
+        static void loadMobLootConfig(const string& filePath);
+        static void loadBackpackConfig(const string& filePath);
+        static void loadEquipmentConfig(const string& filePath);
+        static void loadPlayerConfig(const string& filePath);
 
         // static void saveFile(const string& filePath);
 

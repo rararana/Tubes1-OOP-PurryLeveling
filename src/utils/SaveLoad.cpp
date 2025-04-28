@@ -1,5 +1,7 @@
 #include "SaveLoad.hpp"
 #include "Game.hpp"
+#include "SaveLoadException.hpp"
+#include "Item.hpp"
 #include <sstream>
 
 using namespace std;
@@ -44,10 +46,17 @@ void SaveLoad::loadGame(int type) {
         // load each file
         loadItemsConfig(folderPath + "/item.txt");
         loadShopConfig(folderPath + "/shop.txt");
+        loadMobLootConfig(folderPath + "/mobloot.txt");
+
+        if (type == 1) {
+            loadBackpackConfig(folderPath + "/backpack.txt");
+            loadEquipmentConfig(folderPath + "/equipment.txt");
+            loadPlayerConfig(folderPath + "/player.txt");
+        }
 
         cout << "Load success!" << endl;
-    } catch (const exception& e) {
-        cerr << "Error loading state: " << e.what() << endl;
+    } catch (const FailedOpenFile& e) {
+        cout << e.what() << e.getFileName() << endl;
     }
 }
 
@@ -71,7 +80,7 @@ void SaveLoad::loadItemsConfig(const string& filePath) {
         }
         file.close();
     } else {
-        cerr << "Failed to open file: " << filePath << endl;
+        throw FailedOpenFile(filePath);
     }
 }
 
@@ -89,10 +98,121 @@ void SaveLoad::loadShopConfig(const string& filePath) {
         }
         file.close();
     } else {
-        cerr << "Failed to open file: " << filePath << endl;
+        throw FailedOpenFile(filePath);
     }
 }
 
+void SaveLoad::loadMobLootConfig(const string& filePath) {
+    ifstream file(filePath);
+    if (file.is_open()) {
+        string line, mobName, idItem;
+        float chance;
+
+        while (getline(file, line)) {
+            istringstream iss(line);
+            iss >> mobName >> idItem >> chance;
+
+            Game::mobLoot.insert({mobName, {idItem, chance}});
+        }
+        file.close();
+    } else {
+        throw FailedOpenFile(filePath);
+    }
+}
+
+void SaveLoad::loadBackpackConfig(const string& filePath) {
+    // #<ROW INDEX> <COL INDEX> <ITEM ID> <TOTAL STACK>
+    ifstream file(filePath);
+    if (file.is_open()) {
+        string line, idItem;
+        int row, col, totStack;
+
+        while (getline(file, line)) {
+            istringstream iss(line);
+            iss >> row >> col >> idItem >> totStack;
+
+            Game::backpackConfig.push_back({row, col, idItem, totStack});
+        }
+        file.close();
+    } else {
+        throw FailedOpenFile(filePath);
+    }
+}
+
+void SaveLoad::loadEquipmentConfig(const string& filePath) {
+    ifstream file(filePath);
+    if (file.is_open()) {
+        string line, equipType, itemId;
+
+        while (getline(file, line)) {
+            istringstream iss(line);
+            itemId = "";
+            iss >> equipType >> itemId;
+
+            Game::equipmentConfig.insert({equipType, itemId});
+        }
+        file.close();
+    } else {
+        throw FailedOpenFile(filePath);
+    }
+}
+
+void SaveLoad::loadPlayerConfig(const string& filePath) {
+    ifstream file(filePath);
+    if (file.is_open()) {
+        string line, name, type, skillName;
+        int level, exp, mastery, gold, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility;
+        int skillPathLearned1, skillPathLearned2;
+
+        getline(file, line);
+        istringstream iss(line);
+        iss >> name >> level >> exp >> mastery >> gold >> type >> maxHealth >> healthRegen >> maxMana >> manaRegen >> attackDamage;
+
+        getline(file, line);
+        istringstream iss(line);
+        iss >> strength >> intelligence >> agility;
+
+        Game::player = createCharacter(name);
+        Game::player->setLevel(level);
+        Game::player->setExp(exp);
+        Game::player->setMastery(mastery);
+        Game::player->setGold(gold);
+        Game::player->setType(type);
+        Game::player->setMaxHealth(maxHealth);
+        Game::player->setMaxMana(maxMana);
+        Game::player->setManaRegen(manaRegen);
+        Game::player->setAttackDamage(attackDamage);
+        Game::player->setStrength(strength);
+        Game::player->setIntelligence(intelligence);
+        Game::player->setAgility(agility);
+
+        getline(file, line);
+        istringstream iss(line);
+        iss >> skillPathLearned1 >> skillPathLearned2;
+
+        for (int i = 0; i < skillPathLearned1; i++){
+            Game::player->learnSkillPath(0);
+        }
+
+        for (int i = 0; i < skillPathLearned2; i++){
+            Game::player->learnSkillPath(1);
+        }
+
+        // TO DO: setup inventory based on backpack.txt
+        
+        for (auto& equipment : Game::getEquipmentConfig()) {
+            if (equipment.second != "") {
+                Game::player->addEquipment(Item::createItem(equipment.first));
+            }
+        }
+
+
+
+        file.close();
+    } else {
+        throw FailedOpenFile(filePath);
+    }
+}
 
 
 // void SaveLoad::saveGame() {
