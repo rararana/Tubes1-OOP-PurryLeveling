@@ -91,7 +91,22 @@ int Item::getPrice() const {
     return basePrice * rarityPriceFactor(rarity);
 }
 
-// ini tambahan
+int Item::getPriceFromItemName(string itemName) const {
+    auto& itemMap = Game::getItemsConfig();
+    auto itemIt = itemMap.find(itemName);
+    if (itemIt != itemMap.end()) {
+        auto& shopMap = Game::getShopConfig();
+        auto shopIt = shopMap.find(itemName);
+        if (shopIt != shopMap.end()) {
+            return shopIt->second.getBasePrice();
+        }
+    }
+    return 0;
+}
+
+string Item::getId() const {
+    return id;
+}
 
 string Item::getId(const string& itemName) {
     auto& itemMap = Game::getItemsConfig();

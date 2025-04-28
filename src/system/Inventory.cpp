@@ -112,6 +112,55 @@ void Inventory::printEquipped() const {
     cout << "Pendant        : " << (equippedPendant ? equippedPendant->getName() : "-") << endl;
 }
 
+int Inventory::getItemCount(string itemID) const {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first && slot.first->getId() == itemID) {
+                return slot.second;
+            }
+        }
+    }
+    return 0;
+}
+
+void Inventory::showItems() const {
+    cout << "Daftar item yang dimiliki:\n";
+    cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Jumlah" << endl;
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
+                cout << i + 1 << ". " 
+                << setw(10) << " | " << slot.first->getId() << " "
+                << setw(25) << " | " << slot.first->getName() << " "
+                << " | " << slot.second << ")\n";            
+            }
+        }
+    }
+}
+
+void Inventory::removeItem(string itemName, int quantity) {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            auto& slot = backpack[i][j];
+            if (slot.first && slot.first->getName() == itemName) {
+                if (slot.second >= quantity) {
+                    slot.second -= quantity;
+                    if (slot.second == 0) {
+                        slot.first = nullptr;
+                    }
+                    cout << "Item " << itemName << " berhasil dihapus dari inventory.\n";
+                } else {
+                    cout << "Jumlah item tidak cukup untuk dihapus.\n";
+                }
+                return;
+            }
+        }
+    }
+    cout << "Item tidak ditemukan di inventory.\n";
+}
+
 void Inventory::equipWeapon(shared_ptr<Weapon> weapon) {
     equippedWeapon = weapon;
 }

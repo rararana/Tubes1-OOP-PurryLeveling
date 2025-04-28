@@ -48,6 +48,10 @@ public:
     void printBackpack() const;
     void printEquipped() const;
 
+    int getItemCount(string itemID) const;
+    void showItems() const;
+    void removeItem(string itemName, int quantity);
+
     void equipWeapon(std::shared_ptr<Weapon> weapon);
     void equipArmor(std::shared_ptr<Armor> armor);
     void equipPendant(std::shared_ptr<Pendant> pendant);

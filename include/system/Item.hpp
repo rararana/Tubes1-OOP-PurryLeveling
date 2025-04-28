@@ -40,6 +40,8 @@ public:
     
     int getStat() const;
     int getPrice() const;
+    int getPriceFromItemName(string itemName) const;
+    string getId() const;
     static string getId(const string& itemName);
     string getName() const;
     Rarity getRarity() const { return rarity; }
