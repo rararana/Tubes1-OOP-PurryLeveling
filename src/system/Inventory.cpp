@@ -1,11 +1,12 @@
 #include "Inventory.hpp"
 #include <iomanip>
 #include "Game.hpp"
+#include "Item.hpp"
 
 using namespace std;
 
 Inventory::Inventory() {
-    backpack = vector<vector<BackpackSlot>>(BACKPACK_ROWS, vector<BackpackSlot>(BACKPACK_COLS, {nullptr, 0}));
+    backpack.resize(BACKPACK_ROWS, std::vector<BackpackSlot>(BACKPACK_COLS, {nullptr, 0}));
 }
 
 // Getter and Setter Inventory
@@ -112,6 +113,159 @@ void Inventory::printEquipped() const {
     cout << "Pendant        : " << (equippedPendant ? equippedPendant->getName() : "-") << endl;
 }
 
+int Inventory::getItemCount(string itemID) const {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first && slot.first->getId() == itemID) {
+                return slot.second;
+            }
+        }
+    }
+    return 0;
+}
+
+void Inventory::showItems() const {
+    cout << "Daftar item yang dimiliki:\n";
+    cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Jumlah" << endl;
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
+                cout << i + 1 << ". " 
+                << setw(10) << " | " << slot.first->getId() << " "
+                << setw(25) << " | " << slot.first->getName() << " "
+                << " | " << slot.second << ")\n";            
+            }
+        }
+    }
+}
+
+void Inventory::removeItem(string itemName, int quantity) {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            auto& slot = backpack[i][j];
+            if (slot.first && slot.first->getName() == itemName) {
+                if (slot.second >= quantity) {
+                    slot.second -= quantity;
+                    if (slot.second == 0) {
+                        slot.first = nullptr;
+                    }
+                    cout << "Item " << itemName << " berhasil dihapus dari inventory.\n";
+                } else {
+                    cout << "Jumlah item tidak cukup untuk dihapus.\n";
+                }
+                return;
+            }
+        }
+    }
+    cout << "Item tidak ditemukan di inventory.\n";
+}
+
+bool Inventory::isPotion() const {
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first && slot.first->isPotion()) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void Inventory::showPotion() const {
+    cout << "Daftar potion yang dimiliki:\n";
+    cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Jumlah" << endl;
+    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+        for (int j = 0; j < BACKPACK_COLS; ++j) {
+            const auto& slot = backpack[i][j];
+            if (slot.first && slot.first->isPotion()) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
+                cout << i + 1 << ". " 
+                << setw(10) << " | " << slot.first->getId() << " "
+                << setw(25) << " | " << slot.first->getName() << " "
+                << " | " << slot.second << ")\n";            
+            }
+        }
+    }
+}
+
+// bool Inventory::isEmpty() const{
+//     for (const auto& row : backpack) {
+//         for (const auto& slot : row) {
+//             if (slot.first != nullptr) {
+//                 return false;
+//             }
+//         }
+//     }
+//     return true;
+// }
+
+// int Inventory::getItemCount(const std::string& itemId) const {
+//     int count = 0;
+//     for (const auto& row : backpack) {
+//         for (const auto& slot : row) {
+//             if (slot.first != nullptr && slot.first->getId() == itemId) {
+//                 count += slot.second;
+//             }
+//         }
+//     }
+//     return count;
+// }
+
+// void Inventory::showItems() const {
+//     cout << "Daftar item yang dimiliki:\n";
+//     cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Jumlah" << endl;
+//     for (int i = 0; i < BACKPACK_ROWS; ++i) {
+//         for (int j = 0; j < BACKPACK_COLS; ++j) {
+//             const auto& slot = backpack[i][j];
+//             if (slot.first) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
+//                 cout << i + 1 << ". " 
+//                 << setw(10) << " | " << slot.first->getId() << " "
+//                 << setw(25) << " | " << slot.first->getName() << " "
+//                 << " | " << slot.second << ")\n";            
+//             }
+//         }
+//     }
+// }
+
+// void Inventory::addItem(std::shared_ptr<Item> item, int qty) {
+//     if (qty <= 0) {
+//         cout << "Jumlah tidak valid.\n\n";
+//         return;
+//     }
+
+//     string itemID = item->getId();
+
+//     if (items.find(itemID) != items.end()) {
+//         // Kalau item sudah ada, tambah quantity
+//         items[itemID].second += qty;
+//     } else {
+//         // Kalau item belum ada, masukin baru
+//         items[itemID] = {item, qty};
+//     }
+// }
+
+// void Inventory::removeItem(const std::string& itemId, int qty) {
+//     for (auto& row : backpack) {
+//         for (auto& slot : row) {
+//             if (slot.first != nullptr && slot.first->getId() == itemId) {
+//                 if (slot.second > qty) {
+//                     slot.second -= qty;
+//                     return;
+//                 } else {
+//                     qty -= slot.second;
+//                     slot = {nullptr, 0};
+//                     if (qty == 0) return;
+//                 }
+//             }
+//         }
+//     }
+//     if (qty > 0) {
+//         throw ItemNotFoundException();
+//     }
+// }
+
 void Inventory::equipWeapon(shared_ptr<Weapon> weapon) {
     equippedWeapon = weapon;
 }
@@ -164,4 +318,16 @@ T Inventory::findItem(const std::string& id) const {
         }
     }
     throw ItemNotFoundException();
+}
+
+void Inventory::insertItemAt(std::shared_ptr<Item> item, int row, int col) {
+    if (!isValidSlot(row, col)) {
+        throw std::out_of_range("Invalid inventory slot.");
+    }
+
+    backpack[row][col] = std::make_pair(item, item->getAmount());
+}
+
+bool Inventory::isValidSlot(int row, int col) const {
+    return (row >= 0 && row < BACKPACK_ROWS && col >= 0 && col < BACKPACK_COLS);
 }

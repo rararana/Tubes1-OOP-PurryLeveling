@@ -199,6 +199,21 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
         }
 
         // TO DO: setup inventory based on backpack.txt
+        for (const auto& entry : Game::backpackConfig) {
+            int row = std::get<0>(entry);
+            int col = std::get<1>(entry);
+            const string& idItem = std::get<2>(entry);
+            int totStack = std::get<3>(entry);
+
+            // Create item
+            shared_ptr<Item> item = Item::createItem(idItem);
+
+            // Set stack count
+            item->setAmount(totStack);
+
+            // Place into player's backpack
+            Game::player->getInventory().insertItemAt(item, row, col);
+        }
         
         for (auto& equipment : Game::getEquipmentConfig()) {
             if (equipment.second != "") {

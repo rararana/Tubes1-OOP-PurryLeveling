@@ -52,6 +52,19 @@ public:
     void equipArmor(std::shared_ptr<Armor> armor);
     void equipPendant(std::shared_ptr<Pendant> pendant);
 
+    int getItemCount(string itemID) const;
+    void showItems() const;
+    void removeItem(string itemName, int quantity);
+
+    bool isPotion() const;
+    void showPotion() const;
+
+    // bool isEmpty() const;
+    // void showItems() const;
+    // void addItem(std::shared_ptr<Item> item, int qty);   // Overload addItem
+    // void removeItem(const std::string& itemId, int qty);
+    // int getItemCount(const std::string& itemId) const;
+
     // Operator Overloading
     Inventory& operator+(const std::shared_ptr<Item>& item); // Inventory + Item
     bool operator==(const Inventory& other) const;           // Inventory == Inventory
@@ -59,4 +72,7 @@ public:
     // Generic function untuk mencari Item
     template<typename T>
     T findItem(const std::string& id) const;
+
+    void insertItemAt(std::shared_ptr<Item> item, int row, int col);
+    bool isValidSlot(int row, int col) const; 
 };

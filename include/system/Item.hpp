@@ -25,6 +25,7 @@ enum class Rarity {
 
 class Item {
     protected:
+        int amount;
         const string id;
         string name;
         Rarity rarity;
@@ -41,6 +42,9 @@ class Item {
         vector<Effect*>& getEffects() const;
         string getName() const;
         Rarity getRarity() const { return rarity; }
+        int getPriceFromItemName(string itemName) const;
+        string getId() const;
+
         // Operator Overloading untuk ==
         bool operator==(const Item& other) const {
             return id == other.id; // Item dianggap sama kalau id sama

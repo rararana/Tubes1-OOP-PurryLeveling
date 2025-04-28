@@ -42,6 +42,7 @@ class Character : public Unit {
         int getMastery() const;
         int getGold() const;
         std::string getType() const; 
+        Inventory& getInventory() const;
         
         // setters
         void setExp(int exp);
@@ -61,7 +62,6 @@ class Character : public Unit {
         void useItem(Item& item, Unit& target);
         void addEquipment(shared_ptr<Item> item);
         void reset();
-        Inventory& getInventory();
         void learnSkillPath(int skillPathIdx);
 };
 #endif

@@ -1,5 +1,6 @@
 #include "Shop.hpp"
 #include "Game.hpp"
+#include <random>
 #include "Item.cpp"  // untuk rarityToChar dan akses Rarity
 #include "ShopException.hpp"
 #include <iostream>
@@ -115,9 +116,9 @@ void Shop::openShopMenu() {
                     continue;
                 }
                 shared_ptr<Item> item = Item::createItem(itemID);
-                Game::getPlayer()->getInventory().addItem(item, qty);
+                Game::getPlayer()->getInventory().addItem(item, qty); // ini
                 Game::getPlayer()->setGold(playerGold - totalPrice);
-                Game::getShopConfig().at(selectedItem).getStock() -= qty;
+                Game::getShopConfig().at(selectedItem).setStock(shopItem.getStock() - qty);
 
                 cout << "Sisa gold: " << Game::getPlayer()->getGold() << "\n\n";
 
@@ -173,39 +174,45 @@ void Shop::sellItemMenu() {
 
     inventory.showItems();
 
-    cout << "Masukkan nama item yang ingin dijual (0 untuk kembali): ";
-    string itemName;
+    cout << "Apakah ingin menjual item? \n(1 untuk jual, 0 untuk kembali): ";
+    string choice;
     cin.ignore();
-    getline(cin, itemName);
+    getline(cin, choice);
 
-    if (itemName == "0") return;
-
-    auto item = inventory.getItem(itemName);
-    if (!item) {
-        cout << "Item tidak ditemukan di inventory.\n\n";
+    if (choice == "0") {
         return;
+    } else if (choice == "1") {
+        cout << "Masukkan ID item yang ingin dijual: ";
+        string itemID;
+        getline(cin, itemID);
+
+        shared_ptr<Item> item;
+        try {
+            using ItemPtr = std::shared_ptr<Item>;
+            item = inventory.findItem<ItemPtr>(itemID);
+            cout << "Item " << itemID << " ditemukan di inventory.\n";
+
+            cout << "Masukkan jumlah item yang ingin dijual: ";
+            int qty;
+            cin >> qty;
+
+            if (qty <= 0 || qty > inventory.getItemCount(itemID)) {
+                cout << "Jumlah tidak valid.\n\n";
+                return;
+            }
+
+            int sellPrice = (item->getPriceFromItemName(itemID) * 70) / 100 * qty;
+            cout << ">> Kamu menjual " << qty << "x " << itemID << " seharga " << sellPrice << " gold.\n";
+            inventory.removeItem(itemID, qty);
+            Game::getPlayer().addGold(sellPrice);
+            cout << "Gold kamu sekarang: " << Game::getPlayer().getGold() << "\n\n";
+
+        } catch (const ItemNotFoundException& e) {
+            cout << "Item " << itemID << " tidak ditemukan di inventory.\n";
+            return;
+        }
     }
-
-    cout << "Masukkan jumlah item yang ingin dijual: ";
-    int qty;
-    cin >> qty;
-
-    if (qty <= 0 || qty > inventory.getItemCount(itemName)) {
-        cout << "Jumlah tidak valid.\n\n";
-        return;
-    }
-
-    int sellPrice = (item->getPrice() * 70) / 100 * qty;
-
-    cout << ">> Kamu menjual " << qty << "x " << itemName << " seharga " << sellPrice << " gold.\n";
-
-    inventory.removeItem(itemName, qty);
-    Game::getPlayer()->addGold(sellPrice);
-
-    cout << "Gold kamu sekarang: " << Game::getPlayer()->getGold() << "\n\n";
 }
-
-#include <random>
 
 void Shop::addStock(string itemName, int amount) {
     Game::getShopConfig().at(itemName).addStock(amount);
