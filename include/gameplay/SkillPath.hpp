@@ -29,6 +29,8 @@ public:
     string getSkillPathName() const;
     string getBaseSkill() const;
 
+    int numOfSkillLeft() const;
+
     void addSkill(Skill *skill);
     void removeSkill();
     Skill& learn();
