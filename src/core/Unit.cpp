@@ -214,3 +214,7 @@ void Unit::reset(){
     currentHealth = maxHealth;
     currentMana = maxMana;
 }
+
+const SkillPath& Unit::getSkillPaths(int idx) const {
+    return skillPaths[idx];
+}

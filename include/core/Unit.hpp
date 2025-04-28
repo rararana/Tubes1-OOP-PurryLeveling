@@ -68,6 +68,7 @@ class Unit {
         int getIntelligence() const;
         int getAgility() const;
         bool getStunned() const;
+        const SkillPath& getSkillPaths(int idx) const;
 
         // setters
         void setName(std::string name);

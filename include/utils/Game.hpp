@@ -13,7 +13,7 @@
 #include <variant>
 
 /* TO DO */
-// 2. destructor class game
+// 1. destructor class game
 
 static shared_ptr<Character> createCharacter(string& name) {
     if (name == "Assassin")     return shared_ptr<Assassin>();
@@ -53,9 +53,10 @@ class Game {
         static map<string, ShopConfig>  &getShopConfig();
         static map<string, pair<string, float>> &getMobLoot();
         static map<string, Effect*> &getEffectsConfig();
-        static Effect* &Game::getEffectsConfig(string& name);
-        static map<string, vector<SkillPath>> &Game::getSkillsPathConfig();
+        static Effect* &getEffectsConfig(string& name);
+        static map<string, vector<SkillPath>> &getSkillsPathConfig();
         static map<string, string>& getEquipmentConfig();
+        static vector<tuple<int, int, string, int>>& getBackpackConfig();
 
         // TO DO: move to factory
         static unique_ptr<Effect> cloneEffect(const Effect* name);

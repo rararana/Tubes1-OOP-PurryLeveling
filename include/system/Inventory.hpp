@@ -3,7 +3,7 @@
 #include <memory>
 #include <string>
 #include <iostream>
-#include <stdexcept>  // Exception
+#include <stdexcept>
 #include "Item.hpp"
 
 const int BACKPACK_ROWS = 8;
@@ -11,7 +11,7 @@ const int BACKPACK_COLS = 4;
 const int MAX_STACK = 64;
 
 using ItemPtr = std::shared_ptr<Item>;
-using BackpackSlot = std::pair<ItemPtr, int>;
+using BackpackSlot = std::tuple<ItemPtr, int, int, int>; // <item, stack, row, col>
 
 // Custom Exception
 class InventoryFullException : public std::runtime_error {
@@ -52,6 +52,10 @@ public:
     void equipArmor(std::shared_ptr<Armor> armor);
     void equipPendant(std::shared_ptr<Pendant> pendant);
 
+    vector<pair<bool, string>> getInfoEquipped();
+
+    vector<std::vector<BackpackSlot>> getBackpack() const;
+
     // Operator Overloading
     Inventory& operator+(const std::shared_ptr<Item>& item); // Inventory + Item
     bool operator==(const Inventory& other) const;           // Inventory == Inventory
@@ -59,4 +63,7 @@ public:
     // Generic function untuk mencari Item
     template<typename T>
     T findItem(const std::string& id) const;
+
+    void insertItemAt(std::shared_ptr<Item> item, int amount, int row, int col);
+    bool isValidSlot(int row, int col) const;
 };

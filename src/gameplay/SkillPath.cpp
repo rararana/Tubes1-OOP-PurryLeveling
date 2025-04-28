@@ -50,3 +50,7 @@ Skill& SkillPath::learn(){
 void SkillPath::removeFromSkillPath() {
     advancedSkills.pop();
 }
+
+int SkillPath::numOfSkillLeft() const {
+    return advancedSkills.size();
+}
