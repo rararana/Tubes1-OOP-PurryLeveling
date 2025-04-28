@@ -13,29 +13,34 @@ private:
     const string effectName, description;
     int duration;
     int remainingDuration;
-
+    int rarity = 1;
+    bool isSelf;
 public:
-    Effect(string effectName, string description, int duration);
-    Effect(const Effect& e, int duration);
+    //User-defined constructor
+    Effect(string effectName, string description, int duration, bool isSelf); //set remainingDuration = duration
 
+    //Destructor
     virtual ~Effect();
     
+    //Assignment operator
     Effect& operator=(const Effect&);
     
     void setRemainingDuration(int remainingDuration);
-    void setDuration(int dur);
-    
+
     string getEffectName() const;
     string getDescription() const;
     int getDuration() const;
     int getRemainingDuration() const;
+    bool getTarget() const; //cek tujuan effect ke self atau enemy, kalo self nilainya true, false kalo ke lawan
+    int getRarity() const;
+
+    void setRemainingDuration(int remainingDuration);
 
     //Ngasih effect di suatu unit
-    //Saat hanya menggunakan satu param, definisi unit sesuai dengan kamus effect
     //Saat menggunakan dua param, unit adalah self dan other adalah enemy
-    virtual void apply(Unit& unit, Unit *other = nullptr) = 0;
+    virtual void apply(Unit *unit, Unit *other = nullptr) = 0;
     //Menghilangkan effect di suatu unit
-    virtual void remove(Unit& unit, Unit *other = nullptr) = 0;
+    virtual void remove(Unit *unit, Unit *other = nullptr) = 0;
 };
 
 #endif

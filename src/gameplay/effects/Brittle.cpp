@@ -4,17 +4,18 @@
 #include <string>
 #include <vector>
 
-Brittle::Brittle(): Effect("Brittle", "Next attack deals 2% increased basic damage.", 1){}
+Brittle::Brittle(): Effect("Brittle", "Next attack deals 0.02 increased basic damage.", 1, true){}
 
 Brittle::~Brittle(){}
 
 //Ngasih effect di suatu unit
-void Brittle::apply(Unit& unit, Unit *other = nullptr){
-    attackDamageDiff = 1.02*unit.getAttackDamage()-unit.getAttackDamage();
-    unit.setAttackDamage(unit.getAttackDamage()+attackDamageDiff); 
+void Brittle::apply(Unit *unit, Unit *other){
+    cout << "Brittle effect is activated!" << endl;
+    attackDamageDiff = Effect::getRarity()*1.02*unit->getAttackDamage()-unit->getAttackDamage();
+    unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff); 
 }
 
 //Menghilangkan effect di suatu unit
-void Brittle::remove(Unit& unit, Unit *other = nullptr){
-    unit.setAttackDamage(unit.getAttackDamage()-attackDamageDiff); 
+void Brittle::remove(Unit *unit, Unit *other){
+    unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
 }

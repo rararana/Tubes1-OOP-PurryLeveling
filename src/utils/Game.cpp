@@ -6,6 +6,11 @@
 #include "Effect.hpp"
 
 //INCLUDE EFFECT
+#include "Wither.hpp"
+#include "Leech.hpp"
+#include "Empower.hpp"
+#include "Devastate.hpp"
+#include "Amplify.hpp"
 #include "Speed.hpp"
 #include "Burn.hpp"
 #include "Daze.hpp"
@@ -16,16 +21,15 @@
 #include "Rage.hpp"
 #include "Infuse.hpp"
 #include "Brittle.hpp"
-#include "Absorb.hpp"
 #include "Enchant.hpp"
 #include "Drain.hpp"
 #include "Strike.hpp"
 #include "Defense.hpp"
 #include "Heal.hpp"
 #include "ManaRegen.hpp"
-// #include "Resist.hpp"
-// #include "Immunity.hpp"
-// #include "Reflect.hpp"
+#include "Resist.hpp"
+#include "Immunity.hpp"
+#include "Reflect.hpp"
 
 // INCLUDE CHARACTER TYPES
 #include "Assassin.hpp"
@@ -107,11 +111,16 @@ void Game::init() {
     skillsConfig["Earth Break"] = Skill("Earth Break", 0, 4, 11);
     skillsConfig["Groundbreaker"] = Skill("Groundbreaker", 0, 3, 9);
     
+    //MOB SKILLS
     skillsConfig["Acidic Corrosion"] = Skill("Acidic Corrosion", 0, 0, 7);
+    skillsConfig["Sneaky Stab"] = Skill("Sneaky Stab", 0, 0, 5);
     skillsConfig["Bone Shard"] = Skill("Bone Shard", 0, 0, 6);
+    skillsConfig["Brutal Strike"] = Skill("Brutal Strike", 0, 0, 8);
+    skillsConfig["Pulverize"] = Skill("Pulverize", 0, 0, 12);
+    skillsConfig["Soul Siphon"] = Skill("Soul Siphon", 0, 0, 10);
+    skillsConfig["Infernal Curse"] = Skill("Infernal Curse", 0, 0, 9);
     skillsConfig["Withering Touch"] = Skill("Withering Touch", 0, 0, 10);
     
-    skillsConfig["Power Strike"] = Skill("Quick Slash", 0, 3, 11);
 
     //ADD EFFECT
     skillsConfig["Quick Slash"].addEffect(new Speed(), 0.7);
@@ -124,18 +133,48 @@ void Game::init() {
     skillsConfig["Nerve Hex"].addEffect(new Weak(), 1);
     skillsConfig["Earth Break"].addEffect(new Daze(), 0.2);
     skillsConfig["Groundbreaker"].addEffect(new Daze(), 0.3);
+
+    //MOB EFFECTS
     skillsConfig["Acidic Corrosion"].addEffect(new Infuse(), 1);
+    skillsConfig["Sneaky Stab"].addEffect(new Immunity(), 1);
+    skillsConfig["Sneaky Stab"].addEffect(new Strike(), 1);
+    skillsConfig["Bone Shard"].addEffect(new Brittle(), 1);
+    skillsConfig["Brutal Strike"].addEffect(new Empower(), 1);
+    skillsConfig["Brutal Strike"].addEffect(new Immunity(), 0.5);
+    skillsConfig["Pulverize"].addEffect(new Devastate(), 1);
+    skillsConfig["Pulverize"].addEffect(new Immunity(), 0.9);
+    skillsConfig["Soul Siphon"].addEffect(new Amplify(), 1);
+    skillsConfig["Soul Siphon"].addEffect(new Leech(), 0.8);
+    skillsConfig["Soul Siphon"].addEffect(new Leech(), 0.8);
+    skillsConfig["Infernal Curse"].addEffect(new Wither(), 1);
     skillsConfig["Withering Touch"].addEffect(new Enchant(), 1);
     skillsConfig["Withering Touch"].addEffect(new Drain(), 1);
 
     // EFFECT INITIALIZATION
-    effectsConfig.insert({"Burn", new Burn()});
-    effectsConfig.insert({"Strike", new Strike()});
+    effectsConfig.insert({"Amplify", new Amplify()});
     effectsConfig.insert({"Bleed", new Bleed()});
+    effectsConfig.insert({"Burn", new Burn()});
+    effectsConfig.insert({"Daze", new Daze()});
     effectsConfig.insert({"Defense", new Defense()});
+    effectsConfig.insert({"Devastate", new Devastate()});
+    effectsConfig.insert({"Drain", new Drain()});
+    effectsConfig.insert({"Empower", new Empower()});
+    effectsConfig.insert({"Enchant", new Enchant()});
     effectsConfig.insert({"Heal", new Heal()});
+    effectsConfig.insert({"Immunity", new Immunity()});
+    effectsConfig.insert({"Infuse", new Infuse()});
     effectsConfig.insert({"ManaRegen", new ManaRegen()});
+    effectsConfig.insert({"Poison", new Poison()});
+    effectsConfig.insert({"Rage", new Rage()});
+    effectsConfig.insert({"Reflect", new Reflect()});
+    effectsConfig.insert({"Resist", new Resist()});
     effectsConfig.insert({"Speed", new Speed()});
+    effectsConfig.insert({"Strike", new Strike()});
+    effectsConfig.insert({"Weak", new Weak()});
+    effectsConfig.insert({"Wither", new Wither()});
+    effectsConfig.insert({"Wound", new Wound()});
+    
+    
     // effectsConfig.insert({"Reflect", new Reflect()});
     // effectsConfig.insert({"Immunity", new Immunity()});
     // effectsConfig.insert({"Resist", new Resist()});

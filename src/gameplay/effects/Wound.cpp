@@ -1,20 +1,21 @@
-#include "Character.hpp"
 #include "Wound.hpp"
+#include "Unit.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
 
-Wound::Wound(): Effect("Wound", "A deep injury that prevents natural recovery. Health regeneration is completely halted.", 3){}
+Wound::Wound(): Effect("Wound", "A deep injury that prevents natural recovery. Health regeneration is completely halted.", 3, false){}
 
 Wound::~Wound(){}
 
 //Ngasih effect di suatu unit
-void Wound::apply(Unit& unit, Unit *other = nullptr){
-    healthRegenDiff = unit.getHealthRegen(); 
-    unit.setHealthRegen(0);
+void Wound::apply(Unit *unit, Unit *other){
+    cout << "Wound effect is activated!" << endl;
+    healthRegenDiff = unit->getHealthRegen(); 
+    unit->setHealthRegen(0);
 }
 
 //Menghilangkan effect di suatu unit
-void Wound::remove(Unit& unit, Unit *other = nullptr){ 
-    unit.setHealthRegen(unit.getHealthRegen()+healthRegenDiff);
+void Wound::remove(Unit *unit, Unit *other){ 
+    unit->setHealthRegen(unit->getHealthRegen()+healthRegenDiff);
 }
