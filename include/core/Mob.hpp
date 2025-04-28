@@ -20,12 +20,14 @@ using namespace std;
 class Mob : public Unit {
     protected:
         const int healValue;
+        vector<float> skillChance;
         shared_ptr<Item> itemLoot = nullptr;
         float lootChance = 0.0;
     public:
-        Mob(string name, int healValue);
+        Mob(string name, int healValue, int _level);
         shared_ptr<Item> dropLoot(); // return nullptr if not loot
         int getHealValue() const;
+        void attack(Unit& target);
 };
 
 class BasicMob : public Mob {

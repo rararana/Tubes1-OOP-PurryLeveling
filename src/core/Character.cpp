@@ -61,52 +61,7 @@ void Character::setGold(int gold){
 
 // other methods
 void Character::attack(Unit& target) {
-    while (true) {
-        try {
-            cout << "Action List:\n 1. Attack\n 2. Use Skill\n 3. Use Item\n 4.Flee" << endl;
-            cout << "Choose Action (number): ";
-            int action;
-            cin >> action;
-            switch (action) {
-                case 1 :
-                    target.takeDamage(attackDamage);
-                    return;
-                case 2 :
-                    while (true) {
-                        try {
-                            cout << "=== YOUR SKILLS ===" << endl;
-                            int i = 1;
-                            for (Skill& skill : skills) {
-                                cout << "[" << i << "] " << skill.getSkillName() << endl;
-                                i++;
-                            }
-                            cout << "[" << i << "] Back" << endl;
-                            cout << "Choose Option (number): ";
-                            cin >> action;
-                            if (action > i || action < 1) throw AttackInvalidInput();
-                            if (action == i) break;
-                            useSkill(skills[action-1], target);
-                            return;
-                        } catch (exception& e) {
-                            cout << e.what() << endl;
-                        }
-                    }
-                case 3 :
-                    cout << "=== YOUR INVENTORY ===" << endl;
-                    // TO DO! Print Inventory
-                    // will check wether exist or not in inventory
-                    // useItem(item);
-                    return;
-                case 4 :
-                    cout << "You flee from the battle." << endl;
-                    return;
-                default :
-                    throw AttackInvalidInput();
-            }
-        } catch (exception& e) {
-            cout << e.what() << endl;
-        }
-    }
+    target.takeDamage(attackDamage);
 }
 
 void Character::addExp(int exp){

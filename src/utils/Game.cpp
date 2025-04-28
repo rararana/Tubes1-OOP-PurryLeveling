@@ -28,6 +28,7 @@ using namespace std;
 map<string, Skill> Game::skillsConfig; // key = name
 map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
 map<string, ShopConfig> Game::shopConfig; // key = itemName
+map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
 // Character* player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
@@ -42,6 +43,10 @@ map<string, ShopConfig> &Game::getShopConfig() {
 
 Character* &Game::getPlayer()  {
     return player;
+}
+
+map<string, pair<string, float>> &Game::getMobLoot() {
+    return mobLoot;
 }
 
 void Game::init() {

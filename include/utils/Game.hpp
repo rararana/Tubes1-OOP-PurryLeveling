@@ -25,6 +25,7 @@ class Game {
         static map<string, Skill> skillsConfig; // key = name
         static map<string, ItemsConfig> itemsConfig; // key = id, value = props
         static map<string, ShopConfig> shopConfig; // key = itemName
+        static map<string, pair<string, float>> mobLoot;
 
         // user
         // static Character* player;
@@ -37,6 +38,7 @@ class Game {
         static map<string, Skill> &getSkillsConfig();
         static map<string, ItemsConfig> &getItemsConfig();
         static map<string, ShopConfig>  &getShopConfig();
+        static map<string, pair<string, float>> &getMobLoot();
 };
 
 #endif // GAME_HPP
