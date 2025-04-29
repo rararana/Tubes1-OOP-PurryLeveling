@@ -1,7 +1,7 @@
 #ifndef CHARACTER_HPP
 #define CHARACTER_HPP
-#include "Unit.hpp"
 #include "Item.hpp"
+#include "Unit.hpp"
 #include "Inventory.hpp"
 
 enum class CharacterType {
@@ -18,7 +18,6 @@ class Character : public Unit {
         int mastery;
         int gold;
         Inventory inventory;
-        std::vector<shared_ptr<Item>> equipment;
         std::string type;
   
     public:

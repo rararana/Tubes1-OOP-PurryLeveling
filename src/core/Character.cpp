@@ -1,3 +1,4 @@
+
 #include "Character.hpp"
 #include "UnitException.hpp"
 #include "Game.hpp"
@@ -97,16 +98,16 @@ void Character::buyItem(Item& item){
 } 
 void Character::sellItem(Item& item){
     bool found = false;
-    auto it = find(inventory.begin(), inventory.end(), item);
-    if (found){
-        inventory.erase(it);
-        gold += item.getPrice();
-    }
+    inventory.removeItem(item.getName(),1);
+    gold += item.getPrice();
+    cout << "You have successfully sold 1 "<< item.getName() << "." << endl;
+    cout << "You get " << item.getPrice() << " gold!" << endl;
 }
 
 void Character::useItem(Item& item, Unit& target) {
     //TO DO: CEK YAA PLS PLS
     Unit::handleEffects();
+    inventory.useItem(item.getId());
     for (const auto& eff : item.getEffects()) {
         eff->setRarity(Item::rarityStatFactor(item.getRarity()));
         if(!eff->getTarget()){ // targetnya lawan
@@ -120,7 +121,14 @@ void Character::useItem(Item& item, Unit& target) {
 }
 
 void Character::addEquipment(shared_ptr<Item> item) {
-    equipment.push_back(item);
+    if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
+        inventory.equipWeapon(weapon);
+    } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
+        inventory.equipArmor(armor);
+    } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
+        inventory.equipPendant(pendant);
+    }
+    
     for (const Effect* eff : item->getEffects()) {
         // TO DO: change from factory
         Effect* effect = Game::cloneEffect(eff).get();
@@ -135,7 +143,7 @@ void Character::reset() {
     for (auto& eff : activeEffects) {
         removeEffect(*eff);
     }
-    for (auto& equip : equipment) {
+    for (auto& equip : inventory.getEquipped()){
         for (const Effect* eff : equip->getEffects()) {
             // TO DO: change from factory
             Effect* effect = Game::cloneEffect(eff).get();
