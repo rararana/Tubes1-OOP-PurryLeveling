@@ -51,7 +51,12 @@ Unit& Unit::operator=(const Unit& other){
 }
 
 // destructor
-Unit::~Unit(){}
+Unit::~Unit(){
+    for (Effect* effect : activeEffects) {
+        delete effect;
+    }
+    activeEffects.clear();
+}
 
 // getters
 std::string Unit::getName() const {
@@ -153,15 +158,24 @@ void Unit::restoreMana(int amount){
 }
 void Unit::useSkill(Skill& skill, Unit& target){ 
     // TO DO -- PERLU DICEK LAGII BENER GINI GAAAAAAAA
+    int newMana = currentMana - skill.getManaCost();
+    if (newMana < 0) throw ManaCostNotEnough();
+    setCurrentMana(newMana);
     target.takeDamage(skill.getDamage());
+    handleEffects();
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
-        if (RandomGenerator::roll(skill.getEffectChance()[i])) {
-            addEffect(eff);
+        if (RandomGenerator::roll(skill.getEffectChance(i))) {
+            if(!eff->getTarget()){ // targetnya lawan
+                target.addEffect(eff); 
+                eff->apply(&target);
+            } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
+                addEffect(eff); 
+                eff->apply(this, &target);
+            }
         }
         i++;
     }
-    handleEffects(target);
 }
 void Unit::addSkill(Skill skill){
     skills.push_back(skill);
@@ -186,12 +200,17 @@ void Unit::removeEffect(Effect& effect){
     if (it == activeEffects.end()) {
         throw EffectNotFound();
     }
+    // TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+    // if(!effect.getTarget()){
+    //     (*it)->remove(this); //emm cara hapus dari musuhnya gmn yah
+    // }else{
+
+    // }
     activeEffects.erase(it);
 }
 
-void Unit::handleEffects(Unit& target){
+void Unit::handleEffects(){
     for (Effect* eff : activeEffects) {
-        eff->apply(target);
         eff->setRemainingDuration(eff->getDuration()-1);
         if (eff->getRemainingDuration() == 0) {
             removeEffect(*eff);
@@ -202,4 +221,8 @@ void Unit::handleEffects(Unit& target){
 void Unit::reset(){ 
     currentHealth = maxHealth;
     currentMana = maxMana;
+}
+
+const SkillPath& Unit::getSkillPaths(int idx) const {
+    return skillPaths[idx];
 }

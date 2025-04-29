@@ -1,3 +1,4 @@
+
 #include "Character.hpp"
 #include "UnitException.hpp"
 #include "Game.hpp"
@@ -62,8 +63,8 @@ void Character::setGold(int gold){
 
 // other methods
 void Character::attack(Unit& target) {
-    Unit::handleEffects(target);
     target.takeDamage(attackDamage);
+    Unit::handleEffects();
 }
 
 void Character::addExp(int exp){
@@ -89,7 +90,7 @@ void Character::levelUp(){
 }
 void Character::buyItem(Item& item){ 
     if (gold >= item.getPrice()) {
-        inventory.push_back(Item::createItem(item.getId()));
+        inventory.addItem(Item::createItem(item.getId()));
         gold -= 100;
     } else {
         throw NotEnoughGold();
@@ -97,22 +98,37 @@ void Character::buyItem(Item& item){
 } 
 void Character::sellItem(Item& item){
     bool found = false;
-    auto it = find(inventory.begin(), inventory.end(), item);
-    if (found){
-        inventory.erase(it);
-        gold += item.getPrice();
-    }
+    inventory.removeItem(item.getName(),1);
+    gold += item.getPrice();
+    cout << "You have successfully sold 1 "<< item.getName() << "." << endl;
+    cout << "You get " << item.getPrice() << " gold!" << endl;
 }
 
 void Character::useItem(Item& item, Unit& target) {
+    //TO DO: CEK YAA PLS PLS
+    Unit::handleEffects();
+    inventory.useItem(item.getId());
     for (const auto& eff : item.getEffects()) {
-        addEffect(eff);
+        eff->setRarity(Item::rarityStatFactor(item.getRarity()));
+        if(!eff->getTarget()){ // targetnya lawan
+            target.addEffect(eff); 
+            eff->apply(&target);
+        } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
+            addEffect(eff); 
+            eff->apply(this, &target);
+        }
     }
-    handleEffects(target);
 }
 
 void Character::addEquipment(shared_ptr<Item> item) {
-    equipment.push_back(item);
+    if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
+        inventory.equipWeapon(weapon);
+    } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
+        inventory.equipArmor(armor);
+    } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
+        inventory.equipPendant(pendant);
+    }
+    
     for (const Effect* eff : item->getEffects()) {
         // TO DO: change from factory
         Effect* effect = Game::cloneEffect(eff).get();
@@ -127,7 +143,7 @@ void Character::reset() {
     for (auto& eff : activeEffects) {
         removeEffect(*eff);
     }
-    for (auto& equip : equipment) {
+    for (auto& equip : inventory.getEquipped()){
         for (const Effect* eff : equip->getEffects()) {
             // TO DO: change from factory
             Effect* effect = Game::cloneEffect(eff).get();
@@ -135,4 +151,8 @@ void Character::reset() {
             addEffect(effect);
         }
     }
+}
+
+void Character::learnSkillPath(int idx) {
+    skillPaths[idx].learn();
 }

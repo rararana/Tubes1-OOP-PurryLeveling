@@ -32,4 +32,11 @@ class NotEnoughGold : public exception {
         }
 };
 
+class ManaCostNotEnough : public exception {
+    public:
+        const char* what() const noexcept override {
+            return "Your mana is not enough!";
+        }
+};
+
 #endif  // !UNIT_EXCEPTION_HPP

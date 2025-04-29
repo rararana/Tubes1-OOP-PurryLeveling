@@ -27,23 +27,6 @@ static int rarityPriceFactor(Rarity rarity) {
     }
 }
 
-shared_ptr<Item> Item::createItem(const string& id) {
-    auto& itemMap = Game::getItemsConfig();
-    auto item = itemMap.find(id);
-    if (item != itemMap.end()) {
-        ItemType type = item->second.getType();
-        switch (type) {
-            case ItemType::Armor    : return make_shared<Armor>();
-            case ItemType::Pendant  : return make_shared<Pendant>();
-            case ItemType::Potion   : return make_shared<Potion>();
-            case ItemType::Weapon   : return make_shared<Weapon>();
-            default                 : return nullptr;
-        }
-        
-    }
-    return nullptr;
-}
-
 /* Item Implementation */
 
 Item::Item(string _id) {
@@ -66,6 +49,14 @@ Item::Item(string _id) {
             basePrice = 0;
         }
     }
+}
+
+Item::~Item(){
+    for(auto eff : effects) {
+        delete eff;
+        eff = nullptr;
+    }
+    effects.clear();
 }
 
 int Item::getStat() const {
@@ -97,19 +88,19 @@ string Item::getName() const {
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}
-
+Weapon::~Weapon() {Item::~Item();}
 ItemType Weapon::getType() const { return ItemType::Weapon; }
 
 /* Potion Implementation */
 
 Potion::Potion(string _id) : Item(_id) {}
-
+Potion::~Potion() {Item::~Item();}
 ItemType Potion::getType() const { return ItemType::Potion; }
 
 /* Pendant Implementation */
 
 Pendant::Pendant(string _id) : Item(_id) {}
-
+Pendant::~Pendant() {Item::~Item();}
 ItemType Pendant::getType() const { return ItemType::Pendant; }
 
 /* Armor Implementation */
@@ -117,7 +108,7 @@ ItemType Pendant::getType() const { return ItemType::Pendant; }
 Armor::Armor(string _id) : Item(_id) {
         armorType = "Body"; // default is body
     }
-
+Armor::~Armor() {Item::~Item();}
 ItemType Armor::getType() const { return ItemType::Armor; }
 
 void Armor::setArmorType(string& _armorType) {

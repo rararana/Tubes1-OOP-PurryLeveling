@@ -1,29 +1,26 @@
 #include "Effect.hpp"
 #include "Unit.hpp"
-
 #include <iostream>
 #include <string>
 #include <vector>
-
 using namespace std;
 
-Effect::Effect(string effectName, string description, int duration)
-    : effectName(effectName), description(description), duration(duration){
+Effect::Effect(string effectName, string description, int duration, bool isSelf)
+    : effectName(effectName), description(description), duration(duration), isSelf(isSelf){
     this->remainingDuration = duration;
 }
 
-Effect::Effect(const Effect& e, int _duration) : Effect(e.effectName, description, _duration) {
-    remainingDuration = _duration;
-}
-
+//Destructor
 Effect::~Effect(){}
 
+void Effect::setDuration(int duration){
+    this->duration = duration;
+}
 void Effect::setRemainingDuration(int remainingDuration){
     this->remainingDuration = remainingDuration;
 }
-
-void Effect::setDuration(int dur) {
-    duration = dur;
+void Effect::setRarity(float rarity){
+    this->rarity = rarity;
 }
 
 string Effect::getEffectName() const{
@@ -37,4 +34,10 @@ int Effect::getDuration() const{
 }
 int Effect::getRemainingDuration() const{
     return remainingDuration;
+}
+bool Effect::getTarget() const{
+    return isSelf;
+}
+float Effect::getRarity() const{
+    return rarity;
 }

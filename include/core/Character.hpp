@@ -1,16 +1,23 @@
 #ifndef CHARACTER_HPP
 #define CHARACTER_HPP
-#include "Unit.hpp"
 #include "Item.hpp"
+#include "Unit.hpp"
+#include "Inventory.hpp"
+
+enum class CharacterType {
+    Assassin,
+    Berserker,
+    Fighter,
+    Mage,
+    Necromancer,
+};
 
 class Character : public Unit {
     protected:
-        int level;
         int exp;
         int mastery;
         int gold;
-        std::vector<shared_ptr<Item>> inventory;
-        std::vector<shared_ptr<Item>> equipment;
+        Inventory inventory;
         std::string type;
   
     public:
@@ -53,5 +60,7 @@ class Character : public Unit {
         void useItem(Item& item, Unit& target);
         void addEquipment(shared_ptr<Item> item);
         void reset();
+        Inventory& getInventory();
+        void learnSkillPath(int skillPathIdx);
 };
 #endif

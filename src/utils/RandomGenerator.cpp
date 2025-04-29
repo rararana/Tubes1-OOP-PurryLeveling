@@ -8,7 +8,7 @@ void RandomGenerator::init() {
     gen.seed(rd());
 }
 
-int RandomGenerator::getRandomValue(int lower, int upper) {
+int RandomGenerator::getIntRandomValue(int lower, int upper) {
     std::uniform_int_distribution<> dist(lower, upper);
     return dist(gen);
 }

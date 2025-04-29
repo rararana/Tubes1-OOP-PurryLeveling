@@ -1,7 +1,12 @@
 #include "Mage.hpp"
+#include "Game.hpp"
+
 // default constructor
 Mage::Mage(std::string name) : Character(name), extraMana(3), magicDamage(0) {
     type = "Mage";
+    addSkill(Game::getSkillsConfig()["Fireball"]);
+    addSkillPath(Game::getSkillsPathConfig()["Mage"].at(0));
+    addSkillPath(Game::getSkillsPathConfig()["Mage"].at(1));
 }
 
 // user-defined constructor
@@ -47,7 +52,7 @@ void Mage::setMagicDamage(int extraDamage) {
 
 // other methods
 void Mage::attack(Unit& target) {
-    Unit::handleEffects(target);
+    Unit::handleEffects();
     target.takeDamage(getAttackDamage() + getMagicDamage());
     setMagicDamage(0); 
 

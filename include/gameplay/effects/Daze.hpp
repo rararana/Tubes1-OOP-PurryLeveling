@@ -12,9 +12,9 @@ public:
     Daze();
     ~Daze();
     //Ngasih effect di suatu unit
-    void apply(Unit& unit, Unit *other = nullptr) override;
+    void apply(Unit *unit, Unit *other = nullptr) override;
     //Menghilangkan effect di suatu unit
-    void remove(Unit& unit, Unit *other = nullptr) override;
+    void remove(Unit *unit, Unit *other = nullptr) override;
 };
 
 #endif

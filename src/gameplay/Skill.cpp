@@ -10,13 +10,14 @@ using namespace std;
 Skill::Skill() : skillName("noname"), manaCost(0), masteryCost(0), damage(0), effectCount(0) {};
 
 //User-defined constructor
-Skill::Skill(string skillName, double manaCost, double masteryCost, double damage): 
-skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage){
+Skill::Skill(string skillName, double manaCost, double masteryCost, double damage)
+    : skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage){
     effectCount = 0;
 }
 
 //Copy constructor
-Skill::Skill(const Skill& other): skillName(other.skillName), manaCost(other.manaCost), masteryCost(other.masteryCost), damage(other.damage), effectChance(other.effectChance){
+Skill::Skill(const Skill& other): skillName(other.skillName), manaCost(other.manaCost), masteryCost(other.masteryCost),
+    damage(other.damage), effectChance(other.effectChance){
     this->effectChance = other.effectChance;
     this->effects = other.effects;
 }
@@ -49,6 +50,7 @@ void Skill::addEffect(Effect* effect, float chance){
         effectCount++;
     }
 }
+
 void Skill::removeEffect(string effectName){
     if (effectCount == 0) {
         throw NoEffectInSkill();
@@ -98,4 +100,7 @@ const vector<float>& Skill::getEffectChance() const{
 }
 const vector<Effect*>& Skill::getEffects() const{
     return effects;
+}
+float Skill::getEffectChance(int idx) const {
+    return effectChance[idx];
 }

@@ -1,206 +1,188 @@
 #include "Shop.hpp"
 #include "Game.hpp"
 #include "Item.cpp"  // untuk rarityToChar dan akses Rarity
+#include "ShopException.hpp"
+#include "Factory.hpp"
 #include <iostream>
 #include <iomanip>
 
 using namespace std;
 
+map<string, ShopConfig> Shop::shopItems = Game::getShopConfig();
+
 void Shop::openShopMenu() {
     while (true) {
-        cout << "Pilih aksi:\n";
-        cout << "1. Beli Item\n2. Jual Item\n3. Keluar Shop\n";
-        cout << "Pilihan: ";
-        int mainChoice;
-        cin >> mainChoice;
+        try {
+            cout << "Choose action:\n";
+            cout << "1. Buy Item\n2. Sell Item\n3. Exit Shop\n";
+            cout << "Your choice (num): ";
+            int mainChoice;
+            cin >> mainChoice;
 
-        if (mainChoice == 3) break;
+            if (mainChoice == 3) break;
 
-        if (mainChoice == 1) {
-            // Menu beli
-            cout << "Pilih kategori item yang ingin kamu beli:" << endl;
-            cout << "1. Armor\n2. Weapon\n3. Potion\n4. Pendant\n5. Kembali\n";
-            cout << "Pilihan: ";
-            int choice;
-            cin >> choice;
+            if (mainChoice == 1) {
+                // Menu beli
+                cout << "Choose category you want to buy:" << endl;
+                cout << " 1. Armor\n 2. Weapon\n 3. Potion\n 4. Pendant\n 5. Back\n";
+                cout << "Your choice (num): ";
+                int choice;
+                cin >> choice;
 
-            if (choice == 5) continue;
+                if (choice == 5) continue;
 
-            ItemType selectedType;
-            switch (choice) {
-                case 1: selectedType = ItemType::Armor; break;
-                case 2: selectedType = ItemType::Weapon; break;
-                case 3: selectedType = ItemType::Potion; break;
-                case 4: selectedType = ItemType::Pendant; break;
-                default:
-                    cout << "Pilihan tidak valid.\n" << endl;
-                    continue;
-            }
-
-            // Tampilkan item sesuai tipe
-            const auto& shopMap = Game::getShopConfig();
-            const auto& itemMap = Game::getItemsConfig();
-
-            vector<string> itemNamesOfType;
-            for (const auto& [itemName, shopItem] : shopMap) {
-                auto it = itemMap.find(itemName);
-                if (it != itemMap.end() && it->second.getType() == selectedType) {
-                    itemNamesOfType.push_back(itemName);
+                ItemType selectedType;
+                switch (choice) {
+                    case 1: selectedType = ItemType::Armor; break;
+                    case 2: selectedType = ItemType::Weapon; break;
+                    case 3: selectedType = ItemType::Potion; break;
+                    case 4: selectedType = ItemType::Pendant; break;
+                    default:
+                        throw ChoiceInvalid();
+                        continue;
                 }
+
+                // Tampilkan item sesuai tipe
+                const auto& shopMap = shopItems;
+                const auto& itemMap = Game::getItemsConfig();
+
+                vector<string> itemNamesOfType;
+                for (const auto& [itemName, shopItem] : shopMap) {
+                    auto it = itemMap.find(itemName);
+                    if (it != itemMap.end() && it->second.getType() == selectedType) {
+                        itemNamesOfType.push_back(itemName);
+                    }
+                }
+
+                if (itemNamesOfType.empty()) {
+                    throw ItemNotFound();
+                    continue;
+                }
+
+                cout << "\nList of Items in Category:\n";
+                cout << left;
+                cout << setw(4) << "No"
+                    << "| " << setw(18) << "Item Name"
+                    << "| " << setw(6) << "Price"
+                    << "| " << setw(5) << "Stock" << endl;
+                cout << string(40, '-') << endl;
+
+                for (int i = 0; i < itemNamesOfType.size(); ++i) {
+                    const string& itemName = itemNamesOfType[i];
+                    const auto& shopItem = shopMap.at(itemName);
+                    cout << setw(4) << (i + 1)
+                        << "| " << setw(18) << itemName
+                        << "| " << setw(6) << shopItem.getBasePrice()
+                        << "| " << setw(5) << shopItem.getStock() 
+                        << endl;
+                }
+
+                // Tampilkan gold
+                cout << "\nYour Gold: " << Game::getPlayer()->getGold() << "\n";
+
+                cout << "Input item number you want to buy (0 for back): ";
+                int itemNum;
+                cin >> itemNum;
+                if (itemNum == 0) continue;
+
+                if (itemNum < 1 || itemNum > itemNamesOfType.size()) {
+                    throw ChoiceInvalid();
+                    continue;
+                }
+
+                string selectedItem = itemNamesOfType[itemNum - 1];
+                cout << "Input item quantity: ";
+                int qty;
+                cin >> qty;
+
+                const auto& shopItem = shopMap.at(selectedItem);
+                int totalPrice = shopItem.getBasePrice() * qty;
+                int playerGold = Game::getPlayer()->getGold();
+                int itemStock = shopItem.getStock();
+
+                // TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+                if (totalPrice > playerGold) {
+                    throw GoldNotEnough();
+                    continue;
+                }
+                if (qty > itemStock) {
+                    cout << "Running out of stock! Stock left: " << itemStock << "\n\n";
+                    continue;
+                }
+
+                // Berhasil membeli
+                cout << "You buy " << qty << "x " << selectedItem << " with price " << totalPrice << " gold.\n";
+                string itemID = Item::getId(selectedItem);
+                if (itemID.empty()) {
+                    throw ItemNotFound();
+                    continue;
+                }
+                shared_ptr<Item> item = Factory::createItem(itemID);
+                Game::getPlayer()->getInventory().addItem(item, qty);
+                Game::getPlayer()->setGold(playerGold - totalPrice);
+                shopItems.at(selectedItem).minusStock(qty);
+
+                cout << "Your remaining gold: " << Game::getPlayer()->getGold() << "\n\n";
+
+            } else if (mainChoice == 2) {
+                // Menu jual
+                sellItemMenu();
+            } else {
+                cout << "Input is not valid.\n\n";
             }
-
-            if (itemNamesOfType.empty()) {
-                cout << "Tidak ada item pada kategori ini.\n" << endl;
-                continue;
-            }
-
-            cout << "\nDaftar item pada kategori:\n";
-            cout << left;
-            cout << setw(4) << "No"
-                 << "| " << setw(18) << "Nama Item"
-                 << "| " << setw(6) << "Price"
-                 << "| " << setw(5) << "Stock" << endl;
-            cout << string(40, '-') << endl;
-
-            for (int i = 0; i < itemNamesOfType.size(); ++i) {
-                const string& itemName = itemNamesOfType[i];
-                const auto& shopItem = shopMap.at(itemName);
-                cout << setw(4) << (i + 1)
-                     << "| " << setw(18) << itemName
-                     << "| " << setw(6) << shopItem.getBasePrice()
-                     << "| " << setw(5) << shopItem.getStock() 
-                     << endl;
-            }
-
-            // Tampilkan gold
-            cout << "\nGold kamu: " << Game::getPlayer().getGold() << "\n";
-
-            cout << "Masukkan nomor item yang mau dibeli (0 untuk kembali): ";
-            int itemNum;
-            cin >> itemNum;
-            if (itemNum == 0) continue;
-
-            if (itemNum < 1 || itemNum > itemNamesOfType.size()) {
-                cout << "Nomor tidak valid.\n" << endl;
-                continue;
-            }
-
-            string selectedItem = itemNamesOfType[itemNum - 1];
-            cout << "Masukkan jumlah item: ";
-            int qty;
-            cin >> qty;
-
-            const auto& shopItem = shopMap.at(selectedItem);
-            int totalPrice = shopItem.getBasePrice() * qty;
-            int playerGold = Game::getPlayer().getGold();
-            int itemStock = shopItem.getStock();
-
-            if (totalPrice > playerGold) {
-                cout << "Gold tidak cukup!\n\n";
-                continue;
-            }
-            if (qty > itemStock) {
-                cout << "Stok tidak cukup! Sisa stok: " << itemStock << "\n\n";
-                continue;
-            }
-
-            // Berhasil membeli
-            cout << "Kamu membeli " << qty << "x " << selectedItem << " seharga " << totalPrice << " gold.\n";
-            string itemID = Item::getId(selectedItem);
-            if (itemID.empty()) {
-                cout << "Item tidak ditemukan.\n";
-                continue;
-            }
-            shared_ptr<Item> item = createItem(itemID);
-            Game::getPlayer().getInventory().addItem(item, qty);
-            Game::getPlayer().setGold(playerGold - totalPrice);
-            Game::getShopConfig().at(selectedItem).getStock() -= qty;
-
-            cout << "Sisa gold: " << Game::getPlayer().getGold() << "\n\n";
-
-        } else if (mainChoice == 2) {
-            // Menu jual
-            sellItemMenu();
-        } else {
-            cout << "Pilihan tidak valid.\n\n";
+        } catch (exception& e) {
+            cout << e.what() << endl; 
         }
     }
 }
 
 void Shop::restockShop() {
-    auto& shopMap = Game::getShopConfig();
+    auto& shopMap = shopItems;
     auto& itemMap = Game::getItemsConfig();
 
-    random_device rd;
-    mt19937 gen(rd());
-    uniform_int_distribution<> rarityChance(1, 100);
-
-    for (auto& [itemName, shopItem] : shopMap) {
-        auto it = itemMap.find(itemName);
-        if (it != itemMap.end()) {
-            Rarity rarity = it->second.getRarity();
-            int chance = rarityChance(gen);
-
-            int maxRestock = 0;
-            switch (rarity) {
-                case Rarity::Common:    maxRestock = 10; break;
-                case Rarity::Uncommon:  maxRestock = (chance <= 80) ? 5 : 0; break;
-                case Rarity::Rare:      maxRestock = (chance <= 50) ? 3 : 0; break;
-                case Rarity::Epic:      maxRestock = (chance <= 25) ? 2 : 0; break;
-                case Rarity::Legendary: maxRestock = (chance <= 10) ? 1 : 0; break;
-                case Rarity::Mythic:    maxRestock = (chance <= 5)  ? 1 : 0; break;
-                default:                maxRestock = 0;
-            }
-            shopItem.setStock(maxRestock);        
-        }
+    for (auto& item : shopItems) {
+        item.second.setStock(Game::getShopConfig()[item.first].getStock()); // restock back to config
     }
-
-    cout << ">> Shop berhasil di-restock!\n\n";
+    cout << ">> Shop successfully restocked!\n\n";
 }
 
 void Shop::sellItemMenu() {
-    auto& inventory = Game::getPlayer().getInventory();
-    if (inventory.isEmpty()) {
-        cout << "Inventory kamu kosong.\n\n";
+    auto& inventory = Game::getPlayer()->getInventory();
+    if (inventory.getBackpack().empty()) {
+        cout << "Your inventory is empty.\n\n";
         return;
     }
 
     inventory.showItems();
 
-    cout << "Masukkan nama item yang ingin dijual (0 untuk kembali): ";
-    string itemName;
+    cout << "Input Item ID you want to sell (0 for back):  ";
+    string itemId;
     cin.ignore();
-    getline(cin, itemName);
+    getline(cin, itemId);
 
-    if (itemName == "0") return;
+    if (itemId == "0") return;
 
-    auto item = inventory.getItem(itemName);
+    auto item = inventory.findItem<std::shared_ptr<Item>>(itemId);
     if (!item) {
-        cout << "Item tidak ditemukan di inventory.\n\n";
+        throw ItemNotFound();
         return;
     }
 
-    cout << "Masukkan jumlah item yang ingin dijual: ";
+    cout << "Input quantity you want to sell: ";
     int qty;
     cin >> qty;
 
-    if (qty <= 0 || qty > inventory.getItemCount(itemName)) {
-        cout << "Jumlah tidak valid.\n\n";
+    if (qty <= 0 || qty > inventory.getItemCount(itemId)) {
+        cout << "Quantity is not valid.\n\n";
         return;
     }
 
     int sellPrice = (item->getPrice() * 70) / 100 * qty;
 
-    cout << ">> Kamu menjual " << qty << "x " << itemName << " seharga " << sellPrice << " gold.\n";
+    cout << ">> You sold " << qty << "x " << itemId << " with price " << sellPrice << " gold.\n";
 
-    inventory.removeItem(itemName, qty);
-    Game::getPlayer().addGold(sellPrice);
+    inventory.removeItem(itemId, qty);
+    Game::getPlayer()->addGold(sellPrice);
 
-    cout << "Gold kamu sekarang: " << Game::getPlayer().getGold() << "\n\n";
-}
-
-#include <random>
-
-void Shop::addStock(string itemName, int amount) {
-    Game::getShopConfig().at(itemName).addStock(amount);
+    cout << "Your remaining gold.: " << Game::getPlayer()->getGold() << "\n\n";
 }

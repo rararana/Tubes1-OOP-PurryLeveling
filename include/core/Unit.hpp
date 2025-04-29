@@ -32,6 +32,7 @@ class Unit {
         int maxMana;
         int manaRegen;
         int attackDamage;
+        bool isStunned;
         std::vector<Skill> skills;
         std::vector<Effect*> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
@@ -66,6 +67,8 @@ class Unit {
         int getStrength() const;
         int getIntelligence() const;
         int getAgility() const;
+        bool getStunned() const;
+        const SkillPath& getSkillPaths(int idx) const;
         std::vector<Skill> getSkills() const;
 
         // setters
@@ -94,7 +97,7 @@ class Unit {
         void addEffect(Effect* effect);
         void removeEffect(Effect& effect);
         virtual void reset();
-        void handleEffects(Unit& target);
+        void handleEffects();
 };
 
 #endif // UNIT_HPP

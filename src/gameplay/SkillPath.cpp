@@ -5,9 +5,7 @@
 #include <vector>
 using namespace std;
 
-SkillPath::SkillPath(string skillPathName, Skill *baseSkill): skillPathName(skillPathName), baseSkill(baseSkill){
-    advancedSkills.push(baseSkill);
-}
+SkillPath::SkillPath(string skillPathName, string baseSkill): skillPathName(skillPathName), baseSkill(baseSkill){}
 
 //Copy constructor
 SkillPath::SkillPath(const SkillPath& other): skillPathName(other.skillPathName), baseSkill(other.baseSkill){
@@ -32,11 +30,11 @@ string SkillPath::getSkillPathName() const{
     return skillPathName;
 }
 
-Skill& SkillPath::getBaseSkill() const{
-    return *baseSkill;
+string SkillPath::getBaseSkill() const{
+    return baseSkill;
 }
 
-void SkillPath::addSkill(Skill *skill){
+void SkillPath::addToSkillPath(Skill *skill){
     advancedSkills.push(skill);
 }
 
@@ -47,4 +45,12 @@ Skill& SkillPath::learn(){
     Skill *newSkill = advancedSkills.front();
     advancedSkills.pop();
     return *newSkill;
+}
+
+void SkillPath::removeFromSkillPath() {
+    advancedSkills.pop();
+}
+
+int SkillPath::numOfSkillLeft() const {
+    return advancedSkills.size();
 }

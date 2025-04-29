@@ -3,26 +3,17 @@
 #include <memory>
 #include <string>
 #include <iostream>
-#include <stdexcept>  // Exception
+#include <stdexcept>
 #include "Item.hpp"
 
-const int BACKPACK_ROWS = 8;
-const int BACKPACK_COLS = 4;
-const int MAX_STACK = 64;
+#pragma once
+
+#define BACKPACK_ROWS 8
+#define BACKPACK_COLS 4;
+#define MAX_STACK 64;
 
 using ItemPtr = std::shared_ptr<Item>;
-using BackpackSlot = std::pair<ItemPtr, int>;
-
-// Custom Exception
-class InventoryFullException : public std::runtime_error {
-public:
-    InventoryFullException() : std::runtime_error("Backpack is full!") {}
-};
-
-class ItemNotFoundException : public std::runtime_error {
-public:
-    ItemNotFoundException() : std::runtime_error("Item not found in Inventory!") {}
-};
+using BackpackSlot = std::tuple<ItemPtr, int, int, int>; // <item, stack, row, col>
 
 class Inventory {
 private:
@@ -42,8 +33,9 @@ public:
     string getItemId(const BackpackSlot& slot) const;
     string getItemName(const BackpackSlot& slot) const;
     int getItemCount(const BackpackSlot& slot) const;
+    int getItemCount(const string& idItem);
 
-    bool addItem(std::shared_ptr<Item> item);
+    bool addItem(std::shared_ptr<Item> item, int qty);
     void useItem(const std::string& itemId);
     void printBackpack() const;
     void printEquipped() const;
@@ -52,11 +44,23 @@ public:
     void equipArmor(std::shared_ptr<Armor> armor);
     void equipPendant(std::shared_ptr<Pendant> pendant);
 
+    vector<pair<bool, string>> getInfoEquipped() const;
+    vector<std::vector<BackpackSlot>> getBackpack() const;
+
     // Operator Overloading
-    Inventory& operator+(const std::shared_ptr<Item>& item); // Inventory + Item
+    Inventory& operator+=(std::shared_ptr<Item> item);
+    Inventory operator+(std::shared_ptr<Item> item) const;
     bool operator==(const Inventory& other) const;           // Inventory == Inventory
 
     // Generic function untuk mencari Item
     template<typename T>
     T findItem(const std::string& id) const;
+
+    void insertItemAt(std::shared_ptr<Item> item, int amount, int row, int col);
+    bool isValidSlot(int row, int col) const;
+    void showItems() const;
+    void removeItem(string itemId, int quantity);
+    bool isPotion() const;
+    void showPotion() const;
+    vector<shared_ptr<Item>> getEquipped() const;
 };
