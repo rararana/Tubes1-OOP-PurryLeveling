@@ -51,7 +51,12 @@ Unit& Unit::operator=(const Unit& other){
 }
 
 // destructor
-Unit::~Unit(){}
+Unit::~Unit(){
+    for (Effect* effect : activeEffects) {
+        delete effect;
+    }
+    activeEffects.clear();
+}
 
 // getters
 std::string Unit::getName() const {
@@ -157,7 +162,7 @@ void Unit::useSkill(Skill& skill, Unit& target){
     handleEffects();
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
-        if (RandomGenerator::roll(skill.getEffectChance()[i])) {
+        if (RandomGenerator::roll(skill.getEffectChance(i))) {
             if(!eff->getTarget()){ // targetnya lawan
                 target.addEffect(eff); 
                 eff->apply(&target);

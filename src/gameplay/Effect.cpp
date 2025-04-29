@@ -5,7 +5,8 @@
 #include <vector>
 using namespace std;
 
-Effect::Effect(string effectName, string description, int duration, bool isSelf): effectName(effectName), description(description), duration(duration), isSelf(isSelf){
+Effect::Effect(string effectName, string description, int duration, bool isSelf)
+    : effectName(effectName), description(description), duration(duration), isSelf(isSelf){
     this->remainingDuration = duration;
 }
 
