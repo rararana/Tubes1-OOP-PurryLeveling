@@ -25,11 +25,14 @@ class ShopConfig {
         const string itemName;
         const Rarity rarity;
         const int basePrice;
-        const int stock;
+        int stock;
     public:
         ShopConfig(string _itemName, Rarity _rarity, int _basePrice, int _stock);
         string getItemName() const;
         Rarity getRarity() const;
         int getBasePrice() const;
         int getStock() const;
+        void addStock(int add);
+        void setStock(int _stock);
+        void minusStock(int min);
 };
