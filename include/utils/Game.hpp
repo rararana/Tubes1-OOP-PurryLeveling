@@ -15,15 +15,6 @@
 /* TO DO */
 // 1. destructor class game
 
-static shared_ptr<Character> createCharacter(string& name) {
-    if (name == "Assassin")     return shared_ptr<Assassin>();
-    if (name == "Berserker")    return shared_ptr<Berserker>();
-    if (name == "Fighter")      return shared_ptr<Fighter>();
-    if (name == "Mage")         return shared_ptr<Mage>();
-    if (name == "Necromancer")  return shared_ptr<Necromancer>();
-    return nullptr;
-}
-
 class Game {
 
     friend class SaveLoad;
@@ -57,9 +48,7 @@ class Game {
         static map<string, vector<SkillPath>> &getSkillsPathConfig();
         static map<string, string>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
-
-        // TO DO: move to factory
-        static unique_ptr<Effect> cloneEffect(const Effect* name);
+        static void configInit();
 };
 
 #endif // GAME_HPP

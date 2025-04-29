@@ -45,6 +45,7 @@ public:
     int getEffectCount() const;
     const vector<float>& getEffectChance() const;
     const vector<Effect*>& getEffects() const;
+    float getEffectChance(int idx) const;
 };
 
 #endif

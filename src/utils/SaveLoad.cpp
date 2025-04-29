@@ -1,5 +1,6 @@
 #include "SaveLoad.hpp"
 #include "Game.hpp"
+#include "Factory.hpp"
 #include "SaveLoadException.hpp"
 #include "Item.hpp"
 #include "Inventory.hpp"
@@ -193,7 +194,7 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
         istringstream iss(line);
         iss >> strength >> intelligence >> agility;
 
-        Game::player = createCharacter(name);
+        Game::player = Factory::createCharacter(name);
         Game::player->setLevel(level);
         Game::player->setExp(exp);
         Game::player->setMastery(mastery);
@@ -224,14 +225,14 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
             int col = get<1>(entry);
             const string& idItem = get<2>(entry);
             int totStack = get<3>(entry);
-            shared_ptr<Item> item = Item::createItem(idItem);
+            shared_ptr<Item> item = Factory::createItem(idItem);
 
             Game::player->getInventory().insertItemAt(item, totStack, row, col);
         }
         
         for (auto& equipment : Game::getEquipmentConfig()) {
             if (equipment.second != "") {
-                Game::player->addEquipment(Item::createItem(equipment.first));
+                Game::player->addEquipment(Factory::createItem(equipment.first));
             }
         }
 
