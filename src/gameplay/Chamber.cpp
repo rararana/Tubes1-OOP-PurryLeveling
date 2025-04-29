@@ -24,22 +24,20 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     this->chamberReward.first = 0;
     this->chamberReward.second = 0;
     this->mobNum = mobNum;
+    int randomLevel = RandomGenerator::getRandomValue(mobMinLevel, mobMaxLevel);
+    int randomMobId = RandomGenerator::getRandomValue(0,3);
     if(bossRoom){
          for (int i = 0; i < (int) mobNum/2; i++){
-            // BossMob m("Slime", 1, 1.0); 
-            // mobList.push_back(m);
+            mobList.push_back(BossMob(randomMobId, randomLevel, scalingFactor));
             cout << "membuat Bossmob level" << bossLevel << endl;
          }
     } else {
         for (int i = 0; i < mobNum; i++){
-            int randomLevel = RandomGenerator::getRandomValue(mobMinLevel, mobMaxLevel);
-            int randomMobId = RandomGenerator::getRandomValue(0,3);
-            BasicMob bm(randomMobId, randomLevel, scalingFactor);
-            mobList.push_back(bm);
+            mobList.push_back(BasicMob(randomMobId, randomLevel, scalingFactor));
             cout << "Membuat Mob level" << randomLevel << endl;
             int charaLevel = Game::getPlayer()->getLevel();
-            //setReward(getReward() + abs(charaLevel - randomLevel) * 10);
-            // add penalty sesuai stat mob
+            setReward(getReward().first + 10, getReward().second + abs(charaLevel - randomLevel) * 10);
+            setPenalty(getPenalty() + abs(charaLevel - randomLevel) * 2);
         }
     }
 }
@@ -74,7 +72,7 @@ bool Chamber::getCleared() const{
     return cleared;
 }
 
-vector<Mob> getMobs() const{
+vector<Mob> Chamber::getMobs() const{
     return mobList;
 }
 
