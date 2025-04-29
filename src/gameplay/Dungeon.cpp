@@ -9,8 +9,6 @@
 #include "Item.hpp"
 #include <random>
 
-using namespace std;
-
     // string rank;
     // int minLevel;
     // int mobMinLevel;
@@ -34,7 +32,7 @@ Dungeon::Dungeon(string r) : rank(r){
     uniform_int_distribution<> distrib(1, 5);
     if (distrib(gen) == 1){
         scale = 2.0;
-        cout << "Double Dungeon!" << endl;
+        std::cout << "Double Dungeon!" << endl;
     } else {
         scale = 1.0;
     }
@@ -197,14 +195,14 @@ bool Dungeon::isFinished(){
 
 void Dungeon::showStats(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
-    cout << " [HP:" << player->getCurrentHealth()
+    std::cout << " [HP:" << player->getCurrentHealth()
     << "/" << player->getMaxHealth() << endl;
-    cout << "  Mana:" << player->getCurrentMana()
+    std::cout << "  Mana:" << player->getCurrentMana()
     << "/" << player->getMaxMana() << "] ";
 
-    cout << "Enemies: ";
+    std::cout << "Enemies: ";
     for (size_t i = 0; i < chambers[chamberIdx].getMobs().size(); ++i) {
-        cout << " [" << i << "] " 
+        std::cout << " [" << i << "] " 
         <<  chambers[i].getMobs()[i].getName()
         << " (HP " <<  chambers[i].getMobs()[i].getCurrentHealth()
         << ") ";
@@ -214,64 +212,78 @@ void Dungeon::showStats(int chamberIdx) {
 void Dungeon::handleAction(int action, int chamberIdx){
     shared_ptr<Character> player = Game::getPlayer();
     if (action == 1){
-        cout << "Select target's index: ";
+        std::cout << "Select target's index: ";
         int idx; 
-        cin >> idx;
+        std::cin >> idx;
         if (idx < chambers[chamberIdx].getMobs().size()) {
             Mob m = chambers[chamberIdx].getMobs()[idx];
             player->attack(m);
-            cout << "You hit " <<  m.getName() << " for " << player->getAttackDamage() << " dmg. ";
+            std::cout << "You hit " <<  m.getName() << " for " << player->getAttackDamage() << " dmg. ";
             if (m.getCurrentHealth() <= 0) {
-                cout <<  m.getName() << " died. ";
+                std::cout <<  m.getName() << " died. ";
                 shared_ptr<Item> loot = m.dropLoot();
+                // TO DO
+                // masukin loot ke inventory
                 chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
             }
         }
     } else if (action == 2) { // item
-        if (player->getInventory().empty()) {
-            cout << "No items! ";
+        if (player->getInventory().getBackpack().empty()) {
+            std::cout << "No items! ";
         } else {
-            string it = player->getInventory().back();
-            player->useItem(it);
-            cout << "Used item: " << it << " ";
+            player->getInventory().showPotion();
+            string potionChoice;
+            cout << "What potion do you want to choose?" << endl;
+            cin >> potionChoice;
+            Potion t = player->getInventory().findItem<std::string>(potionChoice);
+            player->useItem(t, chambers[chamberIdx].getMobs()[0]);// TODO: determine whether the effect is for others/self
+            std::cout << "Used item: " << potionChoice << " ";
         }
     }
     else if (action == 3) { // skills
         if (player->getSkills().empty()) {
-            cout << "No skills! ";
+            std::cout << "No skills! ";
         } else {
             std::vector<Skill> skills = player->getSkills();
             string sk;
             int skillChoice; 
             int counter = 0;
-            cout << "Select skill: " << endl;
+            std::cout << "Select skill: " << endl;
             for (auto& skill : player->getSkills()) {
-                cout << counter+1 << ". ";
+                std::cout << counter+1 << ". ";
                 sk = skill.getSkillName();
             }
-            cin >> skillChoice;
-            // player->useSkill(skills[skillChoice-1], );
-            cout << "Using skill " << sk << " ";
+            std::cin >> skillChoice;
+            if (skills[skillChoice-1].toTarget()){
+                std::cout << "Select target's index: ";
+                int idx; 
+                std::cin >> idx;
+                player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+            } else {
+                player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[0]);
+            }
+                                                        // targetnya ga dipake  
+            std::cout << "Using skill " << sk << " ";
         }
     }
     else if (action == 4) { //fled
-        cout << "You Fled!" << endl;
+        std::cout << "You Fled!" << endl;
         setTotalPenalty((int) getTotalPenalty()/2);   
-        setFled(true);
+        setFled(true); // TODO : kalau ga dibutuhin hapus aja atributnya
     }
 }
 
 void Dungeon::finishDungeon(){
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0){
-        cout << "You got a penalty for losing!" << endl;
+        std::cout << "You got a penalty for losing!" << endl;
         player->addGold((-1) * getTotalPenalty());
     } else if (isFinished()){
-        cout << "You finished the dungeon!" << endl;
+        std::cout << "You finished the dungeon!" << endl;
         player->addExp(getTotalReward().first);
         player->addGold(getTotalReward().second);
     } else {
-        cout << "For fleeing you got a penalty!" << endl;
+        std::cout << "For fleeing you got a penalty!" << endl;
         player->addGold((-1) * getTotalPenalty());
     }
 }
