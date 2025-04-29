@@ -262,7 +262,7 @@ void Dungeon::handleAction(int action, int chamberIdx){
 }
 
 void Dungeon::finishDungeon(){
-    Character* player = Game::getPlayer();
+    shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0){
         cout << "You got a penalty for losing!" << endl;
         player->addGold((-1) * getTotalPenalty());

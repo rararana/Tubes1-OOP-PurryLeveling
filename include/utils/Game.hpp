@@ -50,7 +50,6 @@ class Game {
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
         static void configInit();
         static Effect* &Game::getEffectsConfig(string& name);
-        static Character* &Game::getPlayer();
 
         // TO DO: move to factory
         static unique_ptr<Effect> cloneEffect(const Effect* name);
