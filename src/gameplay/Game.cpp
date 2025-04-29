@@ -6,6 +6,7 @@
 #include "Effect.hpp"
 #include "Dungeon.hpp"
 #include "Shop.hpp"
+#include "Dungeon.hpp"
 
 //INCLUDE EFFECT
 #include "Wither.hpp"
@@ -55,6 +56,7 @@ map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
 
 shared_ptr<Character> Game::player;
+Character* player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
@@ -209,32 +211,34 @@ void Game::home() {
 }
 
 
-// void Game::startDungeon(){
-//     int level = player->getLevel();
-//     int gold = player->getGold();
-//     string rank;
-//     cout << "Select Dungeon Rank:" << endl;
-//     cout << "E - D - C - B - A - S - SPECIAL" << endl;
-//     cin >> rank; 
-//     cout << endl;
-//     // add try catch block
-//     Dungeon d(rank);
-//     int countChamber = 0;
-//     while (countChamber < d.getChamberNum() && !d.isCleared()){
-//         while (!d.getChambers()[countChamber].isCleared() && player->getHealth() > 0){
-//             cout << "Choose action: "
-//             << "1) Attack "
-//             << "2) Use Item "
-//             << "3) Use Skill "
-//             << "4) Flee "
-//             << "> ";
-//             int action;
-//             cin >> action;
-//             Dungeon::handleAction(action, countChamber); 
-//         }  
-//         countChamber++; 
-//     }
-// }
+void Game::startDungeon(){
+    int level = player->getLevel();
+    int gold = player->getGold();
+    string rank;
+    cout << "Select Dungeon Rank:" << endl;
+    cout << "E - D - C - B - A - S - SPECIAL" << endl;
+    cin >> rank; 
+    cout << endl;
+    // add try catch block
+    Dungeon d(rank);
+    int countChamber = 0;
+    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()){
+        while (!d.getChambers()[countChamber].getCleared() && player->getCurrentHealth() > 0 && !d.getFled()){
+            d.showStats(countChamber);
+            cout << "Choose action: " << endl
+            << "1) Attack " << endl
+            << "2) Use Item " << endl
+            << "3) Use Skill " << endl
+            << "4) Flee " << endl
+            << "> ";
+            int action;
+            cin >> action;
+            d.handleAction(action, countChamber); 
+        }  
+        countChamber++; 
+    }
+    d.finishDungeon();
+}
 
 void Game::end() {
     char choice;

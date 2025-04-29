@@ -24,8 +24,8 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     this->chamberReward.first = 0;
     this->chamberReward.second = 0;
     this->mobNum = mobNum;
-    int randomLevel = RandomGenerator::getRandomValue(mobMinLevel, mobMaxLevel);
-    int randomMobId = RandomGenerator::getRandomValue(0,3);
+    int randomLevel = RandomGenerator::getIntRandomValue(mobMinLevel, mobMaxLevel);
+    int randomMobId = RandomGenerator::getIntRandomValue(0,3);
     if(bossRoom){
          for (int i = 0; i < (int) mobNum/2; i++){
             mobList.push_back(BossMob(randomMobId, randomLevel, scalingFactor));
