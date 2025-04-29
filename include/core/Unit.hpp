@@ -69,6 +69,7 @@ class Unit {
         int getAgility() const;
         bool getStunned() const;
         const SkillPath& getSkillPaths(int idx) const;
+        std::vector<Skill> getSkills() const;
 
         // setters
         void setName(std::string name);

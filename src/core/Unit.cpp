@@ -95,6 +95,9 @@ int Unit::getIntelligence() const {
 int Unit::getAgility() const {
     return stats[2];
 }
+std::vector<Skill> Unit::getSkills() const{
+    return skills;
+}
 
 // setters
 void Unit::setName(std::string name){
