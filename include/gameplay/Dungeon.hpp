@@ -4,6 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
+#include <utility>
 #include "Chamber.hpp"
 
 using namespace std;
@@ -20,17 +21,24 @@ class Dungeon {
         int bossLevel;
         float scalingFactor;
         vector<Chamber> chambers;
-        int totalReward;
+        pair<int,int> totalReward;
+        int totalPenalty;
         float scale;
+        bool fled;
     public:
         Dungeon(string rank);
         int getCost() const; // return bdskn rank
         int getChamberNum() const;
         vector<Chamber> getChambers() const;
-        void showStats(); 
+        void showStats(int chamberIdx); 
         bool isFinished();
-        void handleAction(int action, int chamberIdx)
-
+        void handleAction(int action, int chamberIdx);
+        void setFled(bool f);
+        bool getFled();
+        pair<int,int> getTotalReward();
+        void setTotalPenalty(int p);
+        int getTotalPenalty();
+        void finishDungeon();
 };
 
 #endif DUNGEON_HPP
