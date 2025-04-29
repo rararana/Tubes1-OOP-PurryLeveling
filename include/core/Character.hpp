@@ -3,6 +3,7 @@
 #include "Item.hpp"
 #include "Unit.hpp"
 #include "Inventory.hpp"
+#include "Factory.hpp"
 
 enum class CharacterType {
     Assassin,

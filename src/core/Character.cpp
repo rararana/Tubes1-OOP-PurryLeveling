@@ -90,8 +90,8 @@ void Character::levelUp(){
 }
 void Character::buyItem(Item& item){ 
     if (gold >= item.getPrice()) {
-        inventory.addItem(Item::createItem(item.getId()));
-        gold -= 100;
+        inventory.addItem(Factory::createItem(item.getId()), 1); // INI AKU UBAH TAPI GATAU YA BENER APA SALAH SOALNYA GAPAHAM BGT
+        gold -= item.getPrice(); // ini kenapa -= 100
     } else {
         throw NotEnoughGold();
     }
@@ -131,7 +131,7 @@ void Character::addEquipment(shared_ptr<Item> item) {
     
     for (const Effect* eff : item->getEffects()) {
         // TO DO: change from factory
-        Effect* effect = Game::cloneEffect(eff).get();
+        Effect* effect = Factory::cloneEffect(eff).get();
         effect->setDuration(MAX_BATTLE_TURN);
         addEffect(effect);
     }
@@ -146,7 +146,7 @@ void Character::reset() {
     for (auto& equip : inventory.getEquipped()){
         for (const Effect* eff : equip->getEffects()) {
             // TO DO: change from factory
-            Effect* effect = Game::cloneEffect(eff).get();
+            Effect* effect = Factory::cloneEffect(eff).get();
             effect->setDuration(MAX_BATTLE_TURN);
             addEffect(effect);
         }
