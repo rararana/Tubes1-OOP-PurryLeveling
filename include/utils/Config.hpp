@@ -16,8 +16,7 @@ class ItemsConfig {
         ItemType getType() const;
         Rarity getRarity() const;
         int getBaseStat() const;
-        vector<string>& getEffectName();
-        
+        vector<string>& getEffectName();       
 };
 
 class ShopConfig {

@@ -85,6 +85,15 @@ string Item::getName() const {
     return name;
 }
 
+bool Item::toTarget(){
+    for(auto effect : effects){
+        if (!effect->getTarget()){
+            return true;
+        }
+    }
+    return false;
+}
+
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}

@@ -48,6 +48,7 @@ class Item {
             return id == other.id; // Item dianggap sama kalau id sama
         }
         static string getId(const string& itemName);
+        bool toTarget();
 };
 
 // Turunan Item

@@ -6,6 +6,7 @@
 #include <string>
 #include <utility>
 #include "Chamber.hpp"
+#include "RandomGenerator.hpp"
 
 using namespace std;
 
@@ -25,6 +26,7 @@ class Dungeon {
         int totalPenalty;
         float scale;
         bool fled;
+        bool isDoubleDungeon;
     public:
         Dungeon(string rank);
         int getCost() const; // return bdskn rank
@@ -33,6 +35,7 @@ class Dungeon {
         void showStats(int chamberIdx); 
         bool isFinished();
         void handleAction(int action, int chamberIdx);
+        void mobsTurn(int chamberIdx);
         void setFled(bool f);
         bool getFled();
         pair<int,int> getTotalReward();

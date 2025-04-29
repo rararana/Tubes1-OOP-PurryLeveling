@@ -21,16 +21,17 @@
     // pair<int,int> totalReward;
     // float scale;
     // bool fled;
+    // bool isDoubleDungeon
 
 Dungeon::Dungeon(string r) : rank(r){
     totalReward.first = 0;
     totalReward.second = 0;
     totalPenalty = 0;
 
-    random_device rd;
-    mt19937 gen(rd());
-    uniform_int_distribution<> distrib(1, 5);
-    if (distrib(gen) == 1){
+    float doubleDungeonChance = RandomGenerator::getFloatRandomValue(0.0, 1.0);
+
+    if (doubleDungeonChance < 0.5){ // biar gampang dulu 
+        isDoubleDungeon = true;
         scale = 2.0;
         std::cout << "Double Dungeon!" << endl;
     } else {
@@ -236,7 +237,14 @@ void Dungeon::handleAction(int action, int chamberIdx){
             cout << "What potion do you want to choose?" << endl;
             cin >> potionChoice;
             Potion t = player->getInventory().findItem<std::string>(potionChoice);
-            player->useItem(t, chambers[chamberIdx].getMobs()[0]);// TODO: determine whether the effect is for others/self
+            if (t.toTarget()){
+                std::cout << "Select target's index: ";
+                int idx; 
+                std::cin >> idx;
+                player->useItem(t, chambers[chamberIdx].getMobs()[idx]);
+            } else {
+                player->useItem(t, chambers[chamberIdx].getMobs()[0]);
+            }
             std::cout << "Used item: " << potionChoice << " ";
         }
     }
@@ -273,6 +281,15 @@ void Dungeon::handleAction(int action, int chamberIdx){
     }
 }
 
+void Dungeon::mobsTurn(int chamberIdx){
+    shared_ptr<Character> player = Game::getPlayer();
+    for (auto mob:chambers[chamberIdx].getMobs()){
+        int randomSkill = RandomGenerator::getIntRandomValue(0, mob.getSkills().size()-1);
+        mob.useSkill(mob.getSkills()[randomSkill], *player);
+        std::cout << mob.getName() << "used " << mob.getSkills()[randomSkill].getSkillName() << std::endl;
+    }
+}
+
 void Dungeon::finishDungeon(){
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0){
@@ -280,10 +297,12 @@ void Dungeon::finishDungeon(){
         player->addGold((-1) * getTotalPenalty());
     } else if (isFinished()){
         std::cout << "You finished the dungeon!" << endl;
-        player->addExp(getTotalReward().first);
+        if (isDoubleDungeon) player->addExp(getTotalReward().first * 3);
+        else player->addExp(getTotalReward().first);
         player->addGold(getTotalReward().second);
     } else {
         std::cout << "For fleeing you got a penalty!" << endl;
         player->addGold((-1) * getTotalPenalty());
+
     }
 }

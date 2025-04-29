@@ -233,7 +233,8 @@ void Game::startDungeon(){
             << "> ";
             int action;
             cin >> action;
-            d.handleAction(action, countChamber); 
+            d.handleAction(action, countChamber);
+            d.mobsTurn(countChamber); 
         }  
         countChamber++; 
     }
