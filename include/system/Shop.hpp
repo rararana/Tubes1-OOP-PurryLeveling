@@ -2,6 +2,8 @@
 #define SHOP_HPP
 
 class Shop {
+    private:
+        static map<string, ShopConfig> shopItems; // key = itemName
     public:
         static void openShopMenu();
         static void restockShop();
@@ -9,4 +11,4 @@ class Shop {
         static void addStock(string itemName, int amount);
 };
 
-#endif
+#endif !SHOP_HPP
