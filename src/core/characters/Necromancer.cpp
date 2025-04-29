@@ -52,7 +52,7 @@ void Necromancer::setSummonChance(float chance) {
 
 // other methods
 void Necromancer::attack(Unit& target) {
-    Unit::handleEffects();
+    Unit::handleEffects(target);
     target.takeDamage(getAttackDamage() + summon * 0.2 * getIntelligence());
     if (RandomGenerator::roll(summonChance)) {
         // summon a minion

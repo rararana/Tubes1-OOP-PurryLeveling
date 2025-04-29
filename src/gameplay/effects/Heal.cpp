@@ -16,7 +16,7 @@ void Heal::apply(Unit *unit, Unit *other){
         Mob* enemy = dynamic_cast<Mob*>(unit);
         healValue = enemy->getHealValue();
     }
-    unit->setCurrentHealth(min(100, unit->getCurrentHealth()+(unit->getIntelligence()*healValue*Effect::getRarity()))); 
+    unit->setCurrentHealth(min(100, static_cast<int>(unit->getCurrentHealth()+unit->getIntelligence()*healValue*Effect::getRarity()))); 
 }
 
 //Menghilangkan effect di suatu unit

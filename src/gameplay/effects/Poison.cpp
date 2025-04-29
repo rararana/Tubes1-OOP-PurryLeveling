@@ -9,14 +9,14 @@ Poison::Poison(): Effect("Poison", "Inflicts a lingering toxin, draining target'
 Poison::~Poison(){}
 
 //Ngasih effect di suatu unit
-void Poison::apply(Unit *unit, Unit *other = nullptr){
+void Poison::apply(Unit *unit, Unit *other){
     cout << "Poison effect is activated!" << endl;
     healthRegenDiff = unit->getHealthRegen(); 
-    unit->setCurrentHealth(unit->getCurrentHealth()-5);
+    unit->setCurrentHealth(unit->getCurrentHealth()-10);
     unit->setHealthRegen(0);
 }
 
 //Menghilangkan effect di suatu unit
-void Poison::remove(Unit *unit, Unit *other = nullptr){ 
+void Poison::remove(Unit *unit, Unit *other){ 
     unit->setHealthRegen(unit->getHealthRegen()+healthRegenDiff);
 }

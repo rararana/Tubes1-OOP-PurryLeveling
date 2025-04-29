@@ -43,7 +43,7 @@ void Berserker::setRageMultiplier(float multiplier) {
 
 // other methods
 void Berserker::attack(Unit& target) {
-    Unit::handleEffects();
+    Unit::handleEffects(target);
     target.takeDamage(getAttackDamage() * rageMultiplier);
     setRageMultiplier(getRageMultiplier() + 0.2); 
 }

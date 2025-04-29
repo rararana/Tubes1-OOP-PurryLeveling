@@ -9,13 +9,13 @@ Infuse::Infuse(): Effect("Infuse", "For 3 turns, basic attack damage is multipli
 Infuse::~Infuse(){}
 
 //Ngasih effect di suatu unit
-void Infuse::apply(Unit *unit, Unit *other = nullptr){
+void Infuse::apply(Unit *unit, Unit *other){
     cout << "Infuse effect is activated!" << endl;
     attackDamageDiff = (unit->getIntelligence()-1)*unit->getAttackDamage()*Effect::getRarity();
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff); 
 }
 
 //Menghilangkan effect di suatu unit
-void Infuse::remove(Unit *unit, Unit *other = nullptr){
+void Infuse::remove(Unit *unit, Unit *other){
     unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
 }

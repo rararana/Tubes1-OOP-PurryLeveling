@@ -58,7 +58,7 @@ void Assassin::attack(Unit& target){
         // normal hit
         target.takeDamage(getAttackDamage());
     }
-    Unit::handleEffects();
+    Unit::handleEffects(target);
 }
 void Assassin::takeDamage(int damage){
     float agilityRatio = getAgility() / 100.0;

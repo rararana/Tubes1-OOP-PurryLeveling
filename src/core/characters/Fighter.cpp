@@ -44,7 +44,7 @@ void Fighter::setBlockChance(float blockChance) {
 
 // other methods
 void Fighter::attack(Unit& target) {
-    Unit::handleEffects();
+    Unit::handleEffects(target);
     target.takeDamage(getAttackDamage());
 }
 void Fighter::takeDamage(int damage) {

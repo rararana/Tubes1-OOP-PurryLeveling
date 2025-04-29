@@ -15,4 +15,4 @@ void Drain::apply(Unit *unit, Unit *other){
 }
 
 //Menghilangkan effect di suatu unit
-void Drain::remove(Unit *unit, Unit *other = nullptr){}
+void Drain::remove(Unit *unit, Unit *other){}

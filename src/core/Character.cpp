@@ -64,7 +64,7 @@ void Character::setGold(int gold){
 // other methods
 void Character::attack(Unit& target) {
     target.takeDamage(attackDamage);
-    Unit::handleEffects();
+    Unit::handleEffects(target);
 }
 
 void Character::addExp(int exp){
@@ -106,7 +106,7 @@ void Character::sellItem(Item& item){
 
 void Character::useItem(Item& item, Unit& target) {
     //TO DO: CEK YAA PLS PLS
-    Unit::handleEffects();
+    Unit::handleEffects(target);
     inventory.useItem(item.getId());
     for (const auto& eff : item.getEffects()) {
         eff->setRarity(Item::rarityStatFactor(item.getRarity()));

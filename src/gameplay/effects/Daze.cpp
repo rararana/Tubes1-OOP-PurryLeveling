@@ -10,7 +10,7 @@ Daze::~Daze(){}
 
 //Ngasih effect di suatu unit
 void Daze::apply(Unit *unit, Unit *other){ 
-    cout << "Drizzle effect is activated!" << endl;
+    cout << "Daze effect is activated!" << endl;
     unit->setAgility(unit->getAgility()-3*Effect::getRarity()); 
 }
 

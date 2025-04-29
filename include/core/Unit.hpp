@@ -84,6 +84,7 @@ class Unit {
         void setStrength(int strength);
         void setIntelligence(int intelligence);
         void setAgility(int agility);
+        void setStunned(bool isStunned);
 
         // other methods
         virtual void attack(Unit& target) = 0;
@@ -96,8 +97,9 @@ class Unit {
         void addSkillPath(SkillPath skillPath);
         void addEffect(Effect* effect);
         void removeEffect(Effect& effect);
+        void removeEffect(Effect& effect, Unit& target);
         virtual void reset();
-        void handleEffects();
+        void handleEffects(Unit& target);
 };
 
 #endif // UNIT_HPP
