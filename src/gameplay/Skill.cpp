@@ -104,3 +104,12 @@ const vector<Effect*>& Skill::getEffects() const{
 float Skill::getEffectChance(int idx) const {
     return effectChance[idx];
 }
+
+bool Skill::toTarget() const{
+    for(auto effect : effects){
+        if (!effect->getTarget()){
+            return true;
+        }
+    }
+    return false;
+}

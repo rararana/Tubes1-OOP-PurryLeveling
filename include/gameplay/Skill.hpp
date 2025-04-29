@@ -46,6 +46,7 @@ public:
     const vector<float>& getEffectChance() const;
     const vector<Effect*>& getEffects() const;
     float getEffectChance(int idx) const;
+    bool toTarget() const;
 };
 
 #endif
