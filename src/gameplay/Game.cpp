@@ -215,11 +215,16 @@ void Game::home() {
             case 6:
                 end();
                 return;
-            case 135: {
+            case 123: {
                 std::cout << "You found an easter egg! You have to go into a Special Rank Dungeon." << endl;
                 startDungeon("SPECIAL");
                 break;
             }
+            case 135:{
+                std::cout << "You found an easter egg! You got 1350 exp." << endl;
+                player->addExp(1350);
+            }
+
             case 2010:
                 std::cout << "You found an easter egg! You got 2010 gold." << std::endl;
                 player->addGold(2010);
