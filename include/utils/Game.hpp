@@ -29,6 +29,7 @@ class Game {
         static vector<tuple<int, int, string, int>> backpackConfig;
         static map<string, string> equipmentConfig;
         static map<string, vector<SkillPath>> skillPathConfig;
+        static QuestManager questManager;
 
         // user
         static shared_ptr<Character> player;
@@ -37,7 +38,7 @@ class Game {
         static void init();
         static void home();
         static void end();
-        void startDungeon();
+        static void startDungeon(std::string rank);
         static shared_ptr<Character> getPlayer();
         static map<string, Skill> &getSkillsConfig();
         static map<string, ItemsConfig> &getItemsConfig();
@@ -48,6 +49,7 @@ class Game {
         static map<string, vector<SkillPath>> &getSkillsPathConfig();
         static map<string, string>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
+        static QuestManager& getQuestManager();
         static void configInit();
 };
 

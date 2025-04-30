@@ -4,6 +4,7 @@
 #include "SaveLoadException.hpp"
 #include "Item.hpp"
 #include "Inventory.hpp"
+#include "Quest.hpp"
 #include <sstream>
 
 using namespace std;
@@ -242,6 +243,43 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
     }
 }
 
+void SaveLoad::loadQuestConfig(const string& filePath) {
+    std::ifstream file(filePath);
+    if (file.is_open()) {
+        std::string line;
+        while (std::getline(file, line)) {
+            std::istringstream iss(line);
+            int id, objectiveCount, targetCount, rewardExp, rewardGold, completedInt;
+            std::string description, objective;
+            char type;
+
+            iss >> id >> description >> type >> objective >> objectiveCount >> targetCount >> rewardExp >> rewardGold >> completedInt;
+
+            Quest q(id, description, type, objective, objectiveCount, targetCount, {rewardExp, rewardGold}, completedInt == 1);
+            Game::getQuestManager().addQuest(q);
+        }
+        file.close();
+    } else {
+        throw FailedOpenFile(filePath);
+    }
+}
+
+void SaveLoad::saveQuestConfig(const string& filePath) {
+    std::ofstream file(filePath);
+    if (file.is_open()) {
+        const auto& quests = Game::getQuestManager().getAllQuests();
+        for (size_t i = 0; i < quests.size(); ++i) {
+            const Quest& q = quests[i];
+            file << q.getId() << " " << q.getDescription() << " " << q.getType() << " "
+                 << q.getObjective() << " " << q.getObjectiveCount() << " " << q.getTargetCount() << " "
+                 << q.getReward().first << " " << q.getReward().second << " " << (q.isCompleted() ? 1 : 0);
+            if (i != quests.size() - 1) file << "\n";
+        }
+        file.close();
+    } else {
+        std::cerr << "Failed to write quest file: " << filePath << std::endl;
+    }
+}
 
 void SaveLoad::saveGame() {
     try {

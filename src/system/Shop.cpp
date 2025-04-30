@@ -122,6 +122,7 @@ void Shop::openShopMenu() {
                 Game::getPlayer()->getInventory().addItem(item, qty);
                 Game::getPlayer()->setGold(playerGold - totalPrice);
                 shopItems.at(selectedItem).minusStock(qty);
+                QuestManager::notifyEvent('I', item->getName());
 
                 cout << "Your remaining gold: " << Game::getPlayer()->getGold() << "\n\n";
 

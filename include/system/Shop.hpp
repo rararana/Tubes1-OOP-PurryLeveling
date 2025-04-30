@@ -4,6 +4,7 @@
 #include <map>
 #include <string>
 #include "Config.hpp"
+#include "Quest.hpp"
 
 class Shop {
     private:

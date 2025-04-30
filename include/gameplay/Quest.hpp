@@ -50,8 +50,8 @@ class QuestManager {
         std::vector<Quest> getUncompletedMobQuests() const;
         std::vector<Quest> getUncompletedItemQuests() const;
         void showAllQuest() const;
-        void notifyEvent(const char eventType, std::string objective);
-        void checkComplete();
+        static void notifyEvent(const char eventType, std::string objective);
+        static void checkComplete();
 };
 
 #endif QUEST_HPP

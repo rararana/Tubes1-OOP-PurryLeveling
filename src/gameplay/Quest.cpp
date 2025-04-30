@@ -22,7 +22,7 @@ Quest::Quest(int id, std::string description, char type,
     this->objectiveCount = 0;
     this->targetCount = targetCount;
     this->reward = reward;
-    this->completed = completed;
+    this->completed = false;
     }
 
 int Quest::getId() const{

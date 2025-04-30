@@ -141,6 +141,10 @@ Dungeon::Dungeon(string r) : rank(r){
     }
 }
 
+string Dungeon::getRank() const{
+    return rank;
+}
+
 int Dungeon::getCost() const{
     return cost;
 }
@@ -211,8 +215,9 @@ void Dungeon::handleAction(int action, int chamberIdx){
             if (m->getCurrentHealth() <= 0) {
                 std::cout <<  m->getName() << " died. ";
                 shared_ptr<Item> loot = m->dropLoot();
-                // TO DO
-                // masukin loot ke inventory
+                QuestManager::notifyEvent('I', loot->getName());
+                player->getInventory().addItem(loot, 1);
+                QuestManager::notifyEvent('M', m->getName());
                 chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
             }
         }
@@ -254,7 +259,18 @@ void Dungeon::handleAction(int action, int chamberIdx){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;
-                player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+                if (idx < chambers[chamberIdx].getMobs().size()) {
+                    Mob* m = chambers[chamberIdx].getMobs()[idx];
+                    player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+                    if (m->getCurrentHealth() <= 0) {
+                        std::cout <<  m->getName() << " died. ";
+                        shared_ptr<Item> loot = m->dropLoot();
+                        QuestManager::notifyEvent('I', loot->getName());
+                        player->getInventory().addItem(loot, 1);
+                        QuestManager::notifyEvent('M', m->getName());
+                        chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
+                    }
+                }
             } else {
                 player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[0]);
             }
@@ -285,12 +301,12 @@ void Dungeon::finishDungeon(){
         player->addGold((-1) * getTotalPenalty());
     } else if (isFinished()){
         std::cout << "You finished the dungeon!" << endl;
+        QuestManager::notifyEvent('D', getRank());
         if (isDoubleDungeon) player->addExp(getTotalReward().first * 3);
         else player->addExp(getTotalReward().first);
         player->addGold(getTotalReward().second);
     } else {
         std::cout << "For fleeing you got a penalty!" << endl;
         player->addGold((-1) * getTotalPenalty());
-
     }
 }
