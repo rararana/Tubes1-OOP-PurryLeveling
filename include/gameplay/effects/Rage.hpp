@@ -7,6 +7,7 @@
 
 class Unit;
 class Character;
+class Mob;
 
 class Rage: public Effect{
 private:

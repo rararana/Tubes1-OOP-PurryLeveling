@@ -1,6 +1,7 @@
 #include "Amplify.hpp"
 #include "Unit.hpp"
 #include "Character.hpp"
+#include "Mob.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -12,6 +13,7 @@ Amplify::~Amplify(){}
 
 //Ngasih effect di suatu unit
 void Amplify::apply(Unit *unit, Unit *other){ 
+    (void)other;
     cout << "Amplify effect is activated!" << endl;
     attackDamageDiff = 0.5*unit->getIntelligence();
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff);
@@ -19,5 +21,6 @@ void Amplify::apply(Unit *unit, Unit *other){
 
 //Menghilangkan effect di suatu unit
 void Amplify::remove(Unit *unit, Unit *other){ 
+    (void)other;
     unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
 }

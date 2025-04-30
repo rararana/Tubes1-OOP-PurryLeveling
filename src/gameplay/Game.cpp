@@ -135,25 +135,28 @@ void Game::init() {
                 cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
                 cout << "Your choice (number): ";
                 cin >> choice; cout << endl;
+                cout << "Enter your name: ";
+                string name;
+                cin >> name;
                 switch (choice) {
                     case 1:
-                        player = make_shared<Fighter>();
+                        player = make_shared<Fighter>(name);
                         valid = true;
                         break;
                     case 2:
-                        player = make_shared<Mage>();
+                        player = make_shared<Mage>(name);
                         valid = true;
                         break;
                     case 3:
-                        player = make_shared<Assassin>();
+                        player = make_shared<Assassin>(name);
                         valid = true;
                         break;
                     case 4:
-                        player = make_shared<Necromancer>();
+                        player = make_shared<Necromancer>(name);
                         valid = true;
                         break;
                     case 5:
-                        player = make_shared<Berserker>();
+                        player = make_shared<Berserker>(name);
                         valid = true;
                         break;
                     default:
@@ -212,8 +215,8 @@ void Game::home() {
 
 
 void Game::startDungeon(){
-    int level = player->getLevel();
-    int gold = player->getGold();
+    //int level = player->getLevel();
+    //int gold = player->getGold();
     string rank;
     cout << "Select Dungeon Rank:" << endl;
     cout << "E - D - C - B - A - S - SPECIAL" << endl;

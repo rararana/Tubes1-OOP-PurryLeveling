@@ -1,6 +1,7 @@
 #include "Devastate.hpp"
 #include "Unit.hpp"
 #include "Character.hpp"
+#include "Mob.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -12,6 +13,7 @@ Devastate::~Devastate(){}
 
 //Ngasih effect di suatu unit
 void Devastate::apply(Unit *unit, Unit *other){
+    (void)other;
     cout << "Devastate effect is activated!" << endl; 
     attackDamageDiff = unit->getAttackDamage()*2.5*Effect::getRarity();
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff);
@@ -19,5 +21,6 @@ void Devastate::apply(Unit *unit, Unit *other){
 
 //Menghilangkan effect di suatu unit
 void Devastate::remove(Unit *unit, Unit *other){ 
+    (void)other;
     unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
 }

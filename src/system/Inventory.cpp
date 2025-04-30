@@ -6,9 +6,9 @@
 using namespace std;
 
 Inventory::Inventory() {
-    backpack = vector<vector<BackpackSlot>>(BACKPACK_ROWS, vector<BackpackSlot>(BACKPACK_COLS, {nullptr, 0, 0, 0}));
-    for (int row = 0; row < BACKPACK_ROWS; ++row) {
-        for (int col = 0; col < BACKPACK_COLS; ++col) {
+    backpack = vector<vector<BackpackSlot>>(8, vector<BackpackSlot>(4, {nullptr, 0, 0, 0}));
+    for (int row = 0; row < 8; ++row) {
+        for (int col = 0; col < 4; ++col) {
             std::get<2>(backpack[row][col]) = row; // set row
             std::get<3>(backpack[row][col]) = col; // set col
         }
@@ -30,8 +30,8 @@ int Inventory::getItemCount(const BackpackSlot& slot) const {
 }
 int Inventory::getItemCount(const string& idItem) {
     int cnt = 0;
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             auto& slot = backpack[i][j];
             if (get<0>(slot) && get<0>(slot)->getId() == idItem) {
                 cnt += get<1>(slot);
@@ -45,11 +45,11 @@ bool Inventory::addItem(shared_ptr<Item> item, int count) {
     bool spaceAvailable = false;
 
     // Try to stack first
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             auto& slot = backpack[i][j];
-            if (get<0>(slot) && get<0>(slot)->getId() == item->getId() && get<1>(slot) < MAX_STACK) {
-                int space = MAX_STACK - get<1>(slot);
+            if (get<0>(slot) && get<0>(slot)->getId() == item->getId() && get<1>(slot) < 64) {
+                int space = 64 - get<1>(slot);
                 int add = min(space, count);
                 get<1>(slot) += add;
                 count -= add;
@@ -59,12 +59,12 @@ bool Inventory::addItem(shared_ptr<Item> item, int count) {
     }
 
     // Add to empty slot
-    for (int i = 0; i < BACKPACK_ROWS && count > 0; ++i) {
-        for (int j = 0; j < BACKPACK_COLS && count > 0; ++j) {
+    for (int i = 0; i < 8 && count > 0; ++i) {
+        for (int j = 0; j < 4 && count > 0; ++j) {
             auto& slot = backpack[i][j];
             if (!get<0>(slot)) {
                 get<0>(slot) = item;
-                int add = min(MAX_STACK, count);
+                int add = min(64, count); //MAX STACK = 64
                 get<1>(slot) = add;
                 count -= add;
                 spaceAvailable = true;
@@ -77,8 +77,8 @@ bool Inventory::addItem(shared_ptr<Item> item, int count) {
 }
 
 void Inventory::useItem(const string& itemId) {
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             auto& slot = backpack[i][j];
             if (get<0>(slot) && get<0>(slot)->getId() == itemId) {
                 // using item just decreases the count
@@ -103,14 +103,14 @@ void Inventory::printBackpack() const {
     cout << "> BACKPACK\n";
     cout << "===================[ Inventory ]====================" << endl;
     cout << "    ";
-    for (char col = 'A'; col < 'A' + BACKPACK_COLS; ++col)
+    for (char col = 'A'; col < 'A' + 4; ++col)
         cout << col << "     ";
     cout << endl;
 
     int emptySlot = 0;
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
+    for (int i = 0; i < 8; ++i) {
         cout << setw(2) << setfill('0') << (i + 1) << " | ";
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+        for (int j = 0; j < 4; ++j) {
             const auto& slot = backpack[i][j];
             if (get<0>(slot))
                 cout << get<0>(slot)->getId() << " (" << setw(2) << get<1>(slot) << ") | ";
@@ -161,11 +161,11 @@ Inventory& Inventory::operator+=(std::shared_ptr<Item> item) {
     bool spaceAvailable = false;
 
     // Try to stack first
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             auto& slot = backpack[i][j];
-            if (get<0>(slot) && get<0>(slot)->getId() == item->getId() && get<1>(slot) < MAX_STACK) {
-                int space = MAX_STACK - get<1>(slot);
+            if (get<0>(slot) && get<0>(slot)->getId() == item->getId() && get<1>(slot) < 64) {
+                int space = 64 - get<1>(slot);
                 int add = std::min(space, count);
                 get<1>(slot) += add;
                 count -= add;
@@ -175,12 +175,12 @@ Inventory& Inventory::operator+=(std::shared_ptr<Item> item) {
     }
 
     // Add to empty slot
-    for (int i = 0; i < BACKPACK_ROWS && count > 0; ++i) {
-        for (int j = 0; j < BACKPACK_COLS && count > 0; ++j) {
+    for (int i = 0; i < 8 && count > 0; ++i) {
+        for (int j = 0; j < 4 && count > 0; ++j) {
             auto& slot = backpack[i][j];
             if (!get<0>(slot)) {
                 get<0>(slot) = item;
-                int add = std::min(MAX_STACK, count);
+                int add = std::min(64, count);
                 get<1>(slot) = add;
                 count -= add;
                 spaceAvailable = true;
@@ -200,8 +200,8 @@ Inventory Inventory::operator+(std::shared_ptr<Item> item) const {
 
 // Operator Overloading: membandingkan 2 Inventory
 bool Inventory::operator==(const Inventory& other) const {
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             if (get<0>(backpack[i][j]) && get<0>(other.backpack[i][j])) {
                 if (get<0>(backpack[i][j])->getId() != get<0>(other.backpack[i][j])->getId() ||
                     get<1>(backpack[i][j]) != get<1>(other.backpack[i][j]))
@@ -220,8 +220,8 @@ template<typename T>
 T Inventory::findItem(const std::string& id) const {
     for (const auto& row : backpack) {
         for (const auto& slot : row) {
-            if (slot.first && slot.first->getId() == id) {
-                return std::dynamic_pointer_cast<T::element_type>(slot.first);
+            if (std::get<0>(slot) && std::get<0>(slot)->getId() == id) {
+                return std::dynamic_pointer_cast<T::element_type>(std::get<0>(slot));
             }
         }
     }
@@ -247,14 +247,14 @@ void Inventory::insertItemAt(std::shared_ptr<Item> item, int amount, int row, in
 }
 
 bool Inventory::isValidSlot(int row, int col) const {
-    return (row >= 0 && row < BACKPACK_ROWS && col >= 0 && col < BACKPACK_COLS);
+    return (row >= 0 && row < 8 && col >= 0 && col < 4);
 }
 
 void Inventory::showItems() const {
     cout << "List of Your Items: \n";
     cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Quantity" << endl;
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             const auto& slot = backpack[i][j];
             if (get<0>(slot)) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
                 cout << i + 1 << ". " 
@@ -267,8 +267,8 @@ void Inventory::showItems() const {
 }
 
 void Inventory::removeItem(string itemId, int quantity) {
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             auto& slot = backpack[i][j];
             if (get<0>(slot) && get<0>(slot)->getId() == itemId) {
                 if (get<1>(slot) >= quantity) {
@@ -288,8 +288,8 @@ void Inventory::removeItem(string itemId, int quantity) {
 }
 
 bool Inventory::isPotion() const {
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             const auto& slot = backpack[i][j];
             if (get<0>(slot)&& get<0>(slot)->getType() == ItemType::Potion) {
                 return true;
@@ -302,8 +302,8 @@ bool Inventory::isPotion() const {
 void Inventory::showPotion() const {
     cout << "List of Your Potions:\n";
     cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Quantity" << endl;
-    for (int i = 0; i < BACKPACK_ROWS; ++i) {
-        for (int j = 0; j < BACKPACK_COLS; ++j) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
             const auto& slot = backpack[i][j];
             if (get<0>(slot) && get<0>(slot)->getType() == ItemType::Potion) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
                 cout << i + 1 << ". " 

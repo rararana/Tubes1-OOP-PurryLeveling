@@ -6,6 +6,8 @@
 #include <iostream>
 
 class Unit;
+class Character;
+class Mob;
 
 class Drain: public Effect{
 public:

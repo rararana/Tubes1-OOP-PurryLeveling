@@ -7,17 +7,17 @@
 #include <vector>
 using namespace std;
 
-Skill::Skill() : skillName("noname"), manaCost(0), masteryCost(0), damage(0), effectCount(0) {};
+Skill::Skill() : skillName("noname"), masteryCost(0), damage(0), manaCost(0), effectCount(0) {};
 
 //User-defined constructor
 Skill::Skill(string skillName, double manaCost, double masteryCost, double damage)
-    : skillName(skillName), manaCost(manaCost), masteryCost(masteryCost), damage(damage){
+    : skillName(skillName), masteryCost(masteryCost), damage(damage), manaCost(manaCost){
     effectCount = 0;
 }
 
 //Copy constructor
-Skill::Skill(const Skill& other): skillName(other.skillName), manaCost(other.manaCost), masteryCost(other.masteryCost),
-    damage(other.damage), effectChance(other.effectChance){
+Skill::Skill(const Skill& other): skillName(other.skillName), masteryCost(other.masteryCost),
+damage(other.damage), manaCost(other.manaCost), effectChance(other.effectChance){
     this->effectChance = other.effectChance;
     this->effects = other.effects;
 }
@@ -41,6 +41,11 @@ Skill& Skill::operator=(const Skill& other){
     return *this;
 }
 
+bool Skill::operator==(const Skill& other) const {
+    // Implementasikan logika perbandingan untuk skill
+    return this->skillName == other.skillName;  // Asumsikan `id` adalah properti unik dari skill
+}
+
 void Skill::addEffect(Effect* effect, float chance){
     if (effectCount >= MAX_EFFECT_CAPACITY) {
         throw EffectCapacityFull();
@@ -51,7 +56,7 @@ void Skill::addEffect(Effect* effect, float chance){
     }
 }
 
-void Skill::removeEffect(string effectName){
+void Skill::removeSkillEffect(string effectName){
     if (effectCount == 0) {
         throw NoEffectInSkill();
     } else {

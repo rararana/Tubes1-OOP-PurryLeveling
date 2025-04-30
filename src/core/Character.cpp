@@ -1,4 +1,3 @@
-
 #include "Character.hpp"
 #include "UnitException.hpp"
 #include "Game.hpp"
@@ -14,8 +13,8 @@ Character::Character(std::string name, int maxHealth, int healthRegen, int maxMa
 Unit(name, 0, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility), exp(0), mastery(0), gold(0) {}
 
 // copy constructor
-Character::Character(const Character& other) : Unit(other), type(other.type), exp(other.exp), mastery(other.mastery), gold(other.gold), 
-inventory(other.inventory) {}
+Character::Character(const Character& other) : Unit(other), exp(other.exp), mastery(other.mastery), gold(other.gold), 
+inventory(other.inventory), type(other.type) {}
 
 // assignment operator
 Character& Character::operator=(const Character& other) {
@@ -64,7 +63,7 @@ void Character::setGold(int gold){
 // other methods
 void Character::attack(Unit& target) {
     target.takeDamage(attackDamage);
-    Unit::handleEffects(target);
+    Unit::handleEffects(&target);
 }
 
 void Character::addExp(int exp){
@@ -97,7 +96,7 @@ void Character::buyItem(Item& item){
     }
 } 
 void Character::sellItem(Item& item){
-    bool found = false;
+    //bool found = false;
     inventory.removeItem(item.getName(),1);
     gold += item.getPrice();
     cout << "You have successfully sold 1 "<< item.getName() << "." << endl;
@@ -106,7 +105,7 @@ void Character::sellItem(Item& item){
 
 void Character::useItem(Item& item, Unit& target) {
     //TO DO: CEK YAA PLS PLS
-    Unit::handleEffects(target);
+    Unit::handleEffects(&target);
     inventory.useItem(item.getId());
     for (const auto& eff : item.getEffects()) {
         eff->setRarity(Item::rarityStatFactor(item.getRarity()));

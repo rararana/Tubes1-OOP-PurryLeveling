@@ -52,7 +52,7 @@ void Necromancer::setSummonChance(float chance) {
 
 // other methods
 void Necromancer::attack(Unit& target) {
-    Unit::handleEffects(target);
+    Unit::handleEffects(&target);
     target.takeDamage(getAttackDamage() + summon * 0.2 * getIntelligence());
     if (RandomGenerator::roll(summonChance)) {
         // summon a minion
@@ -60,7 +60,7 @@ void Necromancer::attack(Unit& target) {
     }
 }
 void Necromancer::useSkill(Skill& skill, Unit&  target) {
-    Unit::useSkill(skill, target);
+    Unit::useSkill(skill, &target);
     int lifeSteal = 0.2 * getIntelligence();
     if (getCurrentHealth() + lifeSteal > getMaxHealth()) {
         lifeSteal = getMaxHealth() - getCurrentHealth();

@@ -6,6 +6,8 @@
 #include <iostream>
 
 class Unit;
+class Character;
+class Mob;
 
 class Wither: public Effect{
 private:

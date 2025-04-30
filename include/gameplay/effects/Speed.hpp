@@ -6,6 +6,8 @@
 #include <iostream>
 
 class Unit;
+class Character;
+class Mob;
 
 class Speed: public Effect{
 private:

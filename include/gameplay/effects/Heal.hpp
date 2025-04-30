@@ -6,6 +6,7 @@
 #include <iostream>
 
 class Unit;
+class Character;
 class Mob;
 
 class Heal: public Effect{

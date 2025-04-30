@@ -19,7 +19,7 @@ class Chamber {
     private:
         bool bossRoom;
         bool cleared;
-        vector<Mob> mobList;
+        vector<Mob*> mobList;
         float scalingFactor;
         int penalty;
         int mobMinLevel;
@@ -36,9 +36,9 @@ class Chamber {
         void setPenalty(int p);
         int getPenalty() const;
         void setCleared();
-        vector<Mob> getMobs() const;
+        vector<Mob*> getMobs() const;
         bool getCleared() const;
 
 };
 
-#endif CHAMBER_HPP
+#endif //CHAMBER_HPP

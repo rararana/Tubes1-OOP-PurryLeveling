@@ -1,4 +1,5 @@
 #include "Chamber.hpp"
+#include <vector>
 
 
 using namespace std;
@@ -28,12 +29,12 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     int randomMobId = RandomGenerator::getIntRandomValue(0,3);
     if(bossRoom){
          for (int i = 0; i < (int) mobNum/2; i++){
-            mobList.push_back(BossMob(randomMobId, randomLevel, scalingFactor));
+            mobList.push_back(new BossMob(randomMobId, randomLevel, scalingFactor));
             cout << "membuat Bossmob level" << bossLevel << endl;
          }
     } else {
         for (int i = 0; i < mobNum; i++){
-            mobList.push_back(BasicMob(randomMobId, randomLevel, scalingFactor));
+            mobList.push_back(new BasicMob(randomMobId, randomLevel, scalingFactor));
             cout << "Membuat Mob level" << randomLevel << endl;
             int charaLevel = Game::getPlayer()->getLevel();
             setReward(getReward().first + 10, getReward().second + abs(charaLevel - randomLevel) * 10);
@@ -72,6 +73,6 @@ bool Chamber::getCleared() const{
     return cleared;
 }
 
-vector<Mob> Chamber::getMobs() const{
+vector<Mob*> Chamber::getMobs() const{
     return mobList;
 }

@@ -1,5 +1,6 @@
 #include "Heal.hpp"
 #include "Unit.hpp"
+#include "Character.hpp"
 #include "Mob.hpp"
 #include <iostream>
 #include <string>
@@ -11,6 +12,7 @@ Heal::~Heal(){}
 
 //Ngasih effect di suatu unit
 void Heal::apply(Unit *unit, Unit *other){
+    (void)other;
     cout << "Heal effect is activated!" << endl;
     if(dynamic_cast<Mob*>(unit)){
         Mob* enemy = dynamic_cast<Mob*>(unit);
@@ -20,4 +22,7 @@ void Heal::apply(Unit *unit, Unit *other){
 }
 
 //Menghilangkan effect di suatu unit
-void Heal::remove(Unit *unit, Unit *other){}
+void Heal::remove(Unit *unit, Unit *other){
+    (void)unit;
+    (void)other;
+}

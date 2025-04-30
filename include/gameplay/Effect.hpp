@@ -7,6 +7,8 @@
 using namespace std;
 
 class Unit;
+class Character;
+class Mob;
 
 class Effect {
 private:

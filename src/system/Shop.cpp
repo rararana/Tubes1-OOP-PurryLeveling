@@ -1,5 +1,6 @@
 #include "Shop.hpp"
 #include "Game.hpp"
+#include "Config.hpp"
 #include "Item.cpp"  // untuk rarityToChar dan akses Rarity
 #include "ShopException.hpp"
 #include "Factory.hpp"
@@ -8,7 +9,7 @@
 
 using namespace std;
 
-map<string, ShopConfig> Shop::shopItems = Game::getShopConfig();
+std::map<std::string, ShopConfig> Shop::shopItems = Game::getShopConfig(); 
 
 void Shop::openShopMenu() {
     while (true) {
@@ -67,7 +68,7 @@ void Shop::openShopMenu() {
                     << "| " << setw(5) << "Stock" << endl;
                 cout << string(40, '-') << endl;
 
-                for (int i = 0; i < itemNamesOfType.size(); ++i) {
+                for (size_t i = 0; i < itemNamesOfType.size(); ++i) {
                     const string& itemName = itemNamesOfType[i];
                     const auto& shopItem = shopMap.at(itemName);
                     cout << setw(4) << (i + 1)
@@ -81,7 +82,7 @@ void Shop::openShopMenu() {
                 cout << "\nYour Gold: " << Game::getPlayer()->getGold() << "\n";
 
                 cout << "Input item number you want to buy (0 for back): ";
-                int itemNum;
+                size_t itemNum;
                 cin >> itemNum;
                 if (itemNum == 0) continue;
 

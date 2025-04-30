@@ -1,14 +1,18 @@
 #ifndef SHOP_HPP
 #define SHOP_HPP
 
+#include <map>
+#include <string>
+#include "Config.hpp"
+
 class Shop {
     private:
-        static map<string, ShopConfig> shopItems; // key = itemName
+        static std::map<std::string, ShopConfig> shopItems; // key = itemName
     public:
         static void openShopMenu();
         static void restockShop();
         static void sellItemMenu();
-        static void addStock(string itemName, int amount);
+        static void addStock(std::string itemName, int amount);
 };
 
-#endif !SHOP_HPP
+#endif //!SHOP_HPP

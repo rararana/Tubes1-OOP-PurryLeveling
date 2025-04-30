@@ -1,4 +1,5 @@
 #include "Berserker.hpp"
+#include "Character.hpp"
 #include "Game.hpp"
 
 // default constructor
@@ -43,12 +44,12 @@ void Berserker::setRageMultiplier(float multiplier) {
 
 // other methods
 void Berserker::attack(Unit& target) {
-    Unit::handleEffects(target);
+    Unit::handleEffects(&target);
     target.takeDamage(getAttackDamage() * rageMultiplier);
     setRageMultiplier(getRageMultiplier() + 0.2); 
 }
 void Berserker::useSkill(Skill& skill, Unit& target) {
-    Unit::useSkill(skill, target);
+    Unit::useSkill(skill, &target);
     setRageMultiplier(getRageMultiplier() + 0.5);
 }
 void Berserker::levelUp() {

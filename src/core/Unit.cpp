@@ -8,6 +8,7 @@ maxMana(MAX_MANA), manaRegen(DEFAULT_MANA_REGEN), attackDamage(DEFAULT_ATTACK_DA
     setStrength(DEFAULT_STRENGTH);
     setIntelligence(DEFAULT_INTELLIGENCE);
     setAgility(DEFAULT_AGILITY);
+    this->isStunned = false;
 }
 
 // user-defined constructor
@@ -22,10 +23,11 @@ attackDamage(attackDamage){
 // copy constructor
 Unit::Unit(const Unit& other) : name(other.name), level(other.level), currentHealth(other.currentHealth), maxHealth(other.maxHealth), healthRegen(other.healthRegen),
 currentMana(other.currentMana), maxMana(other.maxMana), manaRegen(other.manaRegen), attackDamage(other.attackDamage), skills(other.skills), 
-skillPaths(other.skillPaths), activeEffects(other.activeEffects) {
+activeEffects(other.activeEffects), skillPaths(other.skillPaths){
     setStrength(other.getStrength());
     setIntelligence(other.getIntelligence());
     setAgility(other.getAgility());
+    isStunned = other.isStunned;
 }
 
 // assignment operator
@@ -43,6 +45,7 @@ Unit& Unit::operator=(const Unit& other){
         skills = other.skills;
         skillPaths = other.skillPaths;
         activeEffects = other.activeEffects;
+        isStunned = other.isStunned;
         setStrength(other.getStrength());
         setIntelligence(other.getIntelligence());
         setAgility(other.getAgility());
@@ -159,22 +162,22 @@ void Unit::restoreMana(int amount){
         currentMana = maxMana;
     }
 }
-void Unit::useSkill(Skill& skill, Unit& target){ 
+void Unit::useSkill(Skill& skill, Unit* target){ 
     // TO DO -- PERLU DICEK LAGII BENER GINI GAAAAAAAA
     int newMana = currentMana - skill.getManaCost();
     if (newMana < 0) throw ManaCostNotEnough();
     setCurrentMana(newMana);
-    target.takeDamage(skill.getDamage());
+    if(target != nullptr) target->takeDamage(skill.getDamage());
     handleEffects(target);
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance(i))) {
             if(!eff->getTarget()){ // targetnya lawan
-                target.addEffect(eff); 
-                eff->apply(&target);
+                target->addEffect(eff); 
+                eff->apply(target);
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
                 addEffect(eff); 
-                eff->apply(this, &target);
+                eff->apply(this, target);
             }
         }
         i++;
@@ -199,31 +202,21 @@ void Unit::addEffect(Effect* effect){
     activeEffects.push_back(effect);
 }
 
-void Unit::removeEffect(Effect& effect, Unit& target){
+void Unit::removeEffect(Effect& effect, Unit* target){
     auto it = find(activeEffects.begin(), activeEffects.end(), &effect);
     if (it == activeEffects.end()) {
         throw EffectNotFound();
     }
     // TO DOOOOOOOOOOOOOOOO: CEK YAAAAAAAAA BENER GAKS
-    (*it)->remove(this); 
-    activeEffects.erase(it);
-}
-
-void Unit::removeEffect(Effect& effect, Unit& target){
-    auto it = find(activeEffects.begin(), activeEffects.end(), &effect);
-    if (it == activeEffects.end()) {
-        throw EffectNotFound();
-    }
-    // TO DOOOOOOOOOOOOOOOO: CEK YAAAAAAAAA BENER GAKS
-    if(!effect.getTarget()){ //ini effectnya cuma di lawan
+    if(!effect.getTarget() || target == nullptr){ //ini effectnya cuma di lawan atau diri sendiri
         (*it)->remove(this); 
-    }else{ //effectnya cuma di diri sendiri atau di keduanya
-        (*it)->remove(this, &target);
+    }else{ //effectnya keduanya
+        (*it)->remove(this, target);
     }
     activeEffects.erase(it);
 }
 
-void Unit::handleEffects(Unit& target){
+void Unit::handleEffects(Unit* target){
     for (Effect* eff : activeEffects) {
         eff->setRemainingDuration(eff->getDuration()-1);
         if (eff->getRemainingDuration() == 0) {

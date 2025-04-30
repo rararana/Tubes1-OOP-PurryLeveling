@@ -1,5 +1,7 @@
 #include "Leech.hpp"
 #include "Unit.hpp"
+#include "Character.hpp"
+#include "Mob.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -17,4 +19,7 @@ void Leech::apply(Unit *unit, Unit *other){
 }
 
 //Menghilangkan effect di suatu unit
-void Leech::remove(Unit *unit, Unit *other){}
+void Leech::remove(Unit *unit, Unit *other){
+    (void)unit;
+    (void)other;
+}

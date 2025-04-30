@@ -11,7 +11,7 @@ Mage::Mage(std::string name) : Character(name), extraMana(3), magicDamage(0) {
 
 // user-defined constructor
 Mage::Mage(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, 
-int agility, float blockChance, int extraMana) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
+int agility, int extraMana) : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
 extraMana(extraMana), magicDamage(0) {
     type = "Mage";
 }
@@ -52,7 +52,7 @@ void Mage::setMagicDamage(int extraDamage) {
 
 // other methods
 void Mage::attack(Unit& target) {
-    Unit::handleEffects(target);
+    Unit::handleEffects(&target);
     target.takeDamage(getAttackDamage() + getMagicDamage());
     setMagicDamage(0); 
 
@@ -64,7 +64,7 @@ void Mage::attack(Unit& target) {
 }
 void Mage::useSkill(Skill& skill, Unit& target) {
     skill.setManaCost(skill.getManaCost() - extraMana);
-    Unit::useSkill(skill, target);
+    Unit::useSkill(skill, &target);
     setMagicDamage(getMagicDamage() + 0.2 * getIntelligence());
 }
 void Mage::levelUp() {

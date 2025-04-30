@@ -204,25 +204,25 @@ void Dungeon::showStats(int chamberIdx) {
     std::cout << "Enemies: ";
     for (size_t i = 0; i < chambers[chamberIdx].getMobs().size(); ++i) {
         std::cout << " [" << i << "] " 
-        <<  chambers[i].getMobs()[i].getName()
-        << " (HP " <<  chambers[i].getMobs()[i].getCurrentHealth()
-        << ") ";
-    }
+                  << chambers[chamberIdx].getMobs()[i]->getName()
+                  << " (HP " << chambers[chamberIdx].getMobs()[i]->getCurrentHealth()
+                  << ") ";
+    }    
 }
 
 void Dungeon::handleAction(int action, int chamberIdx){
     shared_ptr<Character> player = Game::getPlayer();
     if (action == 1){
         std::cout << "Select target's index: ";
-        int idx; 
+        size_t idx; 
         std::cin >> idx;
         if (idx < chambers[chamberIdx].getMobs().size()) {
-            Mob m = chambers[chamberIdx].getMobs()[idx];
-            player->attack(m);
-            std::cout << "You hit " <<  m.getName() << " for " << player->getAttackDamage() << " dmg. ";
-            if (m.getCurrentHealth() <= 0) {
-                std::cout <<  m.getName() << " died. ";
-                shared_ptr<Item> loot = m.dropLoot();
+            Mob* m = chambers[chamberIdx].getMobs()[idx];
+            player->attack(*m);
+            std::cout << "You hit " <<  m->getName() << " for " << player->getAttackDamage() << " dmg. ";
+            if (m->getCurrentHealth() <= 0) {
+                std::cout <<  m->getName() << " died. ";
+                shared_ptr<Item> loot = m->dropLoot();
                 // TO DO
                 // masukin loot ke inventory
                 chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
@@ -241,9 +241,9 @@ void Dungeon::handleAction(int action, int chamberIdx){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;
-                player->useItem(t, chambers[chamberIdx].getMobs()[idx]);
+                player->useItem(t, *chambers[chamberIdx].getMobs()[idx]);
             } else {
-                player->useItem(t, chambers[chamberIdx].getMobs()[0]);
+                player->useItem(t, *chambers[chamberIdx].getMobs()[0]);
             }
             std::cout << "Used item: " << potionChoice << " ";
         }
@@ -284,9 +284,9 @@ void Dungeon::handleAction(int action, int chamberIdx){
 void Dungeon::mobsTurn(int chamberIdx){
     shared_ptr<Character> player = Game::getPlayer();
     for (auto mob:chambers[chamberIdx].getMobs()){
-        int randomSkill = RandomGenerator::getIntRandomValue(0, mob.getSkills().size()-1);
-        mob.useSkill(mob.getSkills()[randomSkill], *player);
-        std::cout << mob.getName() << "used " << mob.getSkills()[randomSkill].getSkillName() << std::endl;
+        int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size()-1);
+        mob->useSkill(mob->getSkills()[randomSkill], player.get());
+        std::cout << mob->getName() << "used " << mob->getSkills()[randomSkill].getSkillName() << std::endl;
     }
 }
 

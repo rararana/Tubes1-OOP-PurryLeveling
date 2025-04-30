@@ -7,6 +7,7 @@
 
 class Unit;
 class Character;
+class Mob;
 
 class Empower: public Effect{
 private:

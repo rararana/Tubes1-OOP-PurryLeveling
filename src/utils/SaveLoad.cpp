@@ -187,12 +187,12 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
         int skillPathLearned1, skillPathLearned2;
 
         getline(file, line);
-        istringstream iss(line);
-        iss >> name >> level >> exp >> mastery >> gold >> type >> maxHealth >> healthRegen >> maxMana >> manaRegen >> attackDamage;
+        istringstream iss1(line);
+        iss1 >> name >> level >> exp >> mastery >> gold >> type >> maxHealth >> healthRegen >> maxMana >> manaRegen >> attackDamage;
 
         getline(file, line);
-        istringstream iss(line);
-        iss >> strength >> intelligence >> agility;
+        istringstream iss2(line);
+        iss2 >> strength >> intelligence >> agility;
 
         Game::player = Factory::createCharacter(name);
         Game::player->setLevel(level);
@@ -209,8 +209,8 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
         Game::player->setAgility(agility);
 
         getline(file, line);
-        istringstream iss(line);
-        iss >> skillPathLearned1 >> skillPathLearned2;
+        istringstream iss3(line);
+        iss3 >> skillPathLearned1 >> skillPathLearned2;
 
         for (int i = 0; i < skillPathLearned1; i++){
             Game::player->learnSkillPath(0);
@@ -310,8 +310,8 @@ void SaveLoad::saveBackpackConfig(const string& filePath) {
     ofstream file(filePath);
     if (file.is_open()) {
         bool firstEntry = true;
-        for (int i = 0; i < BACKPACK_ROWS; i++) {
-            for (int j = 0; j < BACKPACK_COLS; j++) { 
+        for (int i = 0; i < 8; i++) { // 8 = BACKPACK ROWS
+            for (int j = 0; j < 4; j++) { //4 = BACKPACK COLS -> gatau kenapa error pas pake ini makanya lgsg 4 aja
                 shared_ptr<Item> item = get<0>(Game::getPlayer()->getInventory().getBackpack()[i][j]);
                 if (item != nullptr) {
                     if (!firstEntry) {

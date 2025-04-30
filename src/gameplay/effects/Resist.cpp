@@ -1,6 +1,7 @@
 #include "Resist.hpp"
 #include "Unit.hpp"
 #include "Character.hpp"
+#include "Mob.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -12,6 +13,7 @@ Resist::~Resist(){}
 
 //Ngasih effect di suatu unit
 void Resist::apply(Unit *unit, Unit *other){ 
+    (void)other;
     cout << "Resist effect is activated!" << endl;
     attackDamageDiff = 0.2*unit->getAttackDamage()*Effect::getRarity();
     unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff);
@@ -19,5 +21,6 @@ void Resist::apply(Unit *unit, Unit *other){
 
 //Menghilangkan effect di suatu unit
 void Resist::remove(Unit *unit, Unit *other){ 
+    (void)other;
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff); 
 }

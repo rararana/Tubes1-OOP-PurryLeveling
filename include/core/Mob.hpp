@@ -6,6 +6,8 @@
 #include "Skill.hpp"
 #include "Item.hpp"
 
+class Factory;
+
 using namespace std;
 
 #define MAX_HEALTH_BOSS 200

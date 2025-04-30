@@ -12,7 +12,7 @@ using namespace std;
 
 
 class Dungeon {
-    private:
+    protected:
         string rank;
         int minLevel;
         int mobMinLevel;
@@ -44,4 +44,4 @@ class Dungeon {
         void finishDungeon();
 };
 
-#endif DUNGEON_HPP
+#endif //DUNGEON_HPP

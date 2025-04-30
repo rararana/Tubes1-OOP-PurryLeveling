@@ -18,9 +18,6 @@
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
 
-class Skill;
-class Effect;
-
 class Unit {
     protected:
         std::string name;
@@ -91,15 +88,14 @@ class Unit {
         virtual void takeDamage(int damage);
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
-        virtual void useSkill(Skill& skill, Unit& target);
+        virtual void useSkill(Skill& skill, Unit* target);
         void addSkill(Skill skill);
         void removeSkill(Skill& skill);
         void addSkillPath(SkillPath skillPath);
         void addEffect(Effect* effect);
-        void removeEffect(Effect& effect);
-        void removeEffect(Effect& effect, Unit& target);
+        void removeEffect(Effect& effect, Unit* target = nullptr);
         virtual void reset();
-        void handleEffects(Unit& target);
+        void handleEffects(Unit* target);
 };
 
 #endif // UNIT_HPP

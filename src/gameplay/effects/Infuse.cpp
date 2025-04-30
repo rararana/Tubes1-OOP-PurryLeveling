@@ -1,5 +1,7 @@
 #include "Infuse.hpp"
 #include "Unit.hpp"
+#include "Character.hpp"
+#include "Mob.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -10,6 +12,7 @@ Infuse::~Infuse(){}
 
 //Ngasih effect di suatu unit
 void Infuse::apply(Unit *unit, Unit *other){
+    (void)other;
     cout << "Infuse effect is activated!" << endl;
     attackDamageDiff = (unit->getIntelligence()-1)*unit->getAttackDamage()*Effect::getRarity();
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff); 
@@ -17,5 +20,6 @@ void Infuse::apply(Unit *unit, Unit *other){
 
 //Menghilangkan effect di suatu unit
 void Infuse::remove(Unit *unit, Unit *other){
+    (void)other;
     unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
 }

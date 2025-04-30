@@ -5,7 +5,6 @@
 #include <string>
 #include <iostream>
 
-class Unit;
 
 class Amplify: public Effect{
 private:

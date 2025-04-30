@@ -44,7 +44,7 @@ void Fighter::setBlockChance(float blockChance) {
 
 // other methods
 void Fighter::attack(Unit& target) {
-    Unit::handleEffects(target);
+    Unit::handleEffects(&target);
     target.takeDamage(getAttackDamage());
 }
 void Fighter::takeDamage(int damage) {
@@ -56,7 +56,7 @@ void Fighter::takeDamage(int damage) {
     Character::takeDamage(damage);
 }
 void Fighter::useSkill(Skill& skill, Unit& target){
-    Unit::useSkill(skill, target);
+    Unit::useSkill(skill, &target);
     int healAmt = getMaxHealth() * 0.2;
     if (healAmt > 0.5 * getMaxHealth()) {
         healAmt = 0.5 * getMaxHealth();

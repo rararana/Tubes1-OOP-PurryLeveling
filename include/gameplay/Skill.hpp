@@ -33,9 +33,10 @@ public:
 
     //Assignment operator
     Skill& operator=(const Skill&);
+    bool operator==(const Skill& other) const;
 
     void addEffect(Effect* effect, float chance);
-    void removeEffect(string effectName);
+    void removeSkillEffect(string effectName);
 
     void setManaCost(double mana);
     string getSkillName() const;

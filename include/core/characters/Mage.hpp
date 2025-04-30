@@ -12,7 +12,7 @@ class Mage : public Character {
         
         // user-defined constructor
         Mage(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, int intelligence, 
-        int agility, float blockChance, int extraMana);
+        int agility, int extraMana);
         
         // copy constructor
         Mage(const Mage& other);

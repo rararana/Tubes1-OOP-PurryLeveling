@@ -1,5 +1,7 @@
 #include "Enchant.hpp"
 #include "Unit.hpp"
+#include "Character.hpp"
+#include "Mob.hpp"
 #include <iostream>
 #include <string>
 #include <vector>
@@ -11,6 +13,7 @@ Enchant::~Enchant(){}
 
 //Ngasih effect di suatu unit
 void Enchant::apply(Unit *unit, Unit *other){ 
+    (void)other;
     cout << "Enchant effect is activated!" << endl;
     attackDamageDiff = (unit->getAttackDamage()*Effect::getRarity()*0.5*unit->getIntelligence())-unit->getAttackDamage();
     unit->setAttackDamage(unit->getAttackDamage()+attackDamageDiff);
@@ -18,5 +21,6 @@ void Enchant::apply(Unit *unit, Unit *other){
 
 //Menghilangkan effect di suatu unit
 void Enchant::remove(Unit *unit, Unit *other){ 
+    (void)other;
     unit->setAttackDamage(unit->getAttackDamage()-attackDamageDiff); 
 }

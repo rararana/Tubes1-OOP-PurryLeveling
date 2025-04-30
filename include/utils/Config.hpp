@@ -1,3 +1,6 @@
+#ifndef CONFIG_HPP
+#define CONFIG_HPP
+
 #include "Item.hpp"
 
 class ItemsConfig {
@@ -35,3 +38,5 @@ class ShopConfig {
         void setStock(int _stock);
         void minusStock(int min);
 };
+
+#endif
