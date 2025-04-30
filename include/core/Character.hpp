@@ -64,5 +64,6 @@ class Character : public Unit {
         void reset();
         Inventory& getInventory();
         void learnSkillPath(int skillPathIdx);
+        void showProfile();
 };
 #endif
