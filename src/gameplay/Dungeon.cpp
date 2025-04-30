@@ -14,6 +14,10 @@ Dungeon::Dungeon(string r) : rank(r){
     totalReward.second = 0;
     totalPenalty = 0;
 
+    if (r != "E" && r != "D" && r != "C" && r != "B" && r != "A" && r != "S" && r != "SPECIAL") {
+        throw InvalidDungeonRank();
+    }
+
     float doubleDungeonChance = RandomGenerator::getFloatRandomValue(0.0, 1.0);
 
     if (doubleDungeonChance < 0.5){ // biar gampang dulu 
@@ -138,6 +142,10 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
+    }
+
+    if (Game::getPlayer()->getLevel() < minLevel) {
+        throw DungeonAccessDenied();
     }
 }
 
@@ -297,16 +305,26 @@ void Dungeon::mobsTurn(int chamberIdx){
 void Dungeon::finishDungeon(){
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0){
-        std::cout << "You got a penalty for losing!" << endl;
+        std::cout << "For losing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
+        std::cout << "Current gold: " << player->getGold() << " gold" << endl;
         player->addGold((-1) * getTotalPenalty());
     } else if (isFinished()){
-        std::cout << "You finished the dungeon!" << endl;
+        std::cout << "You finished the dungeon!" << std::endl;
         QuestManager::notifyEvent('D', getRank());
-        if (isDoubleDungeon) player->addExp(getTotalReward().first * 3);
-        else player->addExp(getTotalReward().first);
+        if (isDoubleDungeon) {
+            player->addExp(getTotalReward().first * 3);
+            std::cout << "You got " << getTotalReward().first * 3 << " exp and"; 
+        }
+        else {
+            player->addExp(getTotalReward().first);
+            std::cout << "You got " << getTotalReward().first << " exp and"; 
+        }
         player->addGold(getTotalReward().second);
+        std::cout << getTotalReward().second << " gold" << std::endl;
+        std::cout << "Current exp: " << player->getExp() << std::endl;
     } else {
-        std::cout << "For fleeing you got a penalty!" << endl;
+        std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
+        std::cout << "Current gold: " << player->getGold() << " gold" << endl;
         player->addGold((-1) * getTotalPenalty());
     }
 }

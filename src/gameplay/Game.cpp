@@ -238,27 +238,34 @@ void Game::home() {
 }
 
 
-void Game::startDungeon(std::string rank){
-    Dungeon d(rank);
-    int countChamber = 0;
-    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()){
-        while (!d.getChambers()[countChamber].getCleared() && player->getCurrentHealth() > 0 && !d.getFled()){
-            d.showStats(countChamber);
-            cout << "Choose action: " << endl
-            << "1) Attack " << endl
-            << "2) Use Item " << endl
-            << "3) Use Skill " << endl
-            << "4) Flee " << endl
-            << "> ";
-            int action;
-            cin >> action;
-            d.handleAction(action, countChamber);
-            d.mobsTurn(countChamber); 
-        }  
-        countChamber++; 
+void Game::startDungeon(std::string rank) {
+    try {
+        Dungeon d(rank);
+        int countChamber = 0;
+        while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
+            while (!d.getChambers()[countChamber].getCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
+                d.showStats(countChamber);
+                cout << "Choose action: " << endl
+                     << "1) Attack " << endl
+                     << "2) Use Item " << endl
+                     << "3) Use Skill " << endl
+                     << "4) Flee " << endl
+                     << "> ";
+                int action;
+                cin >> action;
+                d.handleAction(action, countChamber);
+                d.mobsTurn(countChamber); 
+            }  
+            countChamber++; 
+        }
+        d.finishDungeon();
+    } catch (const InvalidDungeonRank& e) {
+        cout << "[ERROR] " << e.what() << endl;
+    } catch (const DungeonAccessDenied& e) {
+        cout << "[DENIED] " << e.what() << endl;
     }
-    d.finishDungeon();
 }
+
 
 void Game::end() {
     char choice;

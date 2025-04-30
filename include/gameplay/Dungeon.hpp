@@ -8,6 +8,7 @@
 #include "Chamber.hpp"
 #include "RandomGenerator.hpp"
 #include "Quest.hpp"
+#include "DungeonException.hpp"
 
 using namespace std;
 

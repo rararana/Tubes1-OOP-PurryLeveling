@@ -8,6 +8,7 @@
 #include "Mob.hpp"
 #include "Config.hpp"
 #include "SkillPath.hpp"
+#include "DungeonException.hpp"
 #include <vector>
 #include <map>
 #include <variant>
