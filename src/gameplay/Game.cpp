@@ -199,12 +199,27 @@ void Game::home() {
                 // go to shop, leaving Game::home()
                 Shop::openShopMenu();
                 break;
-            case 5: 
-                // enter dungeon, leaving Game::home()
+            case 5: {
+                std::string rank;
+                cout << "Select Dungeon Rank:" << endl;
+                cout << "E - D - C - B - A - S - SPECIAL" << endl;
+                cin >> rank; 
+                cout << endl;
+                startDungeon(rank);
                 break;
+            }
             case 6:
                 end();
                 return;
+            case 135: {
+                std::cout << "You found an easter egg! You have to go into a Special Rank Dungeon." << endl;
+                startDungeon("SPECIAL");
+                break;
+            }
+            case 2010:
+                std::cout << "You found an easter egg! You got 2010 gold." << std::endl;
+                player->addGold(2010);
+                break; 
             default:
                 cout << "Input must between 1-6." << endl;
                 cin.clear();
@@ -214,15 +229,7 @@ void Game::home() {
 }
 
 
-void Game::startDungeon(){
-    //int level = player->getLevel();
-    //int gold = player->getGold();
-    string rank;
-    cout << "Select Dungeon Rank:" << endl;
-    cout << "E - D - C - B - A - S - SPECIAL" << endl;
-    cin >> rank; 
-    cout << endl;
-    // add try catch block
+void Game::startDungeon(std::string rank){
     Dungeon d(rank);
     int countChamber = 0;
     while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()){
