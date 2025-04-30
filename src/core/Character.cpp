@@ -2,6 +2,8 @@
 #include "UnitException.hpp"
 #include "Game.hpp"
 #include <iostream>
+#include <vector>
+#include <ranges>
 
 using namespace std;
 
@@ -59,6 +61,7 @@ void Character::setMastery(int mastery){
 void Character::setGold(int gold){
     this->gold = gold;
 }
+
 
 // other methods
 void Character::attack(Unit& target) {
@@ -153,5 +156,9 @@ void Character::reset() {
 }
 
 void Character::learnSkillPath(int idx) {
-    skillPaths[idx].learn();
+    if(!skillPaths[idx].getAdvancedSkills().empty()) skillPaths[idx].learn();
+    if(skillPaths[idx].getAdvancedSkills().empty()){
+        auto it = find(activeEffects.begin(), activeEffects.end(), skillPaths[idx].getBaseSkill());
+        activeEffects.erase(it);
+    }
 }

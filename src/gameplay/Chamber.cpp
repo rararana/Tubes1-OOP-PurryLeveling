@@ -60,6 +60,10 @@ int Chamber::getPenalty() const {
     return penalty;
 }
 
+void Chamber::setClearedCheat(bool cleared){
+    this->cleared = cleared;
+}
+
 void Chamber::setCleared() {
     if (mobList.empty()) {
         cleared = true;

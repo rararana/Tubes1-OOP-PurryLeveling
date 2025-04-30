@@ -169,6 +169,10 @@ void Dungeon::setFled(bool f) {
     fled = f;
 }
 
+string Dungeon::getRank() const{
+    return rank;
+}
+
 bool Dungeon::getFled(){
     return fled;
 }

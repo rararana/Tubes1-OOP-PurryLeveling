@@ -35,6 +35,7 @@ class Chamber {
         pair<int, int> getReward() const;
         void setPenalty(int p);
         int getPenalty() const;
+        void setClearedCheat(bool cleared);
         void setCleared();
         vector<Mob*> getMobs() const;
         bool getCleared() const;

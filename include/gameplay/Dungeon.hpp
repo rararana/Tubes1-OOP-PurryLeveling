@@ -38,6 +38,7 @@ class Dungeon {
         void mobsTurn(int chamberIdx);
         void setFled(bool f);
         bool getFled();
+        string getRank() const;
         pair<int,int> getTotalReward();
         void setTotalPenalty(int p);
         int getTotalPenalty();

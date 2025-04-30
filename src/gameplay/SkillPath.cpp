@@ -51,6 +51,10 @@ void SkillPath::removeFromSkillPath() {
     advancedSkills.pop();
 }
 
+queue<Skill*> SkillPath::getAdvancedSkills() const{
+    return advancedSkills;
+}
+
 int SkillPath::numOfSkillLeft() const {
     return advancedSkills.size();
 }

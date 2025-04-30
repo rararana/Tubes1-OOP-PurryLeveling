@@ -49,7 +49,6 @@ class Character : public Unit {
         void setMastery(int mastery);
         void setGold(int gold); 
         void setType(std::string); 
-  
         
         // other methods
         void attack(Unit& target);
