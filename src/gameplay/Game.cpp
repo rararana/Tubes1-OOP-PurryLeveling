@@ -180,7 +180,7 @@ void Game::init() {
 void Game::home() {
     int choice;
     while (true) {
-        cout << "Menu: " << endl;
+        cout << "MENU: " << endl;
         cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
