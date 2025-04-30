@@ -1,5 +1,6 @@
 #include "Quest.hpp"
-
+#include "Game.hpp"
+#include "Character.hpp"
 
     // private:
     //     int id;
@@ -8,18 +9,18 @@
     //     std::pair<int,int> reward;
     //     std::string objective;
     //     int objectiveCount;
-    //     int targetcount;
+    //     int targetCount;
     //     bool completed;
 
 
 Quest::Quest(int id, std::string description, char type,
-    std::string objective, int objectiveCount, int targetcount, std::pair<int,int> reward, bool completed){
+    std::string objective, int objectiveCount, int targetCount, std::pair<int,int> reward, bool completed){
     this->id = id;
     this->description = description;
     this->type = type;
     this->objective = objective;
     this->objectiveCount = 0;
-    this->targetcount = targetcount;
+    this->targetCount = targetCount;
     this->reward = reward;
     this->completed = completed;
     }
@@ -46,6 +47,12 @@ std::string Quest::getStatus() const{
         return "Not Completed";
     }
 }
+int Quest::getObjectiveCount() const{
+    return objectiveCount;
+}
+int Quest::getTargetCount() const{
+    return targetCount;
+}
 
 bool Quest::isCompleted() const{
     return completed;
@@ -56,6 +63,9 @@ void Quest::markAsCompleted(){
     std::cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << std::endl;
 }
 
+void Quest::addCount(){
+    objectiveCount++;
+}
 
 
     // private:
@@ -102,7 +112,7 @@ std::vector<Quest> QuestManager::getCompletedMobQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getCompletedGoldQuests() const{
+std::vector<Quest> QuestManager::getCompletedItemQuests() const{
     std::vector<Quest> quests;
     for (const auto& quest : gold_quests) {
         if (quest.isCompleted()) {
@@ -129,7 +139,7 @@ std::vector<Quest> QuestManager::getUncompletedMobQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getUncompletedGoldQuests() const{
+std::vector<Quest> QuestManager::getUncompletedItemQuests() const{
     std::vector<Quest> quests;
     for (const auto& quest : gold_quests) {
         if (!quest.isCompleted()) {
@@ -162,19 +172,57 @@ void QuestManager::showAllQuest() const{
         std::cout << quest.getDescription() << std::endl;
         std::cout << std::endl;
     }
-    for (const auto& quest : getUncompletedGoldQuests()) {
+    for (const auto& quest : getUncompletedItemQuests()) {
         std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
         std::cout << quest.getDescription() << std::endl;
         std::cout << std::endl;
     }
-    for (const auto& quest : getCompletedGoldQuests()) {
+    for (const auto& quest : getCompletedItemQuests()) {
         std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
         std::cout << quest.getDescription() << std::endl;
         std::cout << std::endl;
     }
 }
-void QuestManager::notifyEvent(const std::string& eventType){
-    
+void QuestManager::notifyEvent(const char eventType, std::string objective){
+    if(eventType == 'D'){
+        std::vector<Quest> quests = getUncompletedDungeonQuests();
+        for(auto quest : quests){
+            if (quest.getObjective() == objective){
+                quest.addCount();
+            }
+        }
+    }
+    else if (eventType == 'M'){
+        std::vector<Quest> quests = getUncompletedMobQuests();
+        for(auto quest : quests){
+            if (quest.getObjective() == objective){
+                quest.addCount();
+            }
+        }
+    }
+    else if (eventType == 'I'){
+        std::vector<Quest> quests = getUncompletedItemQuests();
+        for(auto quest : quests){
+            if (quest.getObjective() == objective){
+                quest.addCount();
+            }
+        }
+    }
+}
+
+void QuestManager::checkComplete(){
+    std::vector<Quest> quests = getAllQuests();
+    shared_ptr<Character> player = Game::getPlayer();
+    for (auto quest : quests){
+        if (quest.getObjectiveCount() >= quest.getTargetCount()){
+            quest.markAsCompleted();
+            std::pair<int,int> reward = quest.getReward();
+            player->addExp(reward.first);
+            player->addGold(reward.second);
+            std::cout << "Congrats! You finished quest '" << quest.getDescription() << "' " << std::endl;
+            std:cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << std::endl;
+        }
+    }
 }
 
 

@@ -14,12 +14,12 @@ class Quest {
         std::pair<int,int> reward;
         std::string objective;
         int objectiveCount;
-        int targetcount;
+        int targetCount;
         bool completed;
 
     public:
-        Quest(int id, std::string description, std::string type,
-            std::string objective, int objectiveCount, int targetcount,std::pair<int,int> reward, bool completed);
+        Quest(int id, std::string description, char type,
+            std::string objective, int objectiveCount, int targetCount,std::pair<int,int> reward, bool completed);
 
         int getId() const;
         std::string getDescription() const;
@@ -27,8 +27,11 @@ class Quest {
         std::string getObjective() const;
         char getType() const;
         std::string getStatus() const;
+        int getObjectiveCount() const;
+        int getTargetCount() const;
         bool isCompleted() const;
         void markAsCompleted();
+        void addCount();
 };
 
 class QuestManager {
@@ -42,12 +45,13 @@ class QuestManager {
         std::vector<Quest> getAllQuests() const;
         std::vector<Quest> getCompletedDungeonQuests() const;
         std::vector<Quest> getCompletedMobQuests() const;
-        std::vector<Quest> getCompletedGoldQuests() const;
+        std::vector<Quest> getCompletedItemQuests() const;
         std::vector<Quest> getUncompletedDungeonQuests() const;
         std::vector<Quest> getUncompletedMobQuests() const;
-        std::vector<Quest> getUncompletedGoldQuests() const;
+        std::vector<Quest> getUncompletedItemQuests() const;
         void showAllQuest() const;
-        void notifyEvent(const std::string& eventType);
+        void notifyEvent(const char eventType, std::string objective);
+        void checkComplete();
 };
 
 #endif QUEST_HPP
