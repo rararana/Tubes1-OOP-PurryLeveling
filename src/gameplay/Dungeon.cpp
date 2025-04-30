@@ -9,20 +9,6 @@
 #include "Item.hpp"
 #include <random>
 
-    // string rank;
-    // int minLevel;
-    // int mobMinLevel;
-    // int mobMaxLevel;
-    // int cost;
-    // int chamberNum;
-    // int bossLevel;
-    // float scalingFactor;
-    // vector<Chamber> chambers;
-    // pair<int,int> totalReward;
-    // float scale;
-    // bool fled;
-    // bool isDoubleDungeon
-
 Dungeon::Dungeon(string r) : rank(r){
     totalReward.first = 0;
     totalReward.second = 0;
@@ -158,9 +144,11 @@ Dungeon::Dungeon(string r) : rank(r){
 int Dungeon::getCost() const{
     return cost;
 }
+
 int Dungeon::getChamberNum() const{
     return chamberNum;
 }
+
 vector<Chamber> Dungeon::getChambers() const {
     return chambers;
 }
