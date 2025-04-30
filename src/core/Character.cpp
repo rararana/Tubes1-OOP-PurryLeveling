@@ -155,3 +155,13 @@ void Character::reset() {
 void Character::learnSkillPath(int idx) {
     skillPaths[idx].learn();
 }
+
+void Character::showProfile(){
+    std::cout << "Name: " << getName() << std::endl;
+    std::cout << "Level: " << getLevel() << std::endl;
+    std::cout << "Type: " << getType() << std::endl;
+    std::cout << "Exp: " << getExp() << std::endl;
+    std::cout << "Mastery: " << getMastery() << std::endl;
+    std::cout << "Gold: " << getGold() << std::endl;
+    inventory.printEquipped();
+}
