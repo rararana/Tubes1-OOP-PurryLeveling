@@ -1,10 +1,10 @@
 #ifndef SAVELOAD_EXCEPTION_HPP
 #define SAVELOAD_EXCEPTION_HPP
 
-#include <exception>
+#include "Exception.hpp"
 using namespace std;
 
-class FailedOpenFile : public exception {
+class FailedOpenFile : public Exception {
     private:
         const string filePath;
     public:

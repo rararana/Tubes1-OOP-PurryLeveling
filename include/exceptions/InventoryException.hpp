@@ -1,14 +1,8 @@
 #ifndef INVENTORY_EXCEPTION_HPP
 #define INVENTORY_EXCEPTION_HPP
 
-#include <exception>
+#include "Exception.hpp"
 using namespace std;
-
-class FailedOpenFile : public exception {
-    const char* what() const noexcept override {
-        return "Failed to open file: ";
-    }
-};
 
 class InventoryFullException : public exception {
     const char* what() const noexcept override {
@@ -16,15 +10,21 @@ class InventoryFullException : public exception {
     }
 };
 
-class ItemNotFoundException : public exception {
+class ItemNotFoundException : public Exception {
     const char* what() const noexcept override {
         return "Item not found in Inventory!";
     }
 };
 
-class InvalidInventorySlot : public exception {
+class InvalidInventorySlot : public Exception {
     const char* what() const noexcept override {
         return "Invalid inventory slot.";
+    }
+};
+
+class ItemNumOutOfBound : public exception {
+    const char* what() const noexcept override {
+        return "Item Number Out Of Bound.";
     }
 };
 

@@ -3,6 +3,8 @@
 
 #include "Item.hpp"
 
+#pragma once
+
 class ItemsConfig {
     private:
         const string id;
@@ -29,6 +31,7 @@ class ShopConfig {
         const int basePrice;
         int stock;
     public:
+        ShopConfig();
         ShopConfig(string _itemName, Rarity _rarity, int _basePrice, int _stock);
         string getItemName() const;
         Rarity getRarity() const;

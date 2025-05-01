@@ -8,9 +8,14 @@
 #include "Mob.hpp"
 #include "Config.hpp"
 #include "SkillPath.hpp"
+#include "Quest.hpp"
+#include "Cheat.hpp"
 #include <vector>
 #include <map>
 #include <variant>
+#include <utility>
+
+#pragma once
 
 /* TO DO */
 // 1. destructor class game
@@ -29,6 +34,7 @@ class Game {
         static vector<tuple<int, int, string, int>> backpackConfig;
         static map<string, string> equipmentConfig;
         static map<string, vector<SkillPath>> skillPathConfig;
+        static QuestManager questManager;
 
         // user
         static shared_ptr<Character> player;
@@ -37,18 +43,20 @@ class Game {
         static void init();
         static void home();
         static void end();
-        void startDungeon();
+        static void startDungeon();
         static shared_ptr<Character> getPlayer();
         static map<string, Skill> &getSkillsConfig();
         static map<string, ItemsConfig> &getItemsConfig();
-        static map<string, ShopConfig>  &getShopConfig();
+        static map<string, ShopConfig>  getShopConfig();
         static map<string, pair<string, float>> &getMobLoot();
         static map<string, Effect*> &getEffectsConfig();
-        static Effect* &getEffectsConfig(string& name);
+        static Effect* getEffectsConfig(string& name);
         static map<string, vector<SkillPath>> &getSkillsPathConfig();
         static map<string, string>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
+        static QuestManager& getQuestManager();
         static void configInit();
+        static void cleanGame();
 };
 
 #endif // GAME_HPP

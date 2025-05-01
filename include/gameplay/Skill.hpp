@@ -6,6 +6,8 @@
 #include <vector>
 using namespace std;
 
+#pragma once
+
 #define MAX_EFFECT_CAPACITY 100
 
 class Effect;

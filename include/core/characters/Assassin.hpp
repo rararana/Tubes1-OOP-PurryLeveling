@@ -3,6 +3,8 @@
 #include "Character.hpp"
 #include "RandomGenerator.hpp"
 
+#pragma once
+
 class Assassin : public Character {
     private:
         float criticalChance;

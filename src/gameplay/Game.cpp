@@ -41,10 +41,37 @@
 #include "Mage.hpp"
 #include "Necromancer.hpp"
 
+#include "Styling.hpp"
+
 #include <iostream>
 #include <string>
 
 using namespace std;
+
+enum class CheatCode {
+    FINISHDUNGEON,
+    FINISHQUEST,
+    HESOYAM,
+    ADDHP,
+    ADDGOLD,
+    RESETEFFECTS,
+    GODMODE,
+    LEVELUP,
+    UNLOCKSKILLPATH,
+};
+
+CheatCode getCheatCodeFromString(const std::string& code) {
+    if (code == "FINISHDUNGEON") return CheatCode::FINISHDUNGEON;
+    if (code == "FINISHQUEST") return CheatCode::FINISHQUEST;
+    if (code == "HESOYAM") return CheatCode::HESOYAM;
+    if (code == "ADDHP") return CheatCode::ADDHP;
+    if (code == "ADDGOLD") return CheatCode::ADDGOLD;
+    if (code == "RESETEFFECTS") return CheatCode::RESETEFFECTS;
+    if (code == "GODMODE") return CheatCode::GODMODE;
+    if (code == "LEVELUP") return CheatCode::LEVELUP;
+    if (code == "UNLOCKSKILLPATH") return CheatCode::UNLOCKSKILLPATH;
+    return static_cast<CheatCode>(-1); // invalid
+}
 
 map<string, Skill> Game::skillsConfig; // key = name
 map<string, Effect*> Game::effectsConfig; // key = name
@@ -54,9 +81,10 @@ map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
 vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem, totStack>
 map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
+QuestManager Game::questManager;
 
 shared_ptr<Character> Game::player;
-Character* player = nullptr;
+shared_ptr<Character> player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
@@ -64,7 +92,7 @@ map<string, Skill> &Game::getSkillsConfig() {
 map<string, ItemsConfig> &Game::getItemsConfig() {
     return itemsConfig;
 }
-map<string, ShopConfig> &Game::getShopConfig() {
+map<string, ShopConfig> Game::getShopConfig() {
     return shopConfig;
 }
 
@@ -76,7 +104,7 @@ map<string, vector<SkillPath>> &Game::getSkillsPathConfig() {
     return skillPathConfig;
 }
 
-Effect* &Game::getEffectsConfig(string& name) {
+Effect* Game::getEffectsConfig(string& name) {
     return effectsConfig[name];
 }
 
@@ -96,113 +124,220 @@ vector<tuple<int, int, string, int>>& Game::getBackpackConfig() {
     return backpackConfig;
 }
 
+QuestManager& Game::getQuestManager() {
+    return questManager;
+}
+
 void Game::init() {
-
-    configInit();
+     /* TO DO: add try catch */
+     configInit();
     
-    cout << "Welcome to Purry Levelling!" << endl;
-
-    int choice;
-    while (true) {
-        cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
-        cout << "Your choice (1/2): ";
-        cin >> choice; cout << endl;
-
-        SaveLoad::loadGame(choice);
-
-        // (for debug)
-        for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
-            ItemsConfig& info = it->second;
-            cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
-            for (auto eff : info.getEffectName()) {
-                cout << eff << ", ";
-            }
-            cout << endl;
-        }
-        for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
-            ShopConfig& info = it->second;
-            cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
-        }
-
-        if (choice == 1) {
-            // SaveLoad::loadState();
-            break;
-        }
-        if (choice == 2) {
-            bool valid = false;
-            while (!valid) {
-                cout << "Choose your character: " << endl;
-                cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
-                cout << "Your choice (number): ";
+     Styling::Home();
+    //  Styling::delay(2);
+     Styling::PicPerryHome();
+    //  Styling::delay(2);
+ 
+     int choice;
+     while (true) {
+            try {
+                cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
+                cout << "Your choice (1/2): ";
                 cin >> choice; cout << endl;
-                cout << "Enter your name: ";
-                string name;
-                cin >> name;
-                switch (choice) {
-                    case 1:
-                        player = make_shared<Fighter>(name);
-                        valid = true;
-                        break;
-                    case 2:
-                        player = make_shared<Mage>(name);
-                        valid = true;
-                        break;
-                    case 3:
-                        player = make_shared<Assassin>(name);
-                        valid = true;
-                        break;
-                    case 4:
-                        player = make_shared<Necromancer>(name);
-                        valid = true;
-                        break;
-                    case 5:
-                        player = make_shared<Berserker>(name);
-                        valid = true;
-                        break;
-                    default:
-                        cout << "Input must between 1-5." << endl;
-                        cin.clear();
-                        cin.ignore(1000, '\n');
+        
+                if (choice == 1 || choice == 2) {
+                    SaveLoad::loadGame(choice);
+                    Shop::setupShopItems();
                 }
-
+        
+                // (for debug)
+                // for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
+                //     ItemsConfig& info = it->second;
+                //     cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
+                //     for (auto eff : info.getEffectName()) {
+                //         cout << eff << ", ";
+                //     }
+                //     cout << endl;
+                // }
+                // for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
+                //     ShopConfig& info = it->second;
+                //     cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
+                // }
+        
+                if (choice == 1) {
+                    Shop::setupShopItems();
+                    home(); // go to Home
+                    return;
+                }
+        
+                if (choice == 2) {
+                    bool valid = false;
+                    while (!valid) {
+                        cout << "Choose your character: " << endl;
+                        cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
+                        cout << "Your choice (number): ";
+                        cin >> choice; cout << endl;
+                        cout << "Enter your name: ";
+                        string name;
+                        cin >> name;
+                        switch (choice) {
+                            case 1:
+                                player = make_shared<Fighter>(name);
+                                valid = true;
+                                break;
+                            case 2:
+                                player = make_shared<Mage>(name);
+                                valid = true;
+                                break;
+                            case 3:
+                                player = make_shared<Assassin>(name);
+                                valid = true;
+                                break;
+                            case 4:
+                                player = make_shared<Necromancer>(name);
+                                valid = true;
+                                break;
+                            case 5:
+                                player = make_shared<Berserker>(name);
+                                valid = true;
+                                break;
+                            default:
+                                cout << "Input must between 1-5." << endl;
+                                cin.clear();
+                                cin.ignore(1000, '\n');
+                        }
+        
+                    }
+                    home(); // go to Home
+                    return;
+                }
+            } catch (exception& e) {
+                cout << e.what() << endl;
             }
-            home(); // go to Home
-            return;
-        }
+
         cout << "Input must between 1-2." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
-    }
-    
-
+     }
 }
 
 void Game::home() {
     int choice;
     while (true) {
-        cout << "MENU: " << endl;
-        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Exit" << endl;
+        cout << MenuHeader;
+        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7.Cheat\n 8.Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
         switch (choice) {
             case 1:
-                // print profile/character info, equipped items
+                // Profile
+                Styling::delay(1);
+                Styling::ProfileHeader();
+                player->showProfile();
                 break;
             case 2:
-                // backpack
+                // Backpack
+                Styling::delay(1);
+                Styling::BackpackHeader();
                 player->getInventory().printBackpack();
+                player->getInventory().menuEquipment();
                 break;
             case 3:
                 // print skill tree and is mau learn? + opsi mau learn apa?
+                Styling::delay(1);
+                Styling::SkillTreeHeader();
                 break;
             case 4: 
-                // go to shop, leaving Game::home()
+                // Shop
+                Styling::delay(1);
+                Styling::ShopHeader();
                 Shop::openShopMenu();
                 break;
             case 5: 
-                // enter dungeon, leaving Game::home()
+                // Train in Dungeon
+                Styling::delay(1);
+                Styling::dungeonHeader();
+                Game::startDungeon();
                 break;
             case 6:
+                QuestManager::showAllQuest();
+                break;
+            case 7: {
+                cout << "Masukkan kode cheat: ";
+                string kodeCheat;
+                cin >> kodeCheat;
+                shared_ptr<Character> player = getPlayer();
+                switch (getCheatCodeFromString(kodeCheat)) {
+                    case CheatCode::FINISHDUNGEON:{
+                        string rank;
+                        cout << "What dungeon rank do you want to go to? ";
+                        cin >> rank;
+                        Dungeon d(rank);
+                        Cheat::finishDungeon(player, &d, QuestManager::getUncompletedDungeonQuests());
+                        break;
+                    }
+                    case CheatCode::FINISHQUEST:{
+                        QuestManager::showAllQuest();
+                        cout << "What quest do you want to finish? (Write the QuestId) ";
+                        int id;
+                        cin >> id;
+                        Quest quest = QuestManager::getQuestById(id);
+                        Cheat::finishQuest(player, quest);
+                        break;
+                    }
+                    case CheatCode::HESOYAM:
+                        Cheat::hesoyam(player);
+                        break;
+                    case CheatCode::ADDHP:{
+                        cout << "How much HP do you want to add? ";
+                        int hp;
+                        cin >> hp;
+                        if (hp < 0) {
+                            cout << "Input must be positive." << endl;
+                            break;
+                        }
+                        Cheat::addHP(hp, player);
+                        break;
+                    }
+                    case CheatCode::ADDGOLD:{
+                        cout << "How much gold do you want to add? ";
+                        int gold;
+                        cin >> gold;
+                        if (gold < 0) {
+                            cout << "Input must be positive." << endl;
+                            break;
+                        }
+                        Cheat::addGold(gold, player);
+                        break;
+                    }
+                    case CheatCode::RESETEFFECTS:
+                        Cheat::resetEffects(player);
+                        break;
+                    case CheatCode::GODMODE:
+                        Cheat::godMode(player);
+                        break;
+                    case CheatCode::LEVELUP:{
+                        cout << "how much level do you want to add? ";
+                        int level;
+                        cin >> level;
+                        if (level < 0) {
+                            cout << "Input must be positive." << endl;
+                            break;
+                        }
+                        Cheat::levelUp(level, player);
+                        break;
+                    }
+                    case CheatCode::UNLOCKSKILLPATH:
+                        Cheat::unlockSkillPath(player);
+                        break;
+                    default:
+                        cout << "Kode cheat tidak ada." << endl;
+                        break;
+                }
+                break;
+            }
+            
+            case 8:
+                Styling::delay(1);
                 end();
                 return;
             default:
@@ -210,6 +345,15 @@ void Game::home() {
                 cin.clear();
                 cin.ignore(1000, '\n');
         }
+        while (true) {
+            cout << "Type 0 to back to Menu: ";
+            int input;
+            cin >> input;
+            if (input == 0) {
+                break;
+            }
+        }
+        Styling::delay(2);
     }
 }
 
@@ -251,19 +395,26 @@ void Game::end() {
         cin >> choice;
         if (choice == 'y') {
             SaveLoad::saveGame();
-            cout << "See you later!" << endl;
-            // delete player;
-            return;
+            break;
         }
         if (choice == 'n') {
-            cout << "See you later!" << endl;
-            // delete player;
-            return;
+            break;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
     }
+    Styling::ExitHeader();
+    Styling::clearFade();
+    Styling::PicPerryExit(); 
+}
+
+void Game::cleanGame() {
+    // delete effectConfig
+    for (auto& effect : effectsConfig) {
+        delete effect.second;
+    }
+    player.reset();
 }
 
 void Game::configInit() {
@@ -382,4 +533,6 @@ void Game::configInit() {
     skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 2", "Heavy Swing"));
     skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Earth Break"]);
     skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Groundbreaker"]);
+
+    cout << "DONE INIT CONFIG\n" << endl;
 }

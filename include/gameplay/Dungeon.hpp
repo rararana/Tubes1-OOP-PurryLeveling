@@ -5,11 +5,13 @@
 #include <vector>
 #include <string>
 #include <utility>
+#include <chrono>
+#include <thread>
 #include "Chamber.hpp"
 #include "RandomGenerator.hpp"
+#include "Quest.hpp"
 
 using namespace std;
-
 
 class Dungeon {
     protected:
@@ -29,7 +31,8 @@ class Dungeon {
         bool isDoubleDungeon;
     public:
         Dungeon(string rank);
-        int getCost() const; // return bdskn rank
+        string getRank() const;
+        int getCost() const; 
         int getChamberNum() const;
         vector<Chamber> getChambers() const;
         void showStats(int chamberIdx); 
@@ -42,6 +45,7 @@ class Dungeon {
         void setTotalPenalty(int p);
         int getTotalPenalty();
         void finishDungeon();
+        void coinGacha();
 };
 
 #endif //DUNGEON_HPP

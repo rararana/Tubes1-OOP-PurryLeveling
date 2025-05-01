@@ -2,6 +2,8 @@
 #define NECROMANCER_HPP
 #include "Character.hpp"
 
+#pragma once
+
 class Necromancer : public Character {
     protected:
         int summon;
@@ -13,7 +15,7 @@ class Necromancer : public Character {
         
         // user-defined constructor
         Necromancer(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, 
-        int intelligence, int agility, float blockChance, float summonChance);  
+        int intelligence, int agility, float summonChance);  
         
         // copy constructor
         Necromancer(const Necromancer& other);

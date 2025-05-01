@@ -6,6 +6,8 @@
 #include <fstream>
 #include <iostream>
 
+#pragma once
+
 using namespace std;
 namespace fs = filesystem;
 

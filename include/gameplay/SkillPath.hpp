@@ -28,6 +28,7 @@ public:
 
     string getSkillPathName() const;
     string getBaseSkill() const;
+    queue<Skill*> getAdvancedSkills() const;
 
     int numOfSkillLeft() const;
 

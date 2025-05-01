@@ -28,6 +28,7 @@ vector<string>& ItemsConfig::getEffectName() {
 }
 
 /* Implementasi ShopConfig */
+ShopConfig::ShopConfig(): itemName("noname"), rarity(Rarity::Common), basePrice(0) {}
 ShopConfig::ShopConfig(string _itemName, Rarity _rarity, int _basePrice, int _stock)
     : itemName(_itemName), rarity(_rarity), basePrice(_basePrice), stock(_stock) {}
 string ShopConfig::getItemName() const {

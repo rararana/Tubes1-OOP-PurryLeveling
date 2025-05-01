@@ -40,9 +40,10 @@ class Item {
         string getId() const;
         int getStat() const; // get scaled stat based on rarity
         int getPrice() const; // get scaled price based on rarity
-        vector<Effect*>& getEffects() const;
+        const vector<Effect*>& getEffects() const;
         string getName() const;
         Rarity getRarity() const { return rarity; }
+        
         // Operator Overloading untuk ==
         bool operator==(const Item& other) const {
             return id == other.id; // Item dianggap sama kalau id sama
@@ -80,7 +81,7 @@ public:
     Armor(string _id);
     ~Armor();
     ItemType getType() const override;
-    void setArmorType(string& _armorType);
+    void setArmorType(const std::string _armorType);
     string getArmorType();
 };
 
