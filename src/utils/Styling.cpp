@@ -1,7 +1,7 @@
 #include "Styling.hpp"
 using namespace std;
 
-void clearFade(int delayMs = 30, int lines = 30) {
+void Styling::clearFade(int delayMs, int lines) {
     for (int i = 0; i < lines; ++i) {
         cout << "\r\033[K";
         cout << endl;
@@ -9,7 +9,7 @@ void clearFade(int delayMs = 30, int lines = 30) {
     }
 }
 
-void Home() {}
+void Styling::Home() {}
 void ShopHeader() {}
 void BackpackHeader() {}
 void SkillTreeHeader() {}
@@ -26,7 +26,7 @@ void BossHeader() {}
 void MobHeader() {}
 
 ostream& operator<<(ostream& os, void (*func)()) {
-    if (func == Home) {
+    if (func == Styling::Home) {
         os << "\033[38;5;153m";
         os << R"(
             
@@ -105,7 +105,7 @@ ostream& operator<<(ostream& os, void (*func)()) {
 
         )" << endl;
         this_thread::sleep_for(chrono::milliseconds(700));
-        clearFade(); 
+        Styling::clearFade(30,30); 
     }
     else if (func == GameOverHeader) {
         const string RED = "\033[31m";
