@@ -260,23 +260,23 @@ void Dungeon::handleAction(int action, int chamberIdx){
         if (player->getSkills().empty()) {
             std::cout << "No skills! ";
         } else {
-            std::vector<Skill> skills = player->getSkills();
+            std::vector<Skill*> skills = player->getSkills();
             string sk;
             int skillChoice; 
             int counter = 0;
             std::cout << "Select skill: " << endl;
             for (auto& skill : player->getSkills()) {
                 std::cout << counter+1 << ". ";
-                sk = skill.getSkillName();
+                sk = skill->getSkillName();
             }
             std::cin >> skillChoice;
-            if (skills[skillChoice-1].toTarget()){
+            if (skills[skillChoice-1]->toTarget()){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;
                 if (idx < (int) chambers[chamberIdx].getMobs().size()) {
                     Mob* m = chambers[chamberIdx].getMobs()[idx];
-                    player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+                    player->useSkill(*skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
                     if (m->getCurrentHealth() <= 0) {
                         std::cout <<  m->getName() << " died. ";
                         shared_ptr<Item> loot = m->dropLoot();
@@ -287,7 +287,7 @@ void Dungeon::handleAction(int action, int chamberIdx){
                     }
                 }
             } else {
-                player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[0]);
+                player->useSkill(*skills[skillChoice-1], chambers[chamberIdx].getMobs()[0]);
             }
                                                         // targetnya ga dipake  
             std::cout << "Using skill " << sk << " ";
@@ -304,8 +304,8 @@ void Dungeon::mobsTurn(int chamberIdx){
     shared_ptr<Character> player = Game::getPlayer();
     for (auto mob:chambers[chamberIdx].getMobs()){
         int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size()-1);
-        mob->useSkill(mob->getSkills()[randomSkill], player.get());
-        std::cout << mob->getName() << "used " << mob->getSkills()[randomSkill].getSkillName() << std::endl;
+        mob->useSkill(*mob->getSkills()[randomSkill], player.get());
+        std::cout << mob->getName() << "used " << (*mob->getSkills()[randomSkill]).getSkillName() << std::endl;
     }
 }
 

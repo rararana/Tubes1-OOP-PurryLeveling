@@ -5,8 +5,8 @@
 Fighter::Fighter(std::string name) : Character(name), blockChance(0.1) {
     setType("Fighter");
     addSkill(Game::getSkillsConfig()["Slash"]);
-    addSkillPath(Game::getSkillsPathConfig()["Fighter"].at(0));
-    addSkillPath(Game::getSkillsPathConfig()["Fighter"].at(1));
+    addSkillPath(&Game::getSkillsPathConfig()["Fighter"].at(0));
+    addSkillPath(&Game::getSkillsPathConfig()["Fighter"].at(1));
 }
         
 // user-defined constructor

@@ -5,8 +5,8 @@
 Assassin::Assassin(std::string name) : Character(name), criticalChance(0.1), criticalMultiplier(1.5){
     type = "Assassin";
     addSkill(Game::getSkillsConfig()["Stab"]);
-    addSkillPath(Game::getSkillsPathConfig()["Assassin"].at(0));
-    addSkillPath(Game::getSkillsPathConfig()["Assassin"].at(1));
+    addSkillPath(&Game::getSkillsPathConfig()["Assassin"].at(0));
+    addSkillPath(&Game::getSkillsPathConfig()["Assassin"].at(1));
 }
 
 // user-defined constructor

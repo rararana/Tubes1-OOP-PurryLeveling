@@ -59,6 +59,11 @@ Unit::~Unit(){
         delete effect;
     }
     activeEffects.clear();
+
+    for (SkillPath* path : skillPaths) {
+        delete path;
+    }
+    skillPaths.clear();
 }
 
 // getters
@@ -98,7 +103,7 @@ int Unit::getIntelligence() const {
 int Unit::getAgility() const {
     return stats[2];
 }
-std::vector<Skill> Unit::getSkills() const{
+std::vector<Skill*> Unit::getSkills() const{
     return skills;
 }
 std::vector<Effect*> Unit::getActiveEffects() const{
@@ -198,10 +203,10 @@ void Unit::useSkill(Skill& skill, Unit* target){
         i++;
     }
 }
-void Unit::addSkill(Skill skill){
+void Unit::addSkill(Skill* skill){
     skills.push_back(skill);
 }
-void Unit::removeSkill(Skill& skill){
+void Unit::removeSkill(Skill* skill){
     auto it = find(skills.begin(), skills.end(), skill);
     if (it == skills.end()) {
         throw SkillNotFound();
@@ -209,7 +214,7 @@ void Unit::removeSkill(Skill& skill){
     skills.erase(it);
 }
 
-void Unit::addSkillPath(SkillPath skillPath){
+void Unit::addSkillPath(SkillPath* skillPath){
     skillPaths.push_back(skillPath);
 }
 
@@ -246,9 +251,9 @@ void Unit::reset(){
 }
 
 const SkillPath& Unit::getSkillPaths(int idx) const {
-    return skillPaths[idx];
+    return *skillPaths[idx];
 }
 
-std::vector<SkillPath> Unit::getSkillTree() const{
+std::vector<SkillPath*> Unit::getSkillTree() const{
     return skillPaths;
 }

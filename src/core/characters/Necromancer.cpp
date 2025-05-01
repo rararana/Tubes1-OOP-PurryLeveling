@@ -6,8 +6,8 @@
 Necromancer::Necromancer(std::string name) : Character(name), summon(0), summonChance(0.1) {
     type = "Necromancer";
     addSkill(Game::getSkillsConfig()["Profane Touch"]);
-    addSkillPath(Game::getSkillsPathConfig()["Necromancer"].at(0));
-    addSkillPath(Game::getSkillsPathConfig()["Necromancer"].at(1));
+    addSkillPath(&Game::getSkillsPathConfig()["Necromancer"].at(0));
+    addSkillPath(&Game::getSkillsPathConfig()["Necromancer"].at(1));
 }
 
 // user-defined constructor

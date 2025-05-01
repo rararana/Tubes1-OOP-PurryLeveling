@@ -5,8 +5,8 @@
 Mage::Mage(std::string name) : Character(name), extraMana(3), magicDamage(0) {
     type = "Mage";
     addSkill(Game::getSkillsConfig()["Fireball"]);
-    addSkillPath(Game::getSkillsPathConfig()["Mage"].at(0));
-    addSkillPath(Game::getSkillsPathConfig()["Mage"].at(1));
+    addSkillPath(&Game::getSkillsPathConfig()["Mage"].at(0));
+    addSkillPath(&Game::getSkillsPathConfig()["Mage"].at(1));
 }
 
 // user-defined constructor

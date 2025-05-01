@@ -76,18 +76,38 @@ void Cheat::levelUp(int amount, std::shared_ptr<Character> player){
 }
 
 void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
-    std::vector<SkillPath> st = player->getSkillTree();
-    std::vector<Skill> sk = player->getSkills();
-    for(int i=0; i<(int)st.size(); i++){
-        while(!st[i].getAdvancedSkills().empty()){
-            player->addSkill(Game::getSkillsConfig()[st[i].learn().getSkillName()]);
-            st[i].learn();
+    std::vector<SkillPath*> st = player->getSkillTree();
+    std::vector<Skill*> sk = player->getSkills();
+    for(int i = 0; i < (int)st.size(); i++) {
+        while(!st[i]->getAdvancedSkills().empty()) {
+            player->addSkill(Game::getSkillsConfig()[st[i]->learn()->getSkillName()]);
+            st[i]->learn();
         }
-        std::string baseSkillName = st[i].getBaseSkill(); 
-        auto it = std::find_if(sk.begin(), sk.end(), [&](const Skill& s) {
-            return s.getSkillName() == baseSkillName;
+        std::string baseSkillName = st[i]->getBaseSkill(); 
+        auto it = std::find_if(sk.begin(), sk.end(), [&](Skill* s) {
+            return s->getSkillName() == baseSkillName;
         });
-                sk.erase(it);
+        if (it != sk.end()) {
+            sk.erase(it);
+        }
     }
     std::cout << "All skills in skill path is successfully unlocked!" << endl;
 }
+
+
+// void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
+//     std::vector<SkillPath*> st = player->getSkillTree();
+//     std::vector<Skill*> sk = player->getSkills();
+//     for(int i=0; i<(int)st.size(); i++){
+//         while(!st[i]->getAdvancedSkills().empty()){
+//             player->addSkill(Game::getSkillsConfig()[st[i]->learn()->getSkillName()]);
+//             st[i]->learn();
+//         }
+//         std::string baseSkillName = st[i]->getBaseSkill(); 
+//         auto it = std::find_if(sk.begin(), sk.end(), [&](const Skill& s) {
+//             return s.getSkillName() == baseSkillName;
+//         });
+//                 sk.erase(it);
+//     }
+//     std::cout << "All skills in skill path is successfully unlocked!" << endl;
+// }

@@ -42,9 +42,9 @@ int Mob::getHealValue() const {
 void Mob::attack(Unit& target) {
     // mob only has 2 skill that need to be checked
     if (RandomGenerator::roll(skillChance[0])) { // skill heal
-        useSkill(skills[0], &target);
+        useSkill(*skills[0], &target);
     } else if (RandomGenerator::roll(skillChance[1])) { // skill bawaan mob
-        useSkill(skills[1], &target);
+        useSkill(*skills[1], &target);
     } else {
         target.takeDamage(attackDamage);
     }

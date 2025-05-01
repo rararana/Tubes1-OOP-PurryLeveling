@@ -30,10 +30,10 @@ class Unit {
         int manaRegen;
         int attackDamage;
         bool isStunned;
-        std::vector<Skill> skills;
+        std::vector<Skill*> skills;
         std::vector<Effect*> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
-        std::vector<SkillPath>skillPaths;
+        std::vector<SkillPath*>skillPaths;
         bool isGod = false;
 
     public:
@@ -67,8 +67,8 @@ class Unit {
         int getAgility() const;
         bool getStunned() const;
         const SkillPath& getSkillPaths(int idx) const;
-        std::vector<Skill> getSkills() const;
-        std::vector<SkillPath> getSkillTree() const;
+        std::vector<Skill*> getSkills() const;
+        std::vector<SkillPath*> getSkillTree() const;
         std::vector<Effect*> getActiveEffects() const;
         bool getIsGod() const;
 
@@ -94,9 +94,9 @@ class Unit {
         virtual void heal(int amount);
         virtual void restoreMana(int amount);
         virtual void useSkill(Skill& skill, Unit* target);
-        void addSkill(Skill skill);
-        void removeSkill(Skill& skill);
-        void addSkillPath(SkillPath skillPath);
+        void addSkill(Skill* skill);
+        void removeSkill(Skill* skill);
+        void addSkillPath(SkillPath* skillPath);
         void addEffect(Effect* effect);
         void removeEffect(Effect& effect, Unit* target = nullptr);
         virtual void reset();

@@ -26,7 +26,7 @@ class Game {
 
     private:
         // Game
-        static map<string, Skill> skillsConfig; // key = name
+        static map<string, Skill*> skillsConfig; // key = name
         static map<string, ItemsConfig> itemsConfig; // key = id, value = props
         static map<string, ShopConfig> shopConfig; // key = itemName
         static map<string, pair<string, float>> mobLoot; // <mobName, <item id, chanceLoot>>
@@ -40,12 +40,13 @@ class Game {
         static shared_ptr<Character> player;
 
     public:
+        ~Game();
         static void init();
         static void home();
         static void end();
         static void startDungeon();
         static shared_ptr<Character> getPlayer();
-        static map<string, Skill> &getSkillsConfig();
+        static map<string, Skill*> &getSkillsConfig();
         static map<string, ItemsConfig> &getItemsConfig();
         static map<string, ShopConfig>  getShopConfig();
         static map<string, pair<string, float>> &getMobLoot();
