@@ -68,7 +68,7 @@ void Character::attack(Unit& target) {
 
 void Character::addExp(int exp){
     this->exp += exp;
-    if (this->exp >= 100) { // assuming 100 exp to level up
+    while (this->exp >= 100) { // 100 exp to level up
         this->exp -= 100;
         levelUp();
     }
@@ -84,13 +84,12 @@ void Character::levelUp(){
     setAgility(getAgility() + 3);
     setStrength(getStrength() + 3);
     setIntelligence(getIntelligence() + 3); 
-    level++;
     std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
 void Character::buyItem(Item& item){ 
     if (gold >= item.getPrice()) {
         inventory.addItem(Factory::createItem(item.getId()), 1); // INI AKU UBAH TAPI GATAU YA BENER APA SALAH SOALNYA GAPAHAM BGT
-        gold -= item.getPrice(); // ini kenapa -= 100
+        gold -= item.getPrice(); 
     } else {
         throw NotEnoughGold();
     }

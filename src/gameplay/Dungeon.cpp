@@ -327,8 +327,6 @@ void Dungeon::finishDungeon(){
             std::cout << "You got " << getTotalReward().first << " exp and"; 
         }
         player->addGold(getTotalReward().second);
-        std::cout << getTotalReward().second << " gold" << std::endl;
-        std::cout << "Current exp: " << player->getExp() << std::endl;
         std::cout << "You can now gacha for coins." << endl;
         std::cout << "Win big or go home!" << endl;
         std::cout << "Will you win the GRAND PRIZE 300 coins?" << endl;
@@ -346,6 +344,7 @@ void Dungeon::finishDungeon(){
         std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
         std::cout << "Current gold: " << player->getGold() << " gold" << endl;
         player->addGold((-1) * getTotalPenalty());
+
     }
 }
 
@@ -364,10 +363,9 @@ void Dungeon::coinGacha() {
     const int numBoxes = 5;
     int finalPos = rand() % numBoxes;
     int totalFrames = 15 + finalPos; 
-    int pos;
 
     for (int frame = 0; frame <= totalFrames; ++frame) {
-        pos = frame % numBoxes;
+        int pos = frame % numBoxes;
 
         system("clear"); 
         std::cout << "[   ] [   ] [   ] [   ] [   ]\n";
@@ -381,7 +379,7 @@ void Dungeon::coinGacha() {
         std::this_thread::sleep_for(std::chrono::milliseconds(100 + frame * 10));
     }
 
-    // hasil akhir
+    // final display
     system("clear");
     std::cout << "[   ] [   ] [   ] [   ] [   ]\n";
     for (int i = 0; i < numBoxes; ++i) {
