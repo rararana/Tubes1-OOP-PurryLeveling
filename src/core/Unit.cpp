@@ -101,6 +101,12 @@ int Unit::getAgility() const {
 std::vector<Skill> Unit::getSkills() const{
     return skills;
 }
+std::vector<Effect*> Unit::getActiveEffects() const{
+    return activeEffects;
+}
+bool Unit::getIsGod() const{
+    return isGod;
+}
 
 // setters
 void Unit::setName(std::string name){
@@ -142,13 +148,18 @@ void Unit::setAgility(int agility){
 void Unit::setStunned(bool isStunned){
     this->isStunned = isStunned;
 }
+void Unit::setIsGod(bool isGod){
+    this->isGod = isGod;
+}
 
 // other methods
 void Unit::takeDamage(int damage){
-    currentHealth -= damage;
-    if (currentHealth < 0) {
-        currentHealth = 0;
-    }
+    if(!this->isGod){
+        currentHealth -= damage;
+        if (currentHealth < 0) {
+            currentHealth = 0;
+        }
+    }else cout << "No harm can touch you. You are the embodiment of power." << endl;
 }
 void Unit::heal(int amount){
     currentHealth += amount;
@@ -173,11 +184,15 @@ void Unit::useSkill(Skill& skill, Unit* target){
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance(i))) {
             if(!eff->getTarget()){ // targetnya lawan
-                target->addEffect(eff); 
-                eff->apply(target);
+                if(!target->getIsGod()){
+                    target->addEffect(eff); 
+                    eff->apply(target);
+                }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
-                addEffect(eff); 
-                eff->apply(this, target);
+                if(!target->getIsGod()){
+                    target->addEffect(eff); 
+                    eff->apply(this, target);
+                }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
         }
         i++;
@@ -232,4 +247,8 @@ void Unit::reset(){
 
 const SkillPath& Unit::getSkillPaths(int idx) const {
     return skillPaths[idx];
+}
+
+std::vector<SkillPath> Unit::getSkillTree() const{
+    return skillPaths;
 }

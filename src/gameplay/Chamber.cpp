@@ -69,6 +69,10 @@ void Chamber::setCleared() {
     }
 }
 
+void Chamber::setClearedCheat(bool cleared){
+    this->cleared = cleared;
+}
+
 bool Chamber::getCleared() const{
     return cleared;
 }

@@ -12,6 +12,10 @@
     //     int targetCount;
     //     bool completed;
 
+std::vector<Quest> QuestManager::dungeon_quests;
+std::vector<Quest> QuestManager::mob_quests;
+std::vector<Quest> QuestManager::gold_quests;
+
 
 Quest::Quest(int id, std::string description, char type,
     std::string objective, int objectiveCount, int targetCount, std::pair<int,int> reward, bool completed){

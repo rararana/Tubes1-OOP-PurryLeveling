@@ -54,4 +54,4 @@ class QuestManager {
         static void checkComplete();
 };
 
-#endif QUEST_HPP
+#endif 

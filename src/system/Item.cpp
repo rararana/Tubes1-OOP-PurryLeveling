@@ -43,7 +43,7 @@ Item::Item(string _id) : id(_id) {
             effects.push_back(effect);
         }
     
-        auto& shopMap = Game::getShopConfig();
+        auto shopMap = Game::getShopConfig();
         auto shopIt = shopMap.find(info.getName());
         if (shopIt != shopMap.end()) {
             basePrice = shopIt->second.getBasePrice();

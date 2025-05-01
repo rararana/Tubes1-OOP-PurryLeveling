@@ -8,8 +8,6 @@
 #include <queue>
 using namespace std;
 
-#pragma once
-
 class SkillPath {
 private:
     const string skillPathName;
@@ -30,6 +28,7 @@ public:
 
     string getSkillPathName() const;
     string getBaseSkill() const;
+    queue<Skill*> getAdvancedSkills() const;
 
     int numOfSkillLeft() const;
 
