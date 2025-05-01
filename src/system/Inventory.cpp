@@ -159,45 +159,49 @@ void Inventory::useEquipmentOption() {
     cout << endl;
 
     while (true) {
-        int inputType, itemNo;
+        try{
+            int inputType, itemNo;
 
-        cout << "Choose part to equip:\n 1. Armor Head\n 2. Armor Body\n 3. Armor Foot\n 4. Weapon\n 5. Pendant\n 6.Back" << endl;
-        cout << "Your choice (number): ";
-        cin >> inputType;
-        cout << endl;
+            cout << "Choose part to equip:\n 1. Armor Head\n 2. Armor Body\n 3. Armor Foot\n 4. Weapon\n 5. Pendant\n 6. Back" << endl;
+            cout << "Your choice (number): ";
+            cin >> inputType;
+            cout << endl;
 
-        cout << "Choose item (number): ";
-        cin >> itemNo;
-        cout << endl;
+            cout << "Choose item (number): ";
+            cin >> itemNo;
+            cout << endl;
 
-        int row = itemNo / 4;  // row
-        int col = itemNo % 4;  // column
+            int row = itemNo / 4;  // row
+            int col = itemNo % 4;  // column
 
-        if (itemNo > slotFilled()) {
-            throw ItemNumOutOfBound();
+            if (itemNo > slotFilled()) {
+                throw ItemNumOutOfBound();
+            }
+                
+            switch (inputType) {
+                case 1:
+                    handleEquip("Armor Head", ItemType::Armor, getItemFromBackpack(row,col));
+                    break;
+                case 2:
+                    handleEquip("Armor Body", ItemType::Armor, getItemFromBackpack(row,col));
+                    break;
+                case 3:
+                    handleEquip("Armor Foot", ItemType::Armor, getItemFromBackpack(row,col));
+                    break;
+                case 4:
+                    handleEquip("Weapon", ItemType::Weapon, getItemFromBackpack(row,col));
+                    break;
+                case 5:
+                    handleEquip("Pendant", ItemType::Pendant, getItemFromBackpack(row,col));
+                    break;
+                case 6:
+                    return;
+                default:
+                    cout << "Input must be between 1 - 6" << endl;
+            } 
+        }catch (const exception& e) {
+            cerr << "Error inventory: " << e.what() << endl;
         }
-            
-        switch (inputType) {
-            case 1:
-                handleEquip("Armor Head", ItemType::Armor, getItemFromBackpack(row,col));
-                break;
-            case 2:
-                handleEquip("Armor Body", ItemType::Armor, getItemFromBackpack(row,col));
-                break;
-            case 3:
-                handleEquip("Armor Foot", ItemType::Armor, getItemFromBackpack(row,col));
-                break;
-            case 4:
-                handleEquip("Weapon", ItemType::Weapon, getItemFromBackpack(row,col));
-                break;
-            case 5:
-                handleEquip("Pendant", ItemType::Pendant, getItemFromBackpack(row,col));
-                break;
-            case 6:
-                return;
-            default:
-                cout << "Input must be between 1 - 6" << endl;
-        } 
     }
 }
 
