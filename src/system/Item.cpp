@@ -43,7 +43,7 @@ Item::Item(string _id) : id(_id) {
             effects.push_back(effect);
         }
     
-        auto& shopMap = Game::getShopConfig();
+        auto shopMap = Game::getShopConfig();
         auto shopIt = shopMap.find(info.getName());
         if (shopIt != shopMap.end()) {
             basePrice = shopIt->second.getBasePrice();
@@ -57,6 +57,10 @@ Item::~Item(){
     for (Effect* e : effects) {
         delete e;
     }
+}
+
+vector<Effect*> Item::getEffects() const {
+    return effects;
 }
 
 int Item::getStat() const {
@@ -93,11 +97,6 @@ bool Item::toTarget(){
     }
     return false;
 }
-
-vector<Effect*> Item::getEffects() const {
-    return effects;
-}
-
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}

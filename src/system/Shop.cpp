@@ -58,7 +58,6 @@ void Shop::openShopMenu() {
 
                 vector<string> itemNamesOfType;
                 for (const auto& [itemName, shopItem] : shopMap) {
-                    cout << "Cek: "<< itemName << endl;
                     string id = Item::getId(itemName);
                     auto it = itemMap.find(id);
                     if (it != itemMap.end() && it->second.getType() == selectedType) {

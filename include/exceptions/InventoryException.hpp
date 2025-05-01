@@ -22,4 +22,10 @@ class InvalidInventorySlot : public exception {
     }
 };
 
+class ItemNumOutOfBound : public exception {
+    const char* what() const noexcept override {
+        return "Item Number Out Of Bound.";
+    }
+};
+
 #endif  // !INVENTORY_EXCEPTION_HPP

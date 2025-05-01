@@ -5,6 +5,7 @@
 #include "Item.hpp"
 #include "Inventory.hpp"
 #include "Shop.hpp"
+#include "Styling.hpp"
 #include <sstream>
 
 using namespace std;
@@ -78,6 +79,8 @@ void SaveLoad::loadGame(int type) {
         }
 
         cout << "Load success!" << endl;
+
+        Styling::delay(3);
 
     } catch (const FailedOpenFile& e) {
         cout << e.what() << e.getFileName() << endl;
@@ -272,14 +275,22 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
                 if (equipment.first == "ARMOR_HEAD") {
                     shared_ptr<Armor> weapon = dynamic_pointer_cast<Armor>(equip);
                     weapon->setArmorType("Head");
+                    Game::player->getInventory().setArmorHead(weapon);
                 } else  if (equipment.first == "ARMOR_BODY") {
                     shared_ptr<Armor> weapon = dynamic_pointer_cast<Armor>(equip);
                     weapon->setArmorType("Body");
+                    Game::player->getInventory().setArmorBody(weapon);
                 } else  if (equipment.first == "ARMOR_FOOT") {
                     shared_ptr<Armor> weapon = dynamic_pointer_cast<Armor>(equip);
                     weapon->setArmorType("Foot");
+                    Game::player->getInventory().setArmorFoot(weapon);
+                } else if (equipment.first == "WEAPON") {
+                    shared_ptr<Weapon> weapon = dynamic_pointer_cast<Weapon>(equip);
+                    Game::player->getInventory().setWeapon(weapon);
+                } else if (equipment.first == "PENDANT") {
+                    shared_ptr<Pendant> weapon = dynamic_pointer_cast<Pendant>(equip);
+                    Game::player->getInventory().setPendant(weapon);
                 }
-                
                 Game::player->addEquipment(equip, 0);
             }
         }
@@ -295,6 +306,10 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
 
 void SaveLoad::saveGame() {
     try {
+        string folder;
+        cout << "Input your folder name (folder name only): ";
+        cin >> folder;
+        string folderPath = "./data/" + folder;
         // validate folder path
         if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
             std::cerr << "Folder path is invalid." << std::endl;
@@ -324,9 +339,9 @@ void SaveLoad::saveItemsConfig(const string& filePath) {
         for (auto& item : items) {
             file << item.second.getId() << " " << item.second.getName() << " " <<
             convertItemTypetoString(item.second.getType()) << " " <<
-            convertRaritytoString(item.second.getRarity()) << item.second.getBaseStat() << " ";
+            convertRaritytoString(item.second.getRarity()) << " " << item.second.getBaseStat() << " ";
             for (auto& effect : item.second.getEffectName()) {
-                file << effect;
+                file << effect << " ";
             }
             count++;
             if (count != size) file << "\n";
@@ -341,7 +356,7 @@ void SaveLoad::saveShopConfig(const string& filePath) {
     //#<Item Name> <Item Rarity> <Base Price> <Stock>
     ofstream file(filePath);
     if (file.is_open()) {
-        auto& items = Game::getShopConfig();
+        auto items = Game::getShopConfig();
         string name;
         int count = 0;
         int size = items.size();
@@ -435,20 +450,24 @@ void SaveLoad::saveEquipmentConfig(const string& filePath) {
         shared_ptr<Character> player = Game::getPlayer();
         file << "WEAPON";
         if (player->getInventory().getInfoEquipped()[0].first) {
-            file << " " <<  player->getInventory().getInfoEquipped()[0].second << "\n";
+            file << " " <<  player->getInventory().getInfoEquipped()[0].second;
         }
+        file << "\n";
         file << "ARMOR_HEAD";
         if (player->getInventory().getInfoEquipped()[1].first) {
-            file << " " <<  player->getInventory().getInfoEquipped()[1].second << "\n";
+            file << " " <<  player->getInventory().getInfoEquipped()[1].second;
         }
+        file << "\n";
         file << "ARMOR_BODY";
         if (player->getInventory().getInfoEquipped()[2].first) {
-            file << " " <<  player->getInventory().getInfoEquipped()[2].second << "\n";
+            file << " " <<  player->getInventory().getInfoEquipped()[2].second;
         }
+        file << "\n";
         file << "ARMOR_FOOT";
         if (player->getInventory().getInfoEquipped()[3].first) {
-            file << " " <<  player->getInventory().getInfoEquipped()[3].second << "\n";
+            file << " " <<  player->getInventory().getInfoEquipped()[3].second;
         }
+        file << "\n";
         file << "PENDANT";
         if (player->getInventory().getInfoEquipped()[4].first) {
             file << " " <<  player->getInventory().getInfoEquipped()[4].second;

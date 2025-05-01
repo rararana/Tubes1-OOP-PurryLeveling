@@ -165,12 +165,23 @@ Inventory& Character::getInventory() {
 
 void Character::showProfile(){
     cout << "===================[    Profile    ]====================" << endl;
-    cout << "Name          :  " << getName() << endl;
-    cout << "Level         :  " << getLevel() << endl;
-    cout << "Type          :  " << getType() << endl;
-    cout << "Exp           :  " << getExp() << endl;
-    cout << "Mastery       :  " << getMastery() << endl;
-    cout << "Gold          :  " << getGold() << endl;
+    cout << "Name          :  " << name << endl;
+    cout << "Level         :  " << level << endl;
+    cout << "Type          :  " << type << endl;
+    cout << "Exp           :  " << exp << endl;
+    cout << "Mastery       :  " << mastery << endl;
+    cout << "Gold          :  " << gold << endl;
+    cout << "Skills        :  ";
+    int cnt = 0;
+    for (Skill skill : skills) {
+        cout << skill.getSkillName();
+        cnt++;
+        if (cnt < skills.size()) {
+            cout << ", ";
+        } else {
+            cout << endl;
+        }
+    }
     inventory.printEquipped();
 
     cout << "Note: use and remove equipment through Backpack menu." << endl;

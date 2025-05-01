@@ -23,7 +23,11 @@ damage(other.damage), manaCost(other.manaCost), effectChance(other.effectChance)
 }
 
 //Destructor
-Skill::~Skill(){}
+Skill::~Skill(){
+    for (auto& effect : effects) {
+        delete effect;  // Delete each Effect object in the vector
+    }
+}
 
 //Assignment operator
 Skill& Skill::operator=(const Skill& other){
