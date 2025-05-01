@@ -86,7 +86,7 @@ void QuestManager::addQuest(const Quest& quest){
     }
 }
 
-std::vector<Quest> QuestManager::getAllQuests() const{
+std::vector<Quest> QuestManager::getAllQuests() {
     std::vector<Quest> quests;
     quests.insert(quests.end(), dungeon_quests.begin(), dungeon_quests.end());
     quests.insert(quests.end(), mob_quests.begin(), mob_quests.end());
@@ -94,7 +94,7 @@ std::vector<Quest> QuestManager::getAllQuests() const{
     return quests;
 }
 
-std::vector<Quest> QuestManager::getCompletedDungeonQuests() const{
+std::vector<Quest> QuestManager::getCompletedDungeonQuests() {
     std::vector<Quest> quests;
     for (const auto& quest : dungeon_quests) {
         if (quest.isCompleted()) {
@@ -103,7 +103,7 @@ std::vector<Quest> QuestManager::getCompletedDungeonQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getCompletedMobQuests() const{
+std::vector<Quest> QuestManager::getCompletedMobQuests() {
     std::vector<Quest> quests;
     for (const auto& quest : mob_quests) {
         if (quest.isCompleted()) {
@@ -112,7 +112,7 @@ std::vector<Quest> QuestManager::getCompletedMobQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getCompletedItemQuests() const{
+std::vector<Quest> QuestManager::getCompletedItemQuests() {
     std::vector<Quest> quests;
     for (const auto& quest : gold_quests) {
         if (quest.isCompleted()) {
@@ -121,7 +121,7 @@ std::vector<Quest> QuestManager::getCompletedItemQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getUncompletedDungeonQuests() const{
+std::vector<Quest> QuestManager::getUncompletedDungeonQuests() {
     std::vector<Quest> quests;
     for (const auto& quest : dungeon_quests) {
         if (!quest.isCompleted()) {
@@ -130,7 +130,7 @@ std::vector<Quest> QuestManager::getUncompletedDungeonQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getUncompletedMobQuests() const{
+std::vector<Quest> QuestManager::getUncompletedMobQuests() {
     std::vector<Quest> quests;
     for (const auto& quest : mob_quests) {
         if (!quest.isCompleted()) {
@@ -139,7 +139,7 @@ std::vector<Quest> QuestManager::getUncompletedMobQuests() const{
     }
     return quests;
 }
-std::vector<Quest> QuestManager::getUncompletedItemQuests() const{
+std::vector<Quest> QuestManager::getUncompletedItemQuests() {
     std::vector<Quest> quests;
     for (const auto& quest : gold_quests) {
         if (!quest.isCompleted()) {

@@ -36,19 +36,19 @@ class Quest {
 
 class QuestManager {
     private:
-        std::vector<Quest> dungeon_quests;
-        std::vector<Quest> mob_quests;
-        std::vector<Quest> gold_quests;
+        static std::vector<Quest> dungeon_quests;
+        static std::vector<Quest> mob_quests;
+        static std::vector<Quest> gold_quests;
 
     public:
         void addQuest(const Quest& quest);
-        std::vector<Quest> getAllQuests() const;
-        std::vector<Quest> getCompletedDungeonQuests() const;
-        std::vector<Quest> getCompletedMobQuests() const;
-        std::vector<Quest> getCompletedItemQuests() const;
-        std::vector<Quest> getUncompletedDungeonQuests() const;
-        std::vector<Quest> getUncompletedMobQuests() const;
-        std::vector<Quest> getUncompletedItemQuests() const;
+        static std::vector<Quest> getAllQuests();
+        static std::vector<Quest> getCompletedDungeonQuests();
+        static std::vector<Quest> getCompletedMobQuests();
+        static std::vector<Quest> getCompletedItemQuests();
+        static std::vector<Quest> getUncompletedDungeonQuests();
+        static std::vector<Quest> getUncompletedMobQuests();
+        static std::vector<Quest> getUncompletedItemQuests();
         void showAllQuest() const;
         static void notifyEvent(const char eventType, std::string objective);
         static void checkComplete();
