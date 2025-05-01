@@ -224,7 +224,7 @@ void Game::home() {
     int choice;
     while (true) {
         //cout << Styling::MenuHeader;
-        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7.Cheat\n 8.Exit" << endl;
+        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7. Cheat\n 8. Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
         switch (choice) {
