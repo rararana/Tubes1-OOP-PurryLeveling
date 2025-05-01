@@ -1,8 +1,6 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
 
-#pragma once
-
 #include <iostream>
 #include <string>
 #include <vector>
@@ -20,7 +18,6 @@
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
 
-
 class Unit {
     protected:
         std::string name;
@@ -37,6 +34,7 @@ class Unit {
         std::vector<Effect*> activeEffects;
         int stats[3]; // 0: strength, 1: intelligence, 2: agility
         std::vector<SkillPath>skillPaths;
+        bool isGod = false;
 
     public:
         // default constructor
@@ -70,6 +68,9 @@ class Unit {
         bool getStunned() const;
         const SkillPath& getSkillPaths(int idx) const;
         std::vector<Skill> getSkills() const;
+        std::vector<SkillPath> getSkillTree() const;
+        std::vector<Effect*> getActiveEffects() const;
+        bool getIsGod() const;
 
         // setters
         void setName(std::string name);
@@ -85,6 +86,7 @@ class Unit {
         void setIntelligence(int intelligence);
         void setAgility(int agility);
         void setStunned(bool isStunned);
+        void setIsGod(bool isGod);
 
         // other methods
         virtual void attack(Unit& target) = 0;

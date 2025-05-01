@@ -48,6 +48,31 @@
 
 using namespace std;
 
+enum class CheatCode {
+    FINISHDUNGEON,
+    FINISHQUEST,
+    HESOYAM,
+    ADDHP,
+    ADDGOLD,
+    RESETEFFECTS,
+    GODMODE,
+    LEVELUP,
+    UNLOCKSKILLPATH,
+};
+
+CheatCode getCheatCodeFromString(const std::string& code) {
+    if (code == "FINISHDUNGEON") return CheatCode::FINISHDUNGEON;
+    if (code == "FINISHQUEST") return CheatCode::FINISHQUEST;
+    if (code == "HESOYAM") return CheatCode::HESOYAM;
+    if (code == "ADDHP") return CheatCode::ADDHP;
+    if (code == "ADDGOLD") return CheatCode::ADDGOLD;
+    if (code == "RESETEFFECTS") return CheatCode::RESETEFFECTS;
+    if (code == "GODMODE") return CheatCode::GODMODE;
+    if (code == "LEVELUP") return CheatCode::LEVELUP;
+    if (code == "UNLOCKSKILLPATH") return CheatCode::UNLOCKSKILLPATH;
+    return static_cast<CheatCode>(-1); // invalid
+}
+
 map<string, Skill> Game::skillsConfig; // key = name
 map<string, Effect*> Game::effectsConfig; // key = name
 map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
@@ -56,9 +81,10 @@ map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
 vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem, totStack>
 map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
+QuestManager Game::questManager;
 
 shared_ptr<Character> Game::player;
-Character* player = nullptr;
+shared_ptr<Character> player = nullptr;
 
 map<string, Skill> &Game::getSkillsConfig() {
     return skillsConfig;
@@ -96,6 +122,10 @@ map<string, string>& Game::getEquipmentConfig() {
 
 vector<tuple<int, int, string, int>>& Game::getBackpackConfig() {
     return backpackConfig;
+}
+
+QuestManager& Game::getQuestManager() {
+    return questManager;
 }
 
 void Game::init() {
@@ -194,7 +224,8 @@ void Game::home() {
     int choice;
     while (true) {
         Styling::MenuHeader();
-        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Exit" << endl;
+        cout << "Menu: " << endl;
+        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7.Cheat\n 8.Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
         switch (choice) {
@@ -229,6 +260,82 @@ void Game::home() {
                 Game::startDungeon();
                 break;
             case 6:
+                QuestManager::showAllQuest();
+            case 7: {
+                cout << "Masukkan kode cheat: ";
+                string kodeCheat;
+                cin >> kodeCheat;
+                shared_ptr<Character> player = getPlayer();
+                switch (getCheatCodeFromString(kodeCheat)) {
+                    case CheatCode::FINISHDUNGEON:{
+                        string rank;
+                        cout << "What dungeon rank do you want to go to? ";
+                        cin >> rank;
+                        Cheat::finishDungeon(player, &(Dungeon(rank)), QuestManager::getUncompletedDungeonQuests());
+                        break;
+                    }
+                    case CheatCode::FINISHQUEST:{
+                        QuestManager::showAllQuest();
+                        cout << "What quest do you want to finish? (Write the QuestId) ";
+                        int id;
+                        cin >> id;
+                        Quest quest = QuestManager::getQuestById(id);
+                        Cheat::finishQuest(player, quest);
+                        break;
+                    }
+                    case CheatCode::HESOYAM:
+                        Cheat::hesoyam(player);
+                        break;
+                    case CheatCode::ADDHP:{
+                        cout << "How much HP do you want to add? ";
+                        int hp;
+                        cin >> hp;
+                        if (hp < 0) {
+                            cout << "Input must be positive." << endl;
+                            break;
+                        }
+                        Cheat::addHP(hp, player);
+                        break;
+                    }
+                    case CheatCode::ADDGOLD:{
+                        cout << "How much gold do you want to add? ";
+                        int gold;
+                        cin >> gold;
+                        if (gold < 0) {
+                            cout << "Input must be positive." << endl;
+                            break;
+                        }
+                        Cheat::addGold(gold, player);
+                        break;
+                    }
+                    case CheatCode::RESETEFFECTS:
+                        Cheat::resetEffects(player);
+                        break;
+                    case CheatCode::GODMODE:
+                        Cheat::godMode(player);
+                        break;
+                    case CheatCode::LEVELUP:{
+                        cout << "how much level do you want to add? ";
+                        int level;
+                        cin >> level;
+                        if (level < 0) {
+                            cout << "Input must be positive." << endl;
+                            break;
+                        }
+                        Cheat::levelUp(level, player);
+                        break;
+                    }
+                    case CheatCode::UNLOCKSKILLPATH:
+                        Cheat::unlockSkillPath(player);
+                        break;
+                    default:
+                        cout << "Kode cheat tidak ada." << endl;
+                        break;
+                }
+                break;
+            }
+            
+            case 8:
                 Styling::delay(1);
                 end();
                 return;

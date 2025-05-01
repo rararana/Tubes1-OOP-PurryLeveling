@@ -8,8 +8,6 @@
 
 using namespace std;
 
-#pragma once
-
 enum class ItemType { 
     Armor, 
     Weapon, 
@@ -35,40 +33,44 @@ class Item {
         vector<Effect*> effects;
     public:
         Item(string _id);
-        ~Item();
+        virtual ~Item();
+        static float rarityStatFactor(Rarity rarity);
         virtual ItemType getType() const = 0;
         void setRarity(Rarity _rarity);
         string getId() const;
         int getStat() const; // get scaled stat based on rarity
         int getPrice() const; // get scaled price based on rarity
-        vector<Effect*> getEffects() const;
+        const vector<Effect*>& getEffects() const;
         string getName() const;
         Rarity getRarity() const { return rarity; }
+        
         // Operator Overloading untuk ==
         bool operator==(const Item& other) const {
             return id == other.id; // Item dianggap sama kalau id sama
         }
         static string getId(const string& itemName);
         bool toTarget();
-        static float rarityStatFactor(Rarity rarity);
 };
 
 // Turunan Item
 class Weapon : public Item {
 public:
     Weapon(string _id);
+    ~Weapon();
     ItemType getType() const override;
 };
 
 class Potion : public Item {
 public:
     Potion(string _id);
+    ~Potion();
     ItemType getType() const override;
 };
 
 class Pendant : public Item {
 public:
     Pendant(string _id);
+    ~Pendant();
     ItemType getType() const override;
 };
 
@@ -77,8 +79,9 @@ private:
     string armorType;
 public:
     Armor(string _id);
+    ~Armor();
     ItemType getType() const override;
-    void setArmorType(string _armorType);
+    void setArmorType(const std::string _armorType);
     string getArmorType();
 };
 

@@ -15,6 +15,7 @@ SkillPath::SkillPath(const SkillPath& other): skillPathName(other.skillPathName)
 //Destructor
 SkillPath::~SkillPath(){
     while(!advancedSkills.empty()){
+        delete advancedSkills.front(); 
         advancedSkills.pop();      
     }
 }
@@ -48,6 +49,10 @@ Skill& SkillPath::learn(){
 
 void SkillPath::removeFromSkillPath() {
     advancedSkills.pop();
+}
+
+queue<Skill*> SkillPath::getAdvancedSkills() const{
+    return advancedSkills;
 }
 
 int SkillPath::numOfSkillLeft() const {
