@@ -21,5 +21,11 @@ class EmptyValueException : public Exception {
             return "Value cannot be empty.";
         }
 };
+class OutOfRangeException : public Exception {
+    public:
+        const char* what() const noexcept override {
+            return "Index out of range.";
+        }
+};
 
 #endif // EXCEPTION_HPP

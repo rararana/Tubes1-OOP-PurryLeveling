@@ -99,6 +99,19 @@ vector<std::vector<BackpackSlot>> Inventory::getBackpack() const {
     return backpack;
 }
 
+int Inventory::countPotion() const {
+    int count = 0;
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            auto& slot = backpack[i][j];
+            if (get<0>(slot) && get<0>(slot)->getType() == ItemType::Potion) {
+                count += get<1>(slot);
+            }
+        }
+    }
+    return count;
+}
+
 void Inventory::printBackpack() const {
     cout << "> BACKPACK\n";
     cout << "=======================[ Inventory ]=======================" << endl;
@@ -236,13 +249,10 @@ shared_ptr<Item> Inventory::getItemFromBackpack(int row, int col) {
 }
 
 void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> item) {
-    cout << "DEBUG2" << endl;
     if (typeChosen != item->getType()) {
         cout << "The item chosen cannot be equipped to the dedicated part." << endl;
         return;
     }
-
-    cout << "DEBUG1" << endl;
     cout << "Item info: " << item->getName() << endl;
 
     bool partEquipped = false;
@@ -252,8 +262,6 @@ void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> i
     else if (type == "Armor Foot" && equippedArmorLegs) { partEquipped = true; wornItem = equippedArmorLegs;}
     else if (type == "Weapon" && equippedWeapon) { partEquipped = true; wornItem = equippedWeapon;}
     else if (type == "Pendant" && equippedPendant) { partEquipped = true; wornItem = equippedPendant;}
-
-    cout << "DEBUG3" << endl;
 
     if (partEquipped) {
         while (true) {
@@ -270,15 +278,11 @@ void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> i
         }
     }
 
-    cout << "DEBUG4" << endl;
-
     if (partEquipped) {
         if (addItem(wornItem, 1)) {
             cout << wornItem->getName() << " has been unequipped!" << endl;     
         }
     } 
-
-    cout << "DEBUG5" << endl;
 
     if (type == "Armor Head" || type == "Armor Body" || type == "Armor Foot") {
         shared_ptr<Armor> armor = dynamic_pointer_cast<Armor>(item);
@@ -296,8 +300,6 @@ void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> i
         shared_ptr<Pendant> pendant = dynamic_pointer_cast<Pendant>(item);
         equipPendant(pendant);
     }
-
-    cout << "DEBUG6" << endl;
     
     Game::getPlayer()->addEquipment(item);
     cout << item->getName() << " has been equipped!" << endl;
@@ -374,11 +376,11 @@ Inventory& Inventory::operator+=(std::shared_ptr<Item> item) {
     return *this;
 }
 
-Inventory Inventory::operator+(std::shared_ptr<Item> item) const {
-    Inventory result = *this;  
-    result += item;          
-    return result;
-}
+// Inventory Inventory::operator+(std::shared_ptr<Item> item) const {
+//     Inventory result = *this;  
+//     result += item;          
+//     return result;
+// }
 
 // Operator Overloading: membandingkan 2 Inventory
 bool Inventory::operator==(const Inventory& other) const {

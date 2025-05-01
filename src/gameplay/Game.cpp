@@ -148,20 +148,7 @@ void Game::init() {
                     SaveLoad::loadGame(choice);
                     Shop::setupShopItems();
                 }
-        
-                // (for debug)
-                // for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
-                //     ItemsConfig& info = it->second;
-                //     cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
-                //     for (auto eff : info.getEffectName()) {
-                //         cout << eff << ", ";
-                //     }
-                //     cout << endl;
-                // }
-                // for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
-                //     ShopConfig& info = it->second;
-                //     cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
-                // }
+                // catch dulu di sini biar kalo error ga mulai dr load config
         
                 if (choice == 1) {
                     Shop::setupShopItems();
@@ -256,7 +243,14 @@ void Game::home() {
                 // Train in Dungeon
                 Styling::delay(1);
                 //Styling::DungeonHeader();
-                Game::startDungeon();
+                try {
+                    Game::startDungeon();
+                } catch (InvalidRank& e) {
+                    cout << e.what() << endl;
+                    cout << "Please select a valid rank." << endl;
+                    cout << endl;
+                    continue;
+                } 
                 break;
             case 6:
                 //Styling::QuestHeader();
@@ -342,7 +336,7 @@ void Game::home() {
                 end();
                 return;
             default:
-                cout << "Input must between 1-6." << endl;
+                cout << "Input must between 1-8." << endl;
                 cin.clear();
                 cin.ignore(1000, '\n');
         }
@@ -360,20 +354,23 @@ void Game::home() {
 
 
 void Game::startDungeon(){
-    //int level = player->getLevel();
-    //int gold = player->getGold();
     string rank;
-    cout << "Select Dungeon Rank:" << endl;
-    cout << "E - D - C - B - A - S - SPECIAL" << endl;
+    cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
     cin >> rank; 
+    if (rank != "S" && rank != "A" && rank != "B" && rank != "C" && rank != "D" && rank != "E" && rank != "SPECIAL"
+        && rank != "s" && rank != "a" && rank != "b" && rank != "c" && rank != "d" && rank != "e" && rank != "special" && rank != "Special") {
+        throw InvalidRank();
+    }
     cout << endl;
     // add try catch block
     Dungeon d(rank);
     int countChamber = 0;
-    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()){
-        while (!d.getChambers()[countChamber].getCleared() && player->getCurrentHealth() > 0 && !d.getFled()){
+    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
+        while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
             d.showStats(countChamber);
-            cout << "Choose action: " << endl
+
+            cout << "YOUR TURN!!!" << endl;
+            cout << "Choose action:" << endl
             << "1) Attack " << endl
             << "2) Use Item " << endl
             << "3) Use Skill " << endl
@@ -381,12 +378,18 @@ void Game::startDungeon(){
             << "> ";
             int action;
             cin >> action;
-            d.handleAction(action, countChamber);
-            d.mobsTurn(countChamber); 
-        }  
+            try {
+                d.handleAction(action, countChamber);
+            } catch (OutOfRangeException& e) {
+                cout << "Invalid index! " << e.what() << endl;
+            } 
+            if (!d.getFled()){
+                d.mobsTurn(countChamber); 
+            }
+        }
         countChamber++; 
     }
-    d.finishDungeon();
+    d.finishDungeon();    
 }
 
 void Game::end() {
