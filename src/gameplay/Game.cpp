@@ -54,6 +54,7 @@ map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
 vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem, totStack>
 map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
+QuestManager Game::questManager;
 
 shared_ptr<Character> Game::player;
 Character* player = nullptr;
@@ -94,6 +95,10 @@ map<string, string>& Game::getEquipmentConfig() {
 
 vector<tuple<int, int, string, int>>& Game::getBackpackConfig() {
     return backpackConfig;
+}
+
+QuestManager& Game::getQuestManager() {
+    return questManager;
 }
 
 void Game::init() {

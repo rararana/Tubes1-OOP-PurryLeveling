@@ -8,6 +8,7 @@
 #include "Mob.hpp"
 #include "Config.hpp"
 #include "SkillPath.hpp"
+#include "Quest.hpp"
 #include <vector>
 #include <map>
 #include <variant>
@@ -32,6 +33,7 @@ class Game {
         static vector<tuple<int, int, string, int>> backpackConfig;
         static map<string, string> equipmentConfig;
         static map<string, vector<SkillPath>> skillPathConfig;
+        static QuestManager questManager;
 
         // user
         static shared_ptr<Character> player;
@@ -51,6 +53,7 @@ class Game {
         static map<string, vector<SkillPath>> &getSkillsPathConfig();
         static map<string, string>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
+        static QuestManager& getQuestManager();
         static void configInit();
         static void cleanGame();
 };
