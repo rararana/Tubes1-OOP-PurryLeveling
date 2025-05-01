@@ -96,18 +96,18 @@ void Character::buyItem(Item& item){
 } 
 void Character::sellItem(Item& item){
     //bool found = false;
-    inventory.removeItem(item.getName(),1);
+    inventory.removeItem(item.getId(),1);
     gold += item.getPrice();
     cout << "You have successfully sold 1 "<< item.getName() << "." << endl;
     cout << "You get " << item.getPrice() << " gold!" << endl;
 }
 
-void Character::useItem(Item& item, Unit& target) {
+void Character::useItem(Item* item, Unit& target) {
     //TO DO: CEK YAA PLS PLS
     Unit::handleEffects(&target);
-    inventory.useItem(item.getId());
-    for (const auto& eff : item.getEffects()) {
-        eff->setRarity(Item::rarityStatFactor(item.getRarity()));
+    inventory.useItem(item->getId());
+    for (const auto& eff : item->getEffects()) {
+        eff->setRarity(Item::rarityStatFactor(item->getRarity()));
         if(!eff->getTarget()){ // targetnya lawan
             target.addEffect(eff); 
             eff->apply(&target);
@@ -119,18 +119,22 @@ void Character::useItem(Item& item, Unit& target) {
 }
 
 void Character::addEquipment(shared_ptr<Item> item) {
-    if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
-        inventory.equipWeapon(weapon);
-    } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
-        inventory.equipArmor(armor);
-    } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
-        inventory.equipPendant(pendant);
-    }
+    // if (flag == 1) {
+    //     if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
+    //         inventory.equipWeapon(weapon);
+    //     } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
+    //         inventory.equipArmor(armor);
+    //     } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
+    //         inventory.equipPendant(pendant);
+    //     }
+    // }
     
-    for (const Effect* eff : item->getEffects()) {
-        Effect* effect = Factory::cloneEffect(eff).get();
-        effect->setDuration(MAX_BATTLE_TURN);
-        addEffect(effect);
+    for (Effect* eff : item->getEffects()) {
+        if (eff) {
+            Effect* effect = Factory::cloneEffect(eff);
+            effect->setDuration(MAX_BATTLE_TURN);
+            addEffect(effect);
+        }
     }
 }
 
@@ -142,7 +146,8 @@ void Character::reset() {
     }
     for (auto& equip : inventory.getEquipped()){
         for (const Effect* eff : equip->getEffects()) {
-            Effect* effect = Factory::cloneEffect(eff).get();
+            // TO DO: change from factory
+            Effect* effect = Factory::cloneEffect(eff);
             effect->setDuration(MAX_BATTLE_TURN);
             addEffect(effect);
         }
@@ -153,29 +158,31 @@ void Character::learnSkillPath(int idx) {
     skillPaths[idx].learn();
 }
 
-void Character::showProfile(){
-    std::cout << "Name: " << getName() << std::endl;
-    std::cout << "Level: " << getLevel() << std::endl;
-    std::cout << "Type: " << getType() << std::endl;
-    std::cout << "Exp: " << getExp() << std::endl;
-    std::cout << "Mastery: " << getMastery() << std::endl;
-    std::cout << "Gold: " << getGold() << std::endl;
-    inventory.printEquipped();
+Inventory& Character::getInventory() {
+    return inventory;
 }
 
-void Character::showSkillPathTree() const {
-    for (const auto& path : skillPaths) {
-        std::cout << "Skill Path: " << path.getBaseSkill() << "\n";
-
-        std::queue<Skill*> q = path.getAdvancedSkills();
-        int count = q.size();
-
-        for (int i = 0; i < count; ++i) {
-            Skill* skill = q.front();
-            q.pop();
-            std::string prefix = (i == count - 1) ? "└── " : "├── ";
-            std::cout << prefix << skill->getSkillName() << "\n";
+void Character::showProfile(){
+    cout << "===================[    Profile    ]====================" << endl;
+    cout << "Name          :  " << name << endl;
+    cout << "Level         :  " << level << endl;
+    cout << "Type          :  " << type << endl;
+    cout << "Exp           :  " << exp << endl;
+    cout << "Mastery       :  " << mastery << endl;
+    cout << "Gold          :  " << gold << endl;
+    cout << "Skills        :  ";
+    int cnt = 0;
+    int size = skills.size();
+    for (Skill skill : skills) {
+        cout << skill.getSkillName();
+        cnt++;
+        if (cnt < size) {
+            cout << ", ";
+        } else {
+            cout << endl;
         }
-        std::cout << std::endl;
     }
+    inventory.printEquipped();
+
+    cout << "Note: use and remove equipment through Backpack menu." << endl;
 }

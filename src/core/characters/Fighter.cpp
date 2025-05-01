@@ -70,3 +70,6 @@ void Fighter::levelUp() {
     Character::levelUp();
     setStrength(getStrength() + 2);
 }
+void Fighter::reset(){
+    Character::reset();
+}

@@ -35,7 +35,7 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     } else {
         for (int i = 0; i < mobNum; i++){
             mobList.push_back(new BasicMob(randomMobId, randomLevel, scalingFactor));
-            cout << "Membuat Mob level" << randomLevel << endl;
+            cout << "Membuat Mob level " << randomLevel << endl;
             int charaLevel = Game::getPlayer()->getLevel();
             setReward(getReward().first + 10, getReward().second + abs(charaLevel - randomLevel) * 10);
             setPenalty(getPenalty() + abs(charaLevel - randomLevel) * 2);
@@ -67,6 +67,10 @@ void Chamber::setCleared() {
     else {
         cleared = false;
     }
+}
+
+void Chamber::setClearedCheat(bool cleared){
+    this->cleared = cleared;
 }
 
 bool Chamber::getCleared() const{

@@ -2,6 +2,8 @@
 #define BERSERKER_HPP
 #include "Character.hpp"
 
+#pragma once
+
 class Berserker : public Character {
     private:
         float rageMultiplier;

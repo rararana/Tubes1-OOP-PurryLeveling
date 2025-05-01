@@ -2,6 +2,8 @@
 #define MAGE_HPP
 #include "Character.hpp"
 
+#pragma once
+
 class Mage : public Character {
     private:
         int extraMana;
