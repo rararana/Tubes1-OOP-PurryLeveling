@@ -211,6 +211,7 @@ void Dungeon::showStats(int chamberIdx) {
     }    
 }
 
+
 void Dungeon::handleAction(int action, int chamberIdx){
     shared_ptr<Character> player = Game::getPlayer();
     if (action == 1){
@@ -224,8 +225,9 @@ void Dungeon::handleAction(int action, int chamberIdx){
             if (m->getCurrentHealth() <= 0) {
                 std::cout <<  m->getName() << " died. ";
                 shared_ptr<Item> loot = m->dropLoot();
-                // TO DO
-                // masukin loot ke inventory
+                QuestManager::notifyEvent('I', loot->getName());
+                player->getInventory().addItem(loot, 1);
+                QuestManager::notifyEvent('M', m->getName());
                 chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
             }
         }
@@ -237,7 +239,7 @@ void Dungeon::handleAction(int action, int chamberIdx){
             string potionChoice;
             cout << "What potion do you want to choose?" << endl;
             cin >> potionChoice;
-            Item* t = player->getInventory().findItem<shared_ptr<Item>>(potionChoice).get();
+            Item* t = player->getInventory().findItem<Item *>(potionChoice);
             if (t->toTarget()){
                 std::cout << "Select target's index: ";
                 int idx; 
@@ -267,7 +269,18 @@ void Dungeon::handleAction(int action, int chamberIdx){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;
-                player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+                if (idx < chambers[chamberIdx].getMobs().size()) {
+                    Mob* m = chambers[chamberIdx].getMobs()[idx];
+                    player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+                    if (m->getCurrentHealth() <= 0) {
+                        std::cout <<  m->getName() << " died. ";
+                        shared_ptr<Item> loot = m->dropLoot();
+                        QuestManager::notifyEvent('I', loot->getName());
+                        player->getInventory().addItem(loot, 1);
+                        QuestManager::notifyEvent('M', m->getName());
+                        chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
+                    }
+                }
             } else {
                 player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[0]);
             }
@@ -294,16 +307,26 @@ void Dungeon::mobsTurn(int chamberIdx){
 void Dungeon::finishDungeon(){
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0){
-        std::cout << "You got a penalty for losing!" << endl;
+        std::cout << "For losing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
+        std::cout << "Current gold: " << player->getGold() << " gold" << endl;
         player->addGold((-1) * getTotalPenalty());
     } else if (isFinished()){
-        std::cout << "You finished the dungeon!" << endl;
-        if (isDoubleDungeon) player->addExp(getTotalReward().first * 3);
-        else player->addExp(getTotalReward().first);
+        std::cout << "You finished the dungeon!" << std::endl;
+        QuestManager::notifyEvent('D', getRank());
+        if (isDoubleDungeon) {
+            player->addExp(getTotalReward().first * 3);
+            std::cout << "You got " << getTotalReward().first * 3 << " exp and"; 
+        }
+        else {
+            player->addExp(getTotalReward().first);
+            std::cout << "You got " << getTotalReward().first << " exp and"; 
+        }
         player->addGold(getTotalReward().second);
+        std::cout << getTotalReward().second << " gold" << std::endl;
+        std::cout << "Current exp: " << player->getExp() << std::endl;
     } else {
-        std::cout << "For fleeing you got a penalty!" << endl;
+        std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
+        std::cout << "Current gold: " << player->getGold() << " gold" << endl;
         player->addGold((-1) * getTotalPenalty());
-
     }
 }

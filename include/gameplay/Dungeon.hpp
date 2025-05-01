@@ -7,8 +7,7 @@
 #include <utility>
 #include "Chamber.hpp"
 #include "RandomGenerator.hpp"
-
-#pragma once
+#include "Quest.hpp"
 
 using namespace std;
 
@@ -30,7 +29,8 @@ class Dungeon {
         bool isDoubleDungeon;
     public:
         Dungeon(string rank);
-        int getCost() const; // return bdskn rank
+        string getRank() const;
+        int getCost() const; 
         int getChamberNum() const;
         vector<Chamber> getChambers() const;
         void showStats(int chamberIdx); 
