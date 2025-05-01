@@ -5,6 +5,7 @@
 #include "Item.hpp"
 #include "Inventory.hpp"
 #include "Shop.hpp"
+#include "Styling.hpp"
 #include <sstream>
 
 using namespace std;
@@ -78,6 +79,8 @@ void SaveLoad::loadGame(int type) {
         }
 
         cout << "Load success!" << endl;
+
+        Styling::delay(3);
 
     } catch (const FailedOpenFile& e) {
         cout << e.what() << e.getFileName() << endl;
@@ -288,7 +291,7 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
                     shared_ptr<Pendant> weapon = dynamic_pointer_cast<Pendant>(equip);
                     Game::player->getInventory().setPendant(weapon);
                 }
-                Game::player->addEquipment(equip, 0);
+                Game::player->addEquipment(equip);
             }
         }
 

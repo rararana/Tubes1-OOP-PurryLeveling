@@ -39,5 +39,6 @@ class Assassin : public Character {
         void attack(Unit& target) override;
         void takeDamage(int damage) override;
         void levelUp() override;
+        void reset() override;
 };
 #endif

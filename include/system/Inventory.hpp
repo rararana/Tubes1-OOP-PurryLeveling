@@ -40,9 +40,10 @@ public:
     void useItem(const std::string& itemId);
     void printBackpack() const;
     void printEquipped() const;
+    void menuEquipment();
 
     void equipWeapon(std::shared_ptr<Weapon> weapon);
-    void equipArmor(std::shared_ptr<Armor> armor);
+    void equipArmor(std::shared_ptr<Armor> armor, string type);
     void equipPendant(std::shared_ptr<Pendant> pendant);
 
     vector<pair<bool, string>> getInfoEquipped() const;
@@ -69,6 +70,11 @@ public:
 
     template<typename T>
     T findItem(const std::string& id) const;
+
+    void useEquipmentOption();
+    void handleEquip(string type, ItemType typeChosen, shared_ptr<Item> item);
+    shared_ptr<Item> getItemFromBackpack(int row, int col);
+    int slotFilled();
 };
 
 // Template Generic untuk mencari item

@@ -127,6 +127,181 @@ void Inventory::printBackpack() const {
     }
 
     cout << "Total empty slots: " << emptySlot << endl;
+    cout << endl;
+}
+
+void Inventory::menuEquipment() {
+    while (true) {
+        cout << "Menu options:\n 1. See backpack details\n 2. Use equipment\n 3. Back to home\n";
+        cout << "Your input (number): ";
+        int input;
+        cin >> input;
+        switch (input) {
+            case 1:
+                showItems();
+                break;
+            case 2:
+                useEquipmentOption();
+                break;
+            case 3:
+                return;
+            default:
+                cout << "Input must be between 1-3." << endl;
+        }
+        cin.clear();
+    }
+}
+
+void Inventory::useEquipmentOption() {
+    printEquipped();
+    cout << endl;
+    showItems();
+    cout << endl;
+
+    while (true) {
+        try{
+            int inputType, itemNo;
+
+            cout << "Part to equip:\n 1. Armor Head\n 2. Armor Body\n 3. Armor Foot\n 4. Weapon\n 5. Pendant\n 6. Back" << endl;
+            cout << "Choose part (number): ";
+            cin >> inputType;
+            cout << endl;
+
+            cout << "Choose item (number): ";
+            cin >> itemNo;
+            cout << endl;
+
+            int row = itemNo / 4;  // row
+            int col = (itemNo % 4) - 1;  // column
+
+            if (itemNo > slotFilled()) {
+                throw ItemNumOutOfBound();
+            }
+
+            cout << "row: " << row << "col: " << col << endl;
+                
+            switch (inputType) {
+                case 1:
+                    handleEquip("Armor Head", ItemType::Armor, getItemFromBackpack(row,col));
+                    break;
+                case 2:
+                    handleEquip("Armor Body", ItemType::Armor, getItemFromBackpack(row,col));
+                    break;
+                case 3:
+                    handleEquip("Armor Foot", ItemType::Armor, getItemFromBackpack(row,col));
+                    break;
+                case 4:
+                    handleEquip("Weapon", ItemType::Weapon, getItemFromBackpack(row,col));
+                    break;
+                case 5:
+                    handleEquip("Pendant", ItemType::Pendant, getItemFromBackpack(row,col));
+                    break;
+                case 6:
+                    return;
+                default:
+                    cout << "Input must be between 1 - 6" << endl;
+            } 
+        }catch (const exception& e) {
+            cerr << "Error inventory: " << e.what() << endl;
+        }
+        return;
+    }
+}
+
+int Inventory::slotFilled() {
+    int filledSlots = 0;
+    for (const auto& row : backpack) {
+        for (const auto& slot : row) {
+            if (std::get<0>(slot)) {
+                ++filledSlots;
+            }
+        }
+    }
+    return filledSlots;
+}
+
+shared_ptr<Item> Inventory::getItemFromBackpack(int row, int col) {
+    for (int i = 0; i < 8; ++i) {
+        for (int j = 0; j < 4; ++j) {
+            if (i == row && j == col) {
+                auto& slot = backpack[i][j];
+                if (get<0>(slot)) {
+                    cout << "get item from backpack: " << get<0>(slot)->getName() << endl;
+                    return get<0>(slot);
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> item) {
+    cout << "DEBUG2" << endl;
+    if (typeChosen != item->getType()) {
+        cout << "The item chosen cannot be equipped to the dedicated part." << endl;
+        return;
+    }
+
+    cout << "DEBUG1" << endl;
+    cout << "Item info: " << item->getName() << endl;
+
+    bool partEquipped = false;
+    shared_ptr<Item> wornItem;
+    if (type == "Armor Head" && equippedArmorHead) { partEquipped = true; wornItem = equippedArmorHead;}
+    else if (type == "Armor Body" && equippedArmorBody) { partEquipped = true; wornItem = equippedArmorBody;}
+    else if (type == "Armor Foot" && equippedArmorLegs) { partEquipped = true; wornItem = equippedArmorLegs;}
+    else if (type == "Weapon" && equippedWeapon) { partEquipped = true; wornItem = equippedWeapon;}
+    else if (type == "Pendant" && equippedPendant) { partEquipped = true; wornItem = equippedPendant;}
+
+    cout << "DEBUG3" << endl;
+
+    if (partEquipped) {
+        while (true) {
+            cout << "You have already equipped " << type << "Want to switch (y/n)?";
+            char input;
+            cin >> input;
+            if (input == 'y') {
+                break;
+            } else if (input == 'n') {
+                return;
+            } else {
+                cout << "Input must be y/n.";
+            }
+        }
+    }
+
+    cout << "DEBUG4" << endl;
+
+    if (partEquipped) {
+        if (addItem(wornItem, 1)) {
+            cout << wornItem->getName() << " has been unequipped!" << endl;     
+        }
+    } 
+
+    cout << "DEBUG5" << endl;
+
+    if (type == "Armor Head" || type == "Armor Body" || type == "Armor Foot") {
+        shared_ptr<Armor> armor = dynamic_pointer_cast<Armor>(item);
+        if (type == "Armor Head") {
+            equipArmor(armor, "Head");
+        } else if (type == "Armor Body") {
+            equipArmor(armor, "Body");
+        } else {
+            equipArmor(armor, "Foot");
+        }
+    } else if (type == "Weapon") {
+        shared_ptr<Weapon> weapon = dynamic_pointer_cast<Weapon>(item);
+        equipWeapon(weapon);
+    } else if (type == "Pendant") {
+        shared_ptr<Pendant> pendant = dynamic_pointer_cast<Pendant>(item);
+        equipPendant(pendant);
+    }
+
+    cout << "DEBUG6" << endl;
+    
+    Game::getPlayer()->addEquipment(item);
+    cout << item->getName() << " has been equipped!" << endl;
+
 }
 
 void Inventory::printEquipped() const {
@@ -140,23 +315,26 @@ void Inventory::printEquipped() const {
 
 void Inventory::equipWeapon(shared_ptr<Weapon> weapon) {
     equippedWeapon = weapon;
-    removeItem(weapon->getName(), 1);
+    removeItem(weapon->getId(), 1);
 }
 
-void Inventory::equipArmor(shared_ptr<Armor> armor) {
-    string type = armor->getArmorType();
-    if (type == "Head")
+void Inventory::equipArmor(shared_ptr<Armor> armor, string type) {
+    if (type == "Head"){
+        armor->setArmorType("Head");
         equippedArmorHead = armor;
-    else if (type == "Body")
+    } else if (type == "Body"){
+        armor->setArmorType("Body");
         equippedArmorBody = armor;
-    else if (type == "Legs")
+    } else if (type == "Foot"){
+        armor->setArmorType("Foot");
         equippedArmorLegs = armor;
-    removeItem(armor->getName(),1);
+    }
+    removeItem(armor->getId(),1);
 }
 
 void Inventory::equipPendant(shared_ptr<Pendant> pendant) {
     equippedPendant = pendant;
-    removeItem(pendant->getName(),1);
+    removeItem(pendant->getId(),1);
 }
 
 // Operator Overloading: tambah item ke Inventory
@@ -242,6 +420,7 @@ bool Inventory::isValidSlot(int row, int col) const {
 }
 
 void Inventory::showItems() const {
+    cout << "===================[   Your Item   ]====================" << endl;
     cout << left << setw(5) << "No."
          << setw(10) << "ID"
          << setw(25) << "Item Name"

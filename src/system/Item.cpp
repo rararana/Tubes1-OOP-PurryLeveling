@@ -59,6 +59,10 @@ Item::~Item(){
     effects.clear();
 }
 
+vector<Effect*> Item::getEffects() const {
+    return effects;
+}
+
 int Item::getStat() const {
     return baseStat * rarityStatFactor(rarity);
 }
@@ -101,7 +105,6 @@ bool Item::toTarget(){
     }
     return false;
 }
-
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}
