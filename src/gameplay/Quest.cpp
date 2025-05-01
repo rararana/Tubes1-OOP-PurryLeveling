@@ -228,3 +228,13 @@ void QuestManager::checkComplete(){
         }
     }
 }
+
+static Quest getQuestById(int id){
+    std::vector<Quest> quests = QuestManager::getAllQuests();
+    for (const auto& quest : quests) {
+        if (quest.getId() == id) {
+            return quest;
+        }
+    }
+    std::cout << "Quest with ID " << id << " not found." << std::endl;
+}

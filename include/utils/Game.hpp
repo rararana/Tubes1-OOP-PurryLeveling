@@ -9,6 +9,7 @@
 #include "Config.hpp"
 #include "SkillPath.hpp"
 #include "Quest.hpp"
+#include "Cheat.hpp"
 #include <vector>
 #include <map>
 #include <variant>
