@@ -40,7 +40,9 @@ class Chamber {
         void setCleared();
         void setClearedCheat(bool cleared);
         vector<Mob*> getMobs() const;
+        vector<Mob*>& getMobsChamber();
         bool getCleared() const;
+        bool checkIfCleared();
 
 };
 

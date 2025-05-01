@@ -10,6 +10,7 @@
 #include "SkillPath.hpp"
 #include "Quest.hpp"
 #include "Cheat.hpp"
+#include "Exception.hpp"
 #include <vector>
 #include <map>
 #include <variant>

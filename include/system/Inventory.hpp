@@ -38,6 +38,7 @@ public:
 
     bool addItem(std::shared_ptr<Item> item, int qty);
     void useItem(const std::string& itemId);
+    int countPotion() const;
     void printBackpack() const;
     void printEquipped() const;
     void menuEquipment();
