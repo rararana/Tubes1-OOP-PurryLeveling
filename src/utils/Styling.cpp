@@ -235,3 +235,23 @@ void dungeonHeader() {
     cout << "        /_____/\\____/_/ |_/\\____/_____/\\____/_/ |_/          " << endl;
     cout << endl;
 }
+
+void MenuHeader() {
+    cout << "" << endl;
+    cout << "    __  ___                " << endl;
+    cout << "   /  |/  /__  ____  __  __" << endl;
+    cout << "  / /|_/ / _ \\/ __ \\/ / / /" << endl;
+    cout << " / /  / /  __/ / / / /_/ / " << endl;
+    cout << "/_/  /_/\\___/_/ /_/\\__,_/  " << endl;
+    cout << "" << endl;
+}
+
+void ProfileHeader() {
+    cout << "" << endl;
+    cout << "    ____             _____ __   " << endl;
+    cout << "   / __ \\_________  / __(_) /__ " << endl;
+    cout << "  / /_/ / ___/ __ \\/ /_/ / / _ \\" << endl;
+    cout << " / ____/ /  / /_/ / __/ / /  __/" << endl;
+    cout << "/_/   /_/   \\____/_/ /_/_/\\___/ " << endl;
+    cout << "" << endl;
+}
