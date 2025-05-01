@@ -15,6 +15,7 @@ Inventory::Inventory() {
     }
 }
 
+
 // Getter and Setter Inventory
 bool Inventory::hasItem(const BackpackSlot& slot) const {
     return get<0>(slot) != nullptr;
@@ -41,39 +42,16 @@ int Inventory::getItemCount(const string& idItem) {
     return cnt;
 }
 
-bool Inventory::addItem(shared_ptr<Item> item, int count) {
-    bool spaceAvailable = false;
-
-    // Try to stack first
-    for (int i = 0; i < 8; ++i) {
-        for (int j = 0; j < 4; ++j) {
-            auto& slot = backpack[i][j];
-            if (get<0>(slot) && get<0>(slot)->getId() == item->getId() && get<1>(slot) < 64) {
-                int space = 64 - get<1>(slot);
-                int add = min(space, count);
-                get<1>(slot) += add;
-                count -= add;
-                if (count == 0) return true;
-            }
+bool Inventory::addItem(std::shared_ptr<Item> item, int count) {
+    try {
+        while (count > 0) {
+            *this += item;
+            count--;
         }
+        return true;
+    } catch (const InventoryFullException& e) {
+        return false;
     }
-
-    // Add to empty slot
-    for (int i = 0; i < 8 && count > 0; ++i) {
-        for (int j = 0; j < 4 && count > 0; ++j) {
-            auto& slot = backpack[i][j];
-            if (!get<0>(slot)) {
-                get<0>(slot) = item;
-                int add = min(64, count); //MAX STACK = 64
-                get<1>(slot) = add;
-                count -= add;
-                spaceAvailable = true;
-            }
-        }
-    }
-
-    if (!spaceAvailable) throw InventoryFullException();
-    return count == 0;
 }
 
 void Inventory::useItem(const string& itemId) {
