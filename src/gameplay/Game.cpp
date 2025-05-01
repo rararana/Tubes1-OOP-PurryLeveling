@@ -7,6 +7,7 @@
 #include "Dungeon.hpp"
 #include "Shop.hpp"
 #include "Dungeon.hpp"
+#include "Styling.hpp"
 
 //INCLUDE EFFECT
 #include "Wither.hpp"
@@ -132,9 +133,9 @@ void Game::init() {
      /* TO DO: add try catch */
      configInit();
     
-    cout << Styling::PicPerryHome;
+    std::cout << Styling::PicPerryHome;
     //  Styling::delay(2);
-    cout << Styling::Home;
+    std::cout << Styling::Home;
     //  Styling::delay(2);
     
      int choice;
@@ -223,43 +224,43 @@ void Game::init() {
 void Game::home() {
     int choice;
     while (true) {
-        cout << Styling::MenuHeader;
-        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7.Cheat\n 8.Exit" << endl;
+        //cout << Styling::MenuHeader;
+        cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7. Cheat\n 8. Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
         switch (choice) {
             case 1:
                 // Profile
                 Styling::delay(1);
-                cout << Styling::ProfileHeader;
+                //Styling::ProfileHeader();
                 player->showProfile();
                 break;
             case 2:
                 // Backpack
                 Styling::delay(1);
-                cout << Styling::BackpackHeader;
+                //cout << Styling::BackpackHeader;
                 player->getInventory().printBackpack();
                 player->getInventory().menuEquipment();
                 break;
             case 3:
                 // print skill tree and is mau learn? + opsi mau learn apa?
                 Styling::delay(1);
-                cout << Styling::SkillTreeHeader;
+                //Styling::SkillTreeHeader();
                 break;
             case 4: 
                 // Shop
                 Styling::delay(1);
-                cout << Styling::ShopHeader;
+                //Styling::ShopHeader();
                 Shop::openShopMenu();
                 break;
             case 5: 
                 // Train in Dungeon
                 Styling::delay(1);
-                cout << Styling::DungeonHeader;
+                //Styling::DungeonHeader();
                 Game::startDungeon();
                 break;
             case 6:
-                cout << Styling::QuestHeader;
+                //Styling::QuestHeader();
                 QuestManager::showAllQuest();
                 break;
             case 7: {
@@ -405,9 +406,9 @@ void Game::end() {
         cin.clear();
         cin.ignore(1000, '\n');
     }
-    cout << Styling::ExitHeader;
-    Styling::clearFade(30, 30);
-    cout << Styling::PicPerryExit; 
+    //Styling::ExitHeader();
+    //Styling::clearFade(30, 30);
+    //Styling::PicPerryExit(); 
 }
 
 void Game::cleanGame() {

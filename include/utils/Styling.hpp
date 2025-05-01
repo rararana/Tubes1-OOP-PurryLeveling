@@ -9,7 +9,6 @@ class Styling {
     static void clearFade(int delayMs, int lines);
     static void clearScreen();
     static void delay(int seconds);
-    friend std::ostream& operator<<(std::ostream& os, void (*func)());
 
     static void Home();
     static void ShopHeader();
@@ -27,4 +26,7 @@ class Styling {
     static void BossHeader();
     static void MobHeader();
 };
+
+std::ostream& operator<<(std::ostream& os, void(*func)());
+
 #endif
