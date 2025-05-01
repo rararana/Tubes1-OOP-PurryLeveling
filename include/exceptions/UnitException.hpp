@@ -1,38 +1,38 @@
 #ifndef UNIT_EXCEPTION_HPP
 #define UNIT_EXCEPTION_HPP
 
-#include <exception>
+#include "Exception.hpp"
 using namespace std;
 
-class EffectNotFound : public exception {
+class EffectNotFound : public Exception {
     public:
         const char* what() const noexcept override {
             return "Effects not found as active effects.";
         }
 };
 
-class SkillNotFound : public exception {
+class SkillNotFound : public Exception {
     public:
         const char* what() const noexcept override {
             return "Skill not found as character skill.";
         }
 };
 
-class AttackInvalidInput : public exception {
+class AttackInvalidInput : public Exception {
     public:
         const char* what() const noexcept override {
             return "Please input the correct number!";
         }
 };
 
-class NotEnoughGold : public exception {
+class NotEnoughGold : public Exception {
     public:
         const char* what() const noexcept override {
             return "You don't have enough gold!";
         }
 };
 
-class ManaCostNotEnough : public exception {
+class ManaCostNotEnough : public Exception {
     public:
         const char* what() const noexcept override {
             return "Your mana is not enough!";
