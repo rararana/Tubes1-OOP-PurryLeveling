@@ -57,6 +57,3 @@ queue<Skill*> SkillPath::getAdvancedSkills() const{
 int SkillPath::numOfSkillLeft() const {
     return advancedSkills.size();
 }
-queue<Skill*> SkillPath::getAdvancedSkills() const {
-    return advancedSkills;
-}

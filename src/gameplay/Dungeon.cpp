@@ -363,7 +363,6 @@ void Dungeon::coinGacha() {
     const int numBoxes = 5;
     int finalPos = rand() % numBoxes;
     int totalFrames = 15 + finalPos; 
-    int pos = 0;
 
     for (int frame = 0; frame <= totalFrames; ++frame) {
         int pos = frame % numBoxes;
@@ -380,7 +379,7 @@ void Dungeon::coinGacha() {
         std::this_thread::sleep_for(std::chrono::milliseconds(100 + frame * 10));
     }
 
-    // hasil akhir
+    // final display
     system("clear");
     std::cout << "[   ] [   ] [   ] [   ] [   ]\n";
     for (int i = 0; i < numBoxes; ++i) {
