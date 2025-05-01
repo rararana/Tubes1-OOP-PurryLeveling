@@ -3,7 +3,7 @@
 
 using namespace std;
 
-static float rarityStatFactor(Rarity rarity) {
+float Item::rarityStatFactor(Rarity rarity) {
     switch (rarity) {
         case Rarity::Common     : return 1.0f;
         case Rarity::Uncommon   : return 1.2f;
@@ -29,7 +29,7 @@ static int rarityPriceFactor(Rarity rarity) {
 
 /* Item Implementation */
 
-Item::Item(string _id) {
+Item::Item(string _id) : id(_id) {
     auto& itemMap = Game::getItemsConfig();
     auto itemIt = itemMap.find(_id);
     if (itemIt != itemMap.end()) {
@@ -38,10 +38,12 @@ Item::Item(string _id) {
         baseStat = info.getBaseStat();
         rarity = info.getRarity();
         for (string effectName : info.getEffectName()) {
-            effects.push_back(Game::getEffectsConfig(effectName));
+            Effect* effect = Factory::cloneEffect(Game::getEffectsConfig(effectName));
+            effect->setRarity(rarityStatFactor(rarity));
+            effects.push_back(effect);
         }
     
-        auto& shopMap = Game::getShopConfig();
+        auto shopMap = Game::getShopConfig();
         auto shopIt = shopMap.find(info.getName());
         if (shopIt != shopMap.end()) {
             basePrice = shopIt->second.getBasePrice();
@@ -54,9 +56,7 @@ Item::Item(string _id) {
 Item::~Item(){
     for(auto eff : effects) {
         delete eff;
-        eff = nullptr;
     }
-    effects.clear();
 }
 
 int Item::getStat() const {
@@ -85,6 +85,14 @@ string Item::getName() const {
     return name;
 }
 
+const vector<Effect*>& Item::getEffects() const{
+    return effects;
+}
+
+void Item::setRarity(Rarity _rarity){
+    rarity = _rarity;
+}
+
 bool Item::toTarget(){
     for(auto effect : effects){
         if (!effect->getTarget()){
@@ -93,7 +101,6 @@ bool Item::toTarget(){
     }
     return false;
 }
-
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}
@@ -120,7 +127,7 @@ Armor::Armor(string _id) : Item(_id) {
 Armor::~Armor() {Item::~Item();}
 ItemType Armor::getType() const { return ItemType::Armor; }
 
-void Armor::setArmorType(string& _armorType) {
+void Armor::setArmorType(const std::string _armorType) {
     armorType = _armorType;
 }
 

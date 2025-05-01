@@ -77,3 +77,7 @@ void Assassin::levelUp(){
     Character::levelUp();
     setAgility(getAgility() + 2);
 }   
+
+void Assassin::reset(){
+    Character::reset();
+}

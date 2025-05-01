@@ -4,13 +4,7 @@
 #include "Exception.hpp"
 using namespace std;
 
-class FailedOpenFile : public Exception {
-    const char* what() const noexcept override {
-        return "Failed to open file: ";
-    }
-};
-
-class InventoryFullException : public Exception {
+class InventoryFullException : public exception {
     const char* what() const noexcept override {
         return "Backpack is full!";
     }
@@ -25,6 +19,12 @@ class ItemNotFoundException : public Exception {
 class InvalidInventorySlot : public Exception {
     const char* what() const noexcept override {
         return "Invalid inventory slot.";
+    }
+};
+
+class ItemNumOutOfBound : public exception {
+    const char* what() const noexcept override {
+        return "Item Number Out Of Bound.";
     }
 };
 

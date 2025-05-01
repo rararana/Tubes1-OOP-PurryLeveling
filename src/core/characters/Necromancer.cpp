@@ -12,7 +12,7 @@ Necromancer::Necromancer(std::string name) : Character(name), summon(0), summonC
 
 // user-defined constructor
 Necromancer::Necromancer(std::string name, int maxHealth, int healthRegen, int maxMana, int manaRegen, int attackDamage, int strength, 
-int intelligence, int agility, float blockChance, float summonChance) 
+int intelligence, int agility, float summonChance) 
 : Character(name, maxHealth, healthRegen, maxMana, manaRegen, attackDamage, strength, intelligence, agility),
 summon(0), summonChance(summonChance) {
     type = "Necromancer";

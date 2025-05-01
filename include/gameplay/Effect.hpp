@@ -4,7 +4,10 @@
 #include <string>
 #include <iostream>
 #define MAX_BATTLE_TURN 1000
+
 using namespace std;
+
+#pragma once
 
 class Unit;
 class Character;
