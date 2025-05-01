@@ -117,7 +117,7 @@ void Shop::openShopMenu() {
                     continue;
                 }
                 if (qty > itemStock) {
-                    cout << "Running out of stock! Stock left: " << itemStock << "\n\n";
+                    throw NotEnoughStock();
                     continue;
                 }
 

@@ -335,7 +335,7 @@ void Dungeon::finishDungeon(){
         char choice;
         std::cin >> choice;
         if (choice == 'y' || choice == 'Y') {
-            std::cout << Styling::CoinGachaHeader;
+            //Styling::CoinGachaHeader();
             std::cout << "Giving luck a chance I see." << endl;
             coinGacha();
         } else {

@@ -25,4 +25,11 @@ class GoldNotEnough : public Exception {
         }
 };
 
+class NotEnoughStock : public Exception {
+    public:
+        const char* what() const noexcept override {
+            return "Not enough stock!";
+        }
+};
+
 #endif  // !SHOP_EXCEPTION_HPP
