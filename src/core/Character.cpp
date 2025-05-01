@@ -162,3 +162,20 @@ void Character::showProfile(){
     std::cout << "Gold: " << getGold() << std::endl;
     inventory.printEquipped();
 }
+
+void Character::showSkillPathTree() const {
+    for (const auto& path : skillPaths) {
+        std::cout << "Skill Path: " << path.getBaseSkill() << "\n";
+
+        std::queue<Skill*> q = path.getAdvancedSkills();
+        int count = q.size();
+
+        for (int i = 0; i < count; ++i) {
+            Skill* skill = q.front();
+            q.pop();
+            std::string prefix = (i == count - 1) ? "└── " : "├── ";
+            std::cout << prefix << skill->getSkillName() << "\n";
+        }
+        std::cout << std::endl;
+    }
+}
