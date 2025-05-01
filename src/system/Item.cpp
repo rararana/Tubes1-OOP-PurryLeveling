@@ -59,10 +59,6 @@ Item::~Item(){
     effects.clear();
 }
 
-vector<Effect*> Item::getEffects() const {
-    return effects;
-}
-
 int Item::getStat() const {
     return baseStat * rarityStatFactor(rarity);
 }

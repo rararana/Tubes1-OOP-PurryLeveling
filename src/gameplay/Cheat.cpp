@@ -5,13 +5,13 @@
 #include "Item.hpp"
 #include "Quest.hpp"
 
-void Cheat::finishDungeon(shared_ptr<Character> player, Dungeon* d, std::vector<Quest> dungeon_quests){
+void Cheat::finishDungeon(std::shared_ptr<Character> player, Dungeon* d, std::vector<Quest> dungeon_quests){
     std::vector<Chamber> ch = d->getChambers();
-    for(int i=0; i<ch.size(); i++){
+    for(int i=0; i<(int)ch.size(); i++){
         ch[i].setClearedCheat(true);
     }
     string rank = d->getRank();
-    for(int i=0; i<dungeon_quests.size(); i++){
+    for(int i=0; i<(int)dungeon_quests.size(); i++){
         if(dungeon_quests[i].getObjective() == rank && !dungeon_quests[i].isCompleted()){
             dungeon_quests[i].addCount();
         }
@@ -24,14 +24,14 @@ void Cheat::finishDungeon(shared_ptr<Character> player, Dungeon* d, std::vector<
     std::cout << "The dungeon falls silent. Your conquest is complete." << endl;
 }
 
-void Cheat::finishQuest(shared_ptr<Character> player, Quest dungeon_quest){
+void Cheat::finishQuest(std::shared_ptr<Character> player, Quest dungeon_quest){
     dungeon_quest.markAsCompleted();
     player->addExp(dungeon_quest.getReward().first);
     player->setGold(player->getGold()+dungeon_quest.getReward().second);
     std::cout << "From promise to glory, your mission is complete." << endl;
 }
 
-void Cheat::hesoyam(shared_ptr<Character> player){
+void Cheat::hesoyam(std::shared_ptr<Character> player){
     player->setCurrentHealth(100); // MAX_HP
     player->setGold(player->getGold() + 1000);
     std::shared_ptr<Armor> godArmor = std::make_shared<Armor>("999");
@@ -41,17 +41,17 @@ void Cheat::hesoyam(shared_ptr<Character> player){
     std::cout << player->getName() << " successfully activated hesoyam." << endl;
 }
 
-void Cheat::addHP(int amount, shared_ptr<Character> player){   
+void Cheat::addHP(int amount, std::shared_ptr<Character> player){   
     player->setCurrentHealth(min(100, player->getCurrentHealth()+amount));
     std::cout << player->getName() << " HP succesfully added by " << amount << "." << endl;
 }
 
-void Cheat::addGold(int amount, shared_ptr<Character> player){   
+void Cheat::addGold(int amount, std::shared_ptr<Character> player){   
     player->setGold(player->getGold()+amount);
     std::cout << player->getName() << " gold succesfully added by " << amount << "." << endl;
 }
 
-void Cheat::resetEffects(shared_ptr<Character> player){
+void Cheat::resetEffects(std::shared_ptr<Character> player){
     std::vector<Effect*> eff = player->getActiveEffects();
     for(int i=eff.size()-1; i>=0; i--){
         player->removeEffect(*eff[i]);
@@ -60,7 +60,7 @@ void Cheat::resetEffects(shared_ptr<Character> player){
     std::cout << "Effect reset successfully!" << endl;
 }
 
-void Cheat::godMode(shared_ptr<Character> player) {
+void Cheat::godMode(std::shared_ptr<Character> player) {
     player->setIsGod(true); //gabisa kena damage dari attack dan skill
     while(player->getLevel() < 1000) player->levelUp();
     unlockSkillPath(player);
@@ -68,15 +68,15 @@ void Cheat::godMode(shared_ptr<Character> player) {
 }
 
 
-void Cheat::levelUp(int amount, shared_ptr<Character> player){
+void Cheat::levelUp(int amount, std::shared_ptr<Character> player){
     player->setLevel(player->getLevel()+amount);
     std::cout << "All skills in skill path is successfully unlocked!" << endl;
 }
 
-void Cheat::unlockSkillPath(shared_ptr<Character> player){
+void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
     std::vector<SkillPath> st = player->getSkillTree();
     std::vector<Skill> sk = player->getSkills();
-    for(int i=0; i<st.size(); i++){
+    for(int i=0; i<(int)st.size(); i++){
         while(!st[i].getAdvancedSkills().empty()){
             player->addSkill(Game::getSkillsConfig()[st[i].learn().getSkillName()]);
             st[i].learn();

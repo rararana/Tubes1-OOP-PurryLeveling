@@ -18,7 +18,7 @@ std::vector<Quest> QuestManager::gold_quests;
 
 
 Quest::Quest(int id, std::string description, char type,
-    std::string objective, int objectiveCount, int targetCount, std::pair<int,int> reward, bool completed){
+    std::string objective, int targetCount, std::pair<int,int> reward){
     this->id = id;
     this->description = description;
     this->type = type;
@@ -224,17 +224,18 @@ void QuestManager::checkComplete(){
             player->addExp(reward.first);
             player->addGold(reward.second);
             std::cout << "Congrats! You finished quest '" << quest.getDescription() << "' " << std::endl;
-            std:cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << std::endl;
+            std::cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << std::endl;
         }
     }
 }
 
-static Quest getQuestById(int id){
+Quest QuestManager::getQuestById(int id){
     std::vector<Quest> quests = QuestManager::getAllQuests();
     for (const auto& quest : quests) {
         if (quest.getId() == id) {
             return quest;
         }
     }
+    return Quest(-1, "", ' ', "", 0, std::make_pair(0, 0)); // return dummy
     std::cout << "Quest with ID " << id << " not found." << std::endl;
 }

@@ -19,7 +19,7 @@ class Quest {
 
     public:
         Quest(int id, std::string description, char type,
-            std::string objective, int objectiveCount, int targetCount,std::pair<int,int> reward, bool completed);
+            std::string objective, int targetCount, std::pair<int,int> reward);
 
         int getId() const;
         std::string getDescription() const;

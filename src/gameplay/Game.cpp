@@ -261,6 +261,7 @@ void Game::home() {
                 break;
             case 6:
                 QuestManager::showAllQuest();
+                break;
             case 7: {
                 cout << "Masukkan kode cheat: ";
                 string kodeCheat;
@@ -271,7 +272,8 @@ void Game::home() {
                         string rank;
                         cout << "What dungeon rank do you want to go to? ";
                         cin >> rank;
-                        Cheat::finishDungeon(player, &(Dungeon(rank)), QuestManager::getUncompletedDungeonQuests());
+                        Dungeon d(rank);
+                        Cheat::finishDungeon(player, &d, QuestManager::getUncompletedDungeonQuests());
                         break;
                     }
                     case CheatCode::FINISHQUEST:{

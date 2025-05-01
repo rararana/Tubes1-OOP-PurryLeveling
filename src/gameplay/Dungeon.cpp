@@ -274,7 +274,7 @@ void Dungeon::handleAction(int action, int chamberIdx){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;
-                if (idx < chambers[chamberIdx].getMobs().size()) {
+                if (idx < (int) chambers[chamberIdx].getMobs().size()) {
                     Mob* m = chambers[chamberIdx].getMobs()[idx];
                     player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
                     if (m->getCurrentHealth() <= 0) {
@@ -364,7 +364,7 @@ void Dungeon::coinGacha() {
     const int numBoxes = 5;
     int finalPos = rand() % numBoxes;
     int totalFrames = 15 + finalPos; 
-    int pos = 0;
+    int pos;
 
     for (int frame = 0; frame <= totalFrames; ++frame) {
         int pos = frame % numBoxes;
