@@ -5,6 +5,8 @@
 #include <vector>
 #include <string>
 #include <utility>
+#include <thread>
+#include <chrono>
 #include "Chamber.hpp"
 #include "RandomGenerator.hpp"
 
@@ -42,6 +44,7 @@ class Dungeon {
         void setTotalPenalty(int p);
         int getTotalPenalty();
         void finishDungeon();
+        void coinGacha();
 };
 
 #endif //DUNGEON_HPP
