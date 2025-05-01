@@ -252,8 +252,11 @@ void SaveLoad::loadQuestConfig(const string& filePath) {
             int id, objectiveCount, targetCount, rewardExp, rewardGold, completedInt;
             std::string description, objective;
             char type;
-
-            iss >> id >> description >> type >> objective >> objectiveCount >> targetCount >> rewardExp >> rewardGold >> completedInt;
+            
+            iss >> id;
+            iss.ignore(1, '"');
+            std::getline(iss, description, '"');
+            iss >> type >> objective >> objectiveCount >> targetCount >> rewardExp >> rewardGold >> completedInt;
 
             Quest q(id, description, type, objective, objectiveCount, targetCount, {rewardExp, rewardGold}, completedInt == 1);
             Game::getQuestManager().addQuest(q);
@@ -264,6 +267,7 @@ void SaveLoad::loadQuestConfig(const string& filePath) {
     }
 }
 
+
 void SaveLoad::saveQuestConfig(const string& filePath) {
     std::ofstream file(filePath);
     if (file.is_open()) {
@@ -271,7 +275,7 @@ void SaveLoad::saveQuestConfig(const string& filePath) {
         for (size_t i = 0; i < quests.size(); ++i) {
             const Quest& q = quests[i];
             file << q.getId() << " " << q.getDescription() << " " << q.getType() << " "
-                 << q.getObjective() << " " << q.getObjectiveCount() << " " << q.getTargetCount() << " "
+                 << q.getObjective() << " " << " " << q.getTargetCount() << " "
                  << q.getReward().first << " " << q.getReward().second << " " << (q.isCompleted() ? 1 : 0);
             if (i != quests.size() - 1) file << "\n";
         }

@@ -1,0 +1,6 @@
+1 "Kill 5 Goblins" M Goblin 5 100 50 0
+2 "Complete 3 Dungeon E" D E 3 200 100 0
+3 "Collect 3 HealingPotions" I HealingPotion 3 75 30 0
+4 "Slay the Boss M BossGoblin" 1 300 150 0
+5 "Complete 1 Dungeon A" D A 1 400 200 0
+6 "Gather 2 ManaPotions" I ManaPotion 2 50 25 0
