@@ -132,11 +132,11 @@ void Game::init() {
      /* TO DO: add try catch */
      configInit();
     
-     Styling::Home();
+    cout << Styling::PicPerryHome;
     //  Styling::delay(2);
-     Styling::PicPerryHome();
+    cout << Styling::Home;
     //  Styling::delay(2);
- 
+    
      int choice;
      while (true) {
             try {
@@ -223,7 +223,7 @@ void Game::init() {
 void Game::home() {
     int choice;
     while (true) {
-        cout << MenuHeader;
+        cout << Styling::MenuHeader;
         cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7.Cheat\n 8.Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
@@ -231,34 +231,35 @@ void Game::home() {
             case 1:
                 // Profile
                 Styling::delay(1);
-                Styling::ProfileHeader();
+                cout << Styling::ProfileHeader;
                 player->showProfile();
                 break;
             case 2:
                 // Backpack
                 Styling::delay(1);
-                Styling::BackpackHeader();
+                cout << Styling::BackpackHeader;
                 player->getInventory().printBackpack();
                 player->getInventory().menuEquipment();
                 break;
             case 3:
                 // print skill tree and is mau learn? + opsi mau learn apa?
                 Styling::delay(1);
-                Styling::SkillTreeHeader();
+                cout << Styling::SkillTreeHeader;
                 break;
             case 4: 
                 // Shop
                 Styling::delay(1);
-                Styling::ShopHeader();
+                cout << Styling::ShopHeader;
                 Shop::openShopMenu();
                 break;
             case 5: 
                 // Train in Dungeon
                 Styling::delay(1);
-                Styling::dungeonHeader();
+                cout << Styling::DungeonHeader;
                 Game::startDungeon();
                 break;
             case 6:
+                cout << Styling::QuestHeader;
                 QuestManager::showAllQuest();
                 break;
             case 7: {
@@ -404,9 +405,9 @@ void Game::end() {
         cin.clear();
         cin.ignore(1000, '\n');
     }
-    Styling::ExitHeader();
-    Styling::clearFade();
-    Styling::PicPerryExit(); 
+    cout << Styling::ExitHeader;
+    Styling::clearFade(30, 30);
+    cout << Styling::PicPerryExit; 
 }
 
 void Game::cleanGame() {

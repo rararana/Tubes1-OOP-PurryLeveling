@@ -10,6 +10,7 @@
 #include "Chamber.hpp"
 #include "RandomGenerator.hpp"
 #include "Quest.hpp"
+#include "Styling.hpp"
 
 using namespace std;
 
