@@ -367,7 +367,7 @@ void Dungeon::coinGacha() {
     int pos;
 
     for (int frame = 0; frame <= totalFrames; ++frame) {
-        int pos = frame % numBoxes;
+        pos = frame % numBoxes;
 
         system("clear"); 
         std::cout << "[   ] [   ] [   ] [   ] [   ]\n";

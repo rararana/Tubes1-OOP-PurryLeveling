@@ -15,7 +15,6 @@ SkillPath::SkillPath(const SkillPath& other): skillPathName(other.skillPathName)
 //Destructor
 SkillPath::~SkillPath(){
     while(!advancedSkills.empty()){
-        delete advancedSkills.front(); 
         advancedSkills.pop();      
     }
 }

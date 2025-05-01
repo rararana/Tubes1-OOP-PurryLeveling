@@ -236,6 +236,6 @@ Quest QuestManager::getQuestById(int id){
             return quest;
         }
     }
-    return Quest(-1, "", ' ', "", 0, std::make_pair(0, 0)); // return dummy
     std::cout << "Quest with ID " << id << " not found." << std::endl;
+    return Quest(-1, "", ' ', "", 0, std::make_pair(0, 0)); // return dummy
 }

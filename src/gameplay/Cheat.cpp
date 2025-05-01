@@ -5,6 +5,8 @@
 #include "Item.hpp"
 #include "Quest.hpp"
 
+#include <memory>
+
 void Cheat::finishDungeon(std::shared_ptr<Character> player, Dungeon* d, std::vector<Quest> dungeon_quests){
     std::vector<Chamber> ch = d->getChambers();
     for(int i=0; i<(int)ch.size(); i++){

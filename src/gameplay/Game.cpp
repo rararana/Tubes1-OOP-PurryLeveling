@@ -133,9 +133,9 @@ void Game::init() {
      configInit();
     
      Styling::Home();
-     Styling::delay(2);
+    //  Styling::delay(2);
      Styling::PicPerryHome();
-     Styling::delay(2);
+    //  Styling::delay(2);
  
      int choice;
      while (true) {

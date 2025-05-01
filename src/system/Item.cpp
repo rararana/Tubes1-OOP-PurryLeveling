@@ -29,7 +29,7 @@ static int rarityPriceFactor(Rarity rarity) {
 
 /* Item Implementation */
 
-Item::Item(string _id) {
+Item::Item(string _id) : id(_id) {
     auto& itemMap = Game::getItemsConfig();
     auto itemIt = itemMap.find(_id);
     if (itemIt != itemMap.end()) {
@@ -38,7 +38,9 @@ Item::Item(string _id) {
         baseStat = info.getBaseStat();
         rarity = info.getRarity();
         for (string effectName : info.getEffectName()) {
-            effects.push_back(Game::getEffectsConfig(effectName));
+            Effect* effect = Factory::cloneEffect(Game::getEffectsConfig(effectName));
+            effect->setRarity(rarityStatFactor(rarity));
+            effects.push_back(effect);
         }
     
         auto shopMap = Game::getShopConfig();
@@ -54,9 +56,7 @@ Item::Item(string _id) {
 Item::~Item(){
     for(auto eff : effects) {
         delete eff;
-        eff = nullptr;
     }
-    effects.clear();
 }
 
 int Item::getStat() const {
