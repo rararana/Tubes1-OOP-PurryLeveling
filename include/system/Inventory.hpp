@@ -43,7 +43,7 @@ public:
     void menuEquipment();
 
     void equipWeapon(std::shared_ptr<Weapon> weapon);
-    void equipArmor(std::shared_ptr<Armor> armor);
+    void equipArmor(std::shared_ptr<Armor> armor, string type);
     void equipPendant(std::shared_ptr<Pendant> pendant);
 
     vector<pair<bool, string>> getInfoEquipped() const;

@@ -97,7 +97,7 @@ void Character::buyItem(Item& item){
 } 
 void Character::sellItem(Item& item){
     //bool found = false;
-    inventory.removeItem(item.getName(),1);
+    inventory.removeItem(item.getId(),1);
     gold += item.getPrice();
     cout << "You have successfully sold 1 "<< item.getName() << "." << endl;
     cout << "You get " << item.getPrice() << " gold!" << endl;
@@ -119,16 +119,16 @@ void Character::useItem(Item* item, Unit& target) {
     }
 }
 
-void Character::addEquipment(shared_ptr<Item> item, int flag) {
-    if (flag == 1) {
-        if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
-            inventory.equipWeapon(weapon);
-        } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
-            inventory.equipArmor(armor);
-        } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
-            inventory.equipPendant(pendant);
-        }
-    }
+void Character::addEquipment(shared_ptr<Item> item) {
+    // if (flag == 1) {
+    //     if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
+    //         inventory.equipWeapon(weapon);
+    //     } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
+    //         inventory.equipArmor(armor);
+    //     } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
+    //         inventory.equipPendant(pendant);
+    //     }
+    // }
     
     for (Effect* eff : item->getEffects()) {
         if (eff) {
@@ -173,10 +173,11 @@ void Character::showProfile(){
     cout << "Gold          :  " << gold << endl;
     cout << "Skills        :  ";
     int cnt = 0;
+    int size = skills.size();
     for (Skill skill : skills) {
         cout << skill.getSkillName();
         cnt++;
-        if (cnt < skills.size()) {
+        if (cnt < size) {
             cout << ", ";
         } else {
             cout << endl;

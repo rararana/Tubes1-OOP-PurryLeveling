@@ -61,7 +61,7 @@ class Character : public Unit {
         void buyItem(Item& item);
         void sellItem(Item& item);
         void useItem(Item* item, Unit& target);
-        void addEquipment(shared_ptr<Item> item, int flag = 1); //0 dari config
+        void addEquipment(shared_ptr<Item> item);
         void reset();
         Inventory& getInventory();
         void learnSkillPath(int skillPathIdx);

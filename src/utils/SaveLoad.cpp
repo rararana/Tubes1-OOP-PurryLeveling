@@ -291,7 +291,7 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
                     shared_ptr<Pendant> weapon = dynamic_pointer_cast<Pendant>(equip);
                     Game::player->getInventory().setPendant(weapon);
                 }
-                Game::player->addEquipment(equip, 0);
+                Game::player->addEquipment(equip);
             }
         }
 
