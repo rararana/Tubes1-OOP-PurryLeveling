@@ -10,6 +10,8 @@
 #include "Mob.hpp"
 #include "Game.hpp"
 
+#pragma once
+
 class Mob;
 class Item;
 

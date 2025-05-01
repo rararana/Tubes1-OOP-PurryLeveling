@@ -3,14 +3,15 @@
 #include <memory>
 #include <string>
 #include <iostream>
-#include <stdexcept>
+#include <utility>
 #include "Item.hpp"
+#include "InventoryException.hpp"
 
 #pragma once
 
 #define BACKPACK_ROWS 8
-#define BACKPACK_COLS 4;
-#define MAX_STACK 64;
+#define BACKPACK_COLS 4
+#define MAX_STACK 64
 
 using ItemPtr = std::shared_ptr<Item>;
 using BackpackSlot = std::tuple<ItemPtr, int, int, int>; // <item, stack, row, col>
@@ -52,10 +53,6 @@ public:
     Inventory operator+(std::shared_ptr<Item> item) const;
     bool operator==(const Inventory& other) const;           // Inventory == Inventory
 
-    // Generic function untuk mencari Item
-    template<typename T>
-    T findItem(const std::string& id) const;
-
     void insertItemAt(std::shared_ptr<Item> item, int amount, int row, int col);
     bool isValidSlot(int row, int col) const;
     void showItems() const;
@@ -63,4 +60,26 @@ public:
     bool isPotion() const;
     void showPotion() const;
     vector<shared_ptr<Item>> getEquipped() const;
+
+    void setArmorHead(std::shared_ptr<Armor> item);
+    void setArmorBody(std::shared_ptr<Armor> item);
+    void setArmorFoot(std::shared_ptr<Armor> item);
+    void setPendant(std::shared_ptr<Pendant> item);
+    void setWeapon(std::shared_ptr<Weapon> item);
+
+    template<typename T>
+    T findItem(const std::string& id) const;
 };
+
+// Template Generic untuk mencari item
+template<typename T>
+T Inventory::findItem(const std::string& id) const {
+    for (const auto& row : backpack) {
+        for (const auto& slot : row) {
+            if (std::get<0>(slot) && std::get<0>(slot)->getId() == id) {
+                return std::dynamic_pointer_cast<typename T::element_type>(std::get<0>(slot));
+            }
+        }
+    }
+    throw ItemNotFoundException();
+}

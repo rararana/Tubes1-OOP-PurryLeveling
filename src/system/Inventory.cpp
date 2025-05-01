@@ -101,42 +101,46 @@ vector<std::vector<BackpackSlot>> Inventory::getBackpack() const {
 
 void Inventory::printBackpack() const {
     cout << "> BACKPACK\n";
-    cout << "===================[ Inventory ]====================" << endl;
-    cout << "    ";
+    cout << "=======================[ Inventory ]=======================" << endl;
+
+    // Column headers
+    cout << "   |";
     for (char col = 'A'; col < 'A' + 4; ++col)
-        cout << col << "     ";
+        cout << "      " << col << "      |";
     cout << endl;
+
+    cout << "----------------------------------------------------------" << endl;
 
     int emptySlot = 0;
     for (int i = 0; i < 8; ++i) {
-        cout << setw(2) << setfill('0') << (i + 1) << " | ";
+        cout << setw(2) << (i + 1) << " |";
         for (int j = 0; j < 4; ++j) {
             const auto& slot = backpack[i][j];
-            if (get<0>(slot))
-                cout << get<0>(slot)->getId() << " (" << setw(2) << get<1>(slot) << ") | ";
-            else {
-                cout << "         | ";
+            if (get<0>(slot)) {
+                cout << " " << get<0>(slot)->getId() << "    " << "(" << setw(2) << get<1>(slot) << ") |";
+            } else {
+                cout << "             |";
                 ++emptySlot;
             }
         }
         cout << endl;
     }
-    cout << "Total empty slot " << emptySlot << endl;
+
+    cout << "Total empty slots: " << emptySlot << endl;
 }
 
 void Inventory::printEquipped() const {
-    cout << "> EQUIPPED ITEM\n";
     cout << "===================[ Equipped Item ]====================" << endl;
-    cout << "Weapon : " << (equippedWeapon ? equippedWeapon->getName() : "-") << endl;
-    cout << "Armor (Head) : " << (equippedArmorHead ? equippedArmorHead->getName() : "-") << endl;
+    cout << "Weapon        : " << (equippedWeapon ? equippedWeapon->getName() : "-") << endl;
+    cout << "Armor (Head)  : " << (equippedArmorHead ? equippedArmorHead->getName() : "-") << endl;
     cout << "Armor (Body)  : " << (equippedArmorBody ? equippedArmorBody->getName() : "-") << endl;
     cout << "Armor (Leg)   : " << (equippedArmorLegs ? equippedArmorLegs->getName() : "-") << endl;
-    cout << "Pendant        : " << (equippedPendant ? equippedPendant->getName() : "-") << endl;
+    cout << "Pendant       : " << (equippedPendant ? equippedPendant->getName() : "-") << endl;
 }
 
 void Inventory::equipWeapon(shared_ptr<Weapon> weapon) {
     equippedWeapon = weapon;
-    removeItem(weapon->getName(),1);
+    removeItem(weapon->getName(), 1);
 }
 
 void Inventory::equipArmor(shared_ptr<Armor> armor) {
@@ -215,19 +219,6 @@ bool Inventory::operator==(const Inventory& other) const {
     return true;
 }
 
-// Template Generic untuk mencari item
-template<typename T>
-T Inventory::findItem(const std::string& id) const {
-    for (const auto& row : backpack) {
-        for (const auto& slot : row) {
-            if (std::get<0>(slot) && std::get<0>(slot)->getId() == id) {
-                return std::dynamic_pointer_cast<T::element_type>(std::get<0>(slot));
-            }
-        }
-    }
-    throw ItemNotFoundException();
-}
-
 vector<pair<bool, string>> Inventory::getInfoEquipped() const {
     vector<pair<bool, string>> info;
     info.push_back({equippedWeapon != nullptr, equippedWeapon == nullptr ? "" : equippedWeapon->getId()});
@@ -251,16 +242,20 @@ bool Inventory::isValidSlot(int row, int col) const {
 }
 
 void Inventory::showItems() const {
-    cout << "List of Your Items: \n";
-    cout << "No." << "ID" << setw(10) << "Item Name" << setw(25) << "Quantity" << endl;
+    cout << left << setw(5) << "No."
+         << setw(10) << "ID"
+         << setw(25) << "Item Name"
+         << setw(10) << "Quantity" << endl;
+
+    int count = 1;
     for (int i = 0; i < 8; ++i) {
         for (int j = 0; j < 4; ++j) {
             const auto& slot = backpack[i][j];
-            if (get<0>(slot)) { // show Item ID, item name, dan jumlahnya (yang tidak kosong)
-                cout << i + 1 << ". " 
-                << setw(10) << " | " << get<0>(slot)->getId() << " "
-                << setw(25) << " | " << get<0>(slot)->getName() << " "
-                << " | " << get<1>(slot) << ")\n";            
+            if (get<0>(slot)) {
+                cout << left << setw(5) << count++
+                     << setw(10) << get<0>(slot)->getId()
+                     << setw(25) << get<0>(slot)->getName()
+                     << setw(10) << get<1>(slot) << endl;
             }
         }
     }
@@ -323,4 +318,20 @@ vector<shared_ptr<Item>> Inventory::getEquipped() const {
     if (equippedArmorLegs != nullptr) equipped.push_back(equippedArmorLegs);
     if (equippedPendant != nullptr) equipped.push_back(equippedPendant);
     return equipped;
+}
+
+void Inventory::setArmorHead(std::shared_ptr<Armor> item) {
+    equippedArmorHead = item;
+}
+void Inventory::setArmorBody(std::shared_ptr<Armor> item) {
+    equippedArmorBody = item;
+}
+void Inventory::setArmorFoot(std::shared_ptr<Armor> item) {
+    equippedArmorLegs = item;
+}
+void Inventory::setPendant(std::shared_ptr<Pendant> item) {
+    equippedPendant = item;
+}
+void Inventory::setWeapon(std::shared_ptr<Weapon> item) {
+    equippedWeapon= item;
 }

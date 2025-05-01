@@ -64,7 +64,7 @@ map<string, Skill> &Game::getSkillsConfig() {
 map<string, ItemsConfig> &Game::getItemsConfig() {
     return itemsConfig;
 }
-map<string, ShopConfig> &Game::getShopConfig() {
+map<string, ShopConfig> Game::getShopConfig() {
     return shopConfig;
 }
 
@@ -76,7 +76,7 @@ map<string, vector<SkillPath>> &Game::getSkillsPathConfig() {
     return skillPathConfig;
 }
 
-Effect* &Game::getEffectsConfig(string& name) {
+Effect* Game::getEffectsConfig(string& name) {
     return effectsConfig[name];
 }
 
@@ -98,82 +98,92 @@ vector<tuple<int, int, string, int>>& Game::getBackpackConfig() {
 
 void Game::init() {
 
-    configInit();
+
+   try {
+     /* TO DO: add try catch */
+     configInit();
     
-    cout << "Welcome to Purry Levelling!" << endl;
-
-    int choice;
-    while (true) {
-        cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
-        cout << "Your choice (1/2): ";
-        cin >> choice; cout << endl;
-
-        SaveLoad::loadGame(choice);
-
-        // (for debug)
-        for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
-            ItemsConfig& info = it->second;
-            cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
-            for (auto eff : info.getEffectName()) {
-                cout << eff << ", ";
-            }
-            cout << endl;
+     cout << "Welcome to Purry Levelling!" << endl;
+ 
+     int choice;
+     while (true) {
+         cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
+         cout << "Your choice (1/2): ";
+         cin >> choice; cout << endl;
+ 
+        if (choice == 1 || choice == 2) {
+            SaveLoad::loadGame(choice);
+            Shop::setupShopItems();
         }
-        for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
-            ShopConfig& info = it->second;
-            cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
-        }
-
-        if (choice == 1) {
-            // SaveLoad::loadState();
-            break;
-        }
-        if (choice == 2) {
-            bool valid = false;
-            while (!valid) {
-                cout << "Choose your character: " << endl;
-                cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
-                cout << "Your choice (number): ";
-                cin >> choice; cout << endl;
-                cout << "Enter your name: ";
-                string name;
-                cin >> name;
-                switch (choice) {
-                    case 1:
-                        player = make_shared<Fighter>(name);
-                        valid = true;
-                        break;
-                    case 2:
-                        player = make_shared<Mage>(name);
-                        valid = true;
-                        break;
-                    case 3:
-                        player = make_shared<Assassin>(name);
-                        valid = true;
-                        break;
-                    case 4:
-                        player = make_shared<Necromancer>(name);
-                        valid = true;
-                        break;
-                    case 5:
-                        player = make_shared<Berserker>(name);
-                        valid = true;
-                        break;
-                    default:
-                        cout << "Input must between 1-5." << endl;
-                        cin.clear();
-                        cin.ignore(1000, '\n');
-                }
-
-            }
+ 
+         // (for debug)
+         // for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
+         //     ItemsConfig& info = it->second;
+         //     cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
+         //     for (auto eff : info.getEffectName()) {
+         //         cout << eff << ", ";
+         //     }
+         //     cout << endl;
+         // }
+         // for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
+         //     ShopConfig& info = it->second;
+         //     cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
+         // }
+ 
+         if (choice == 1) {
+            Shop::setupShopItems();
             home(); // go to Home
             return;
-        }
-        cout << "Input must between 1-2." << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
-    }
-    
+         }
+ 
+         if (choice == 2) {
+             bool valid = false;
+             while (!valid) {
+                 cout << "Choose your character: " << endl;
+                 cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
+                 cout << "Your choice (number): ";
+                 cin >> choice; cout << endl;
+                 cout << "Enter your name: ";
+                 string name;
+                 cin >> name;
+                 switch (choice) {
+                     case 1:
+                         player = make_shared<Fighter>(name);
+                         valid = true;
+                         break;
+                     case 2:
+                         player = make_shared<Mage>(name);
+                         valid = true;
+                         break;
+                     case 3:
+                         player = make_shared<Assassin>(name);
+                         valid = true;
+                         break;
+                     case 4:
+                         player = make_shared<Necromancer>(name);
+                         valid = true;
+                         break;
+                     case 5:
+                         player = make_shared<Berserker>(name);
+                         valid = true;
+                         break;
+                     default:
+                         cout << "Input must between 1-5." << endl;
+                         cin.clear();
+                         cin.ignore(1000, '\n');
+                 }
+ 
+             }
+             home(); // go to Home
+             return;
+         }
+         cout << "Input must between 1-2." << endl;
+         cin.clear();
+         cin.ignore(1000, '\n');
+     }
+   } catch (exception& e) {
+        cout << e.what() << endl;
+   }
 
 }
 
@@ -186,21 +196,23 @@ void Game::home() {
         cin >> choice; cout << endl;
         switch (choice) {
             case 1:
-                // print profile/character info, equipped items
+                // Profile
+                player->showProfile();
                 break;
             case 2:
-                // backpack
+                // Backpack
                 player->getInventory().printBackpack();
                 break;
             case 3:
                 // print skill tree and is mau learn? + opsi mau learn apa?
                 break;
             case 4: 
-                // go to shop, leaving Game::home()
+                // Shop
                 Shop::openShopMenu();
                 break;
             case 5: 
-                // enter dungeon, leaving Game::home()
+                // Train in Dungeon
+                Game::startDungeon();
                 break;
             case 6:
                 end();
@@ -252,18 +264,24 @@ void Game::end() {
         if (choice == 'y') {
             SaveLoad::saveGame();
             cout << "See you later!" << endl;
-            // delete player;
             return;
         }
         if (choice == 'n') {
             cout << "See you later!" << endl;
-            // delete player;
             return;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
     }
+}
+
+void Game::cleanGame() {
+    // delete effectConfig
+    for (auto& effect : effectsConfig) {
+        delete effect.second;
+    }
+    effectsConfig.clear();
 }
 
 void Game::configInit() {
@@ -382,4 +400,6 @@ void Game::configInit() {
     skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 2", "Heavy Swing"));
     skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Earth Break"]);
     skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Groundbreaker"]);
+
+    cout << "DONE INIT CONFIG\n" << endl;
 }

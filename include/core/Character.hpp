@@ -5,6 +5,7 @@
 #include "Inventory.hpp"
 #include "Factory.hpp"
 
+#pragma once
 
 enum class CharacterType {
     Assassin,
@@ -59,10 +60,11 @@ class Character : public Unit {
         virtual void levelUp();
         void buyItem(Item& item);
         void sellItem(Item& item);
-        void useItem(Item& item, Unit& target);
-        void addEquipment(shared_ptr<Item> item);
+        void useItem(Item* item, Unit& target);
+        void addEquipment(shared_ptr<Item> item, int flag = 1); //0 dari config
         void reset();
         Inventory& getInventory();
         void learnSkillPath(int skillPathIdx);
+        void showProfile();
 };
 #endif

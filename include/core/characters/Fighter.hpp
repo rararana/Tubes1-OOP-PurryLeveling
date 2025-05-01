@@ -3,6 +3,8 @@
 #include "Character.hpp"
 #include "RandomGenerator.hpp"
 
+#pragma once
+
 class Fighter : public Character {
     private:
         float blockChance;
@@ -34,6 +36,5 @@ class Fighter : public Character {
         void takeDamage(int damage) override;
         void useSkill(Skill& skillName, Unit& target) ;
         void levelUp() override;
-        void reset() override;
 };
 #endif

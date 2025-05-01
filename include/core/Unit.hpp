@@ -1,6 +1,8 @@
 #ifndef UNIT_HPP
 #define UNIT_HPP
 
+#pragma once
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -17,6 +19,7 @@
 #define DEFAULT_STRENGTH 10
 #define DEFAULT_INTELLIGENCE 10
 #define DEFAULT_AGILITY 10
+
 
 class Unit {
     protected:

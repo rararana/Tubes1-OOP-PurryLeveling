@@ -1,7 +1,8 @@
+#include "Inventory.hpp"
 #include "Shop.hpp"
 #include "Game.hpp"
 #include "Config.hpp"
-#include "Item.cpp"  // untuk rarityToChar dan akses Rarity
+#include "Item.hpp"
 #include "ShopException.hpp"
 #include "Factory.hpp"
 #include <iostream>
@@ -9,13 +10,21 @@
 
 using namespace std;
 
-std::map<std::string, ShopConfig> Shop::shopItems = Game::getShopConfig(); 
+std::map<std::string, ShopConfig> Shop::shopItems;
+
+void Shop::setupShopItems() {
+    shopItems = Game::getShopConfig();
+}
+
+int Shop::getShopItemsStock(string name) {
+    return shopItems[name].getStock();
+}
 
 void Shop::openShopMenu() {
     while (true) {
         try {
             cout << "Choose action:\n";
-            cout << "1. Buy Item\n2. Sell Item\n3. Exit Shop\n";
+            cout << " 1. Buy Item\n 2. Sell Item\n 3. Exit Shop\n";
             cout << "Your choice (num): ";
             int mainChoice;
             cin >> mainChoice;
@@ -49,7 +58,9 @@ void Shop::openShopMenu() {
 
                 vector<string> itemNamesOfType;
                 for (const auto& [itemName, shopItem] : shopMap) {
-                    auto it = itemMap.find(itemName);
+                    cout << "Cek: "<< itemName << endl;
+                    string id = Item::getId(itemName);
+                    auto it = itemMap.find(id);
                     if (it != itemMap.end() && it->second.getType() == selectedType) {
                         itemNamesOfType.push_back(itemName);
                     }
@@ -124,7 +135,6 @@ void Shop::openShopMenu() {
                 shopItems.at(selectedItem).minusStock(qty);
 
                 cout << "Your remaining gold: " << Game::getPlayer()->getGold() << "\n\n";
-
             } else if (mainChoice == 2) {
                 // Menu jual
                 sellItemMenu();
@@ -138,9 +148,6 @@ void Shop::openShopMenu() {
 }
 
 void Shop::restockShop() {
-    auto& shopMap = shopItems;
-    auto& itemMap = Game::getItemsConfig();
-
     for (auto& item : shopItems) {
         item.second.setStock(Game::getShopConfig()[item.first].getStock()); // restock back to config
     }

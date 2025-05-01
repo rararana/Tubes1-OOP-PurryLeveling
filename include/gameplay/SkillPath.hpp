@@ -8,6 +8,8 @@
 #include <queue>
 using namespace std;
 
+#pragma once
+
 class SkillPath {
 private:
     const string skillPathName;

@@ -1,6 +1,8 @@
 #ifndef MOB_HPP
 #define MOB_HPP
 
+#pragma once
+
 #include <string>
 #include "Unit.hpp"
 #include "Skill.hpp"

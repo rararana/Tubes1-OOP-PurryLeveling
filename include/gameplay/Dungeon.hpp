@@ -8,8 +8,9 @@
 #include "Chamber.hpp"
 #include "RandomGenerator.hpp"
 
-using namespace std;
+#pragma once
 
+using namespace std;
 
 class Dungeon {
     protected:

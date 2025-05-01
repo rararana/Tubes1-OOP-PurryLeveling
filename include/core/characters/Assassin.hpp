@@ -3,6 +3,8 @@
 #include "Character.hpp"
 #include "RandomGenerator.hpp"
 
+#pragma once
+
 class Assassin : public Character {
     private:
         float criticalChance;
@@ -37,6 +39,5 @@ class Assassin : public Character {
         void attack(Unit& target) override;
         void takeDamage(int damage) override;
         void levelUp() override;
-        void reset() override;
 };
 #endif

@@ -23,14 +23,7 @@ damage(other.damage), manaCost(other.manaCost), effectChance(other.effectChance)
 }
 
 //Destructor
-Skill::~Skill(){
-    for(int i = 0; i < effectCount; i++){
-        if(effects[i]){
-            delete effects[i];
-            effects[i] = nullptr;
-        }
-    }
-}
+Skill::~Skill(){}
 
 //Assignment operator
 Skill& Skill::operator=(const Skill& other){

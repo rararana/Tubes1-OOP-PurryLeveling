@@ -3,6 +3,8 @@
 
 #include <random>
 
+#pragma once
+
 class RandomGenerator {
 private:
     static std::random_device rd;

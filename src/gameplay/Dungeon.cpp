@@ -2,6 +2,7 @@
 #include <vector>
 #include <string>
 #include "Dungeon.hpp"
+#include "Inventory.hpp"
 #include "Game.hpp"
 #include "Mob.hpp"
 #include "Character.hpp"
@@ -236,8 +237,8 @@ void Dungeon::handleAction(int action, int chamberIdx){
             string potionChoice;
             cout << "What potion do you want to choose?" << endl;
             cin >> potionChoice;
-            Potion t = player->getInventory().findItem<std::string>(potionChoice);
-            if (t.toTarget()){
+            Item* t = player->getInventory().findItem<shared_ptr<Item>>(potionChoice).get();
+            if (t->toTarget()){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;

@@ -4,6 +4,7 @@
 #include "SaveLoadException.hpp"
 #include "Item.hpp"
 #include "Inventory.hpp"
+#include "Shop.hpp"
 #include <sstream>
 
 using namespace std;
@@ -77,6 +78,7 @@ void SaveLoad::loadGame(int type) {
         }
 
         cout << "Load success!" << endl;
+
     } catch (const FailedOpenFile& e) {
         cout << e.what() << e.getFileName() << endl;
     }
@@ -101,6 +103,13 @@ void SaveLoad::loadItemsConfig(const string& filePath) {
             Game::itemsConfig.insert({itemID, item});
         }
         file.close();
+
+        // debug
+        cout << "\nLoad Item Success!" << endl;
+        for (auto& item : Game::getItemsConfig()) {
+            cout << item.first << " - " << item.second.getName() << endl;
+        }
+
     } else {
         throw FailedOpenFile(filePath);
     }
@@ -119,6 +128,12 @@ void SaveLoad::loadShopConfig(const string& filePath) {
             Game::shopConfig.insert({itemName, ShopConfig(itemName, convertRarity(rarity), basePrice, stock)});
         }
         file.close();
+
+        cout << "\nLoad Shop Success!" << endl;
+        for (auto& item : Game::getShopConfig()) {
+            cout << item.second.getItemName() << endl;
+        }
+
     } else {
         throw FailedOpenFile(filePath);
     }
@@ -137,6 +152,12 @@ void SaveLoad::loadMobLootConfig(const string& filePath) {
             Game::mobLoot.insert({mobName, {idItem, chance}});
         }
         file.close();
+
+        cout << "\nLoad Mob Loot Success!" << endl;
+        for (auto& mob : Game::getMobLoot()) {
+            cout << mob.first << " - " << mob.second.first  << endl;
+        }
+
     } else {
         throw FailedOpenFile(filePath);
     }
@@ -156,6 +177,12 @@ void SaveLoad::loadBackpackConfig(const string& filePath) {
             Game::backpackConfig.push_back({row, col, idItem, totStack});
         }
         file.close();
+
+        cout << "\nLoad Backpack Success!" << endl;
+        for (auto& item : Game::getBackpackConfig()) {
+            cout << get<2>(item) << " - " << get<3>(item) << endl;
+        }
+
     } else {
         throw FailedOpenFile(filePath);
     }
@@ -174,6 +201,13 @@ void SaveLoad::loadEquipmentConfig(const string& filePath) {
             Game::equipmentConfig.insert({equipType, itemId});
         }
         file.close();
+
+        cout << "\nLoad Equipment Success!" << endl;
+        for (auto& item : Game::getEquipmentConfig()) {
+            cout << item.first << " - " << item.second << endl;
+        }
+        cout << endl;
+
     } else {
         throw FailedOpenFile(filePath);
     }
@@ -224,19 +258,35 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
             int row = get<0>(entry);
             int col = get<1>(entry);
             const string& idItem = get<2>(entry);
+
             int totStack = get<3>(entry);
             shared_ptr<Item> item = Factory::createItem(idItem);
 
             Game::player->getInventory().insertItemAt(item, totStack, row, col);
         }
-        
+
+        // setup equipment: w - ah - ab - af - 
         for (auto& equipment : Game::getEquipmentConfig()) {
             if (equipment.second != "") {
-                Game::player->addEquipment(Factory::createItem(equipment.first));
+                shared_ptr<Item> equip = Factory::createItem(equipment.second);
+                if (equipment.first == "ARMOR_HEAD") {
+                    shared_ptr<Armor> weapon = dynamic_pointer_cast<Armor>(equip);
+                    weapon->setArmorType("Head");
+                } else  if (equipment.first == "ARMOR_BODY") {
+                    shared_ptr<Armor> weapon = dynamic_pointer_cast<Armor>(equip);
+                    weapon->setArmorType("Body");
+                } else  if (equipment.first == "ARMOR_FOOT") {
+                    shared_ptr<Armor> weapon = dynamic_pointer_cast<Armor>(equip);
+                    weapon->setArmorType("Foot");
+                }
+                
+                Game::player->addEquipment(equip, 0);
             }
         }
 
         file.close();
+        cout << "Load Player Success!" << endl;
+
     } else {
         throw FailedOpenFile(filePath);
     }
@@ -278,6 +328,27 @@ void SaveLoad::saveItemsConfig(const string& filePath) {
             for (auto& effect : item.second.getEffectName()) {
                 file << effect;
             }
+            count++;
+            if (count != size) file << "\n";
+        }
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
+
+void SaveLoad::saveShopConfig(const string& filePath) {
+    //#<Item Name> <Item Rarity> <Base Price> <Stock>
+    ofstream file(filePath);
+    if (file.is_open()) {
+        auto& items = Game::getShopConfig();
+        string name;
+        int count = 0;
+        int size = items.size();
+        for (auto& item : items) {
+            name = item.second.getItemName();
+            file << name << " " << convertRaritytoString(item.second.getRarity()) << " " <<
+            item.second.getBasePrice() << " " << Shop::getShopItemsStock(name);
             count++;
             if (count != size) file << "\n";
         }

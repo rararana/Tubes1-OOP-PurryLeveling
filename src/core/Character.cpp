@@ -103,12 +103,12 @@ void Character::sellItem(Item& item){
     cout << "You get " << item.getPrice() << " gold!" << endl;
 }
 
-void Character::useItem(Item& item, Unit& target) {
+void Character::useItem(Item* item, Unit& target) {
     //TO DO: CEK YAA PLS PLS
     Unit::handleEffects(&target);
-    inventory.useItem(item.getId());
-    for (const auto& eff : item.getEffects()) {
-        eff->setRarity(Item::rarityStatFactor(item.getRarity()));
+    inventory.useItem(item->getId());
+    for (const auto& eff : item->getEffects()) {
+        eff->setRarity(Item::rarityStatFactor(item->getRarity()));
         if(!eff->getTarget()){ // targetnya lawan
             target.addEffect(eff); 
             eff->apply(&target);
@@ -119,20 +119,23 @@ void Character::useItem(Item& item, Unit& target) {
     }
 }
 
-void Character::addEquipment(shared_ptr<Item> item) {
-    if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
-        inventory.equipWeapon(weapon);
-    } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
-        inventory.equipArmor(armor);
-    } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
-        inventory.equipPendant(pendant);
+void Character::addEquipment(shared_ptr<Item> item, int flag) {
+    if (flag == 1) {
+        if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
+            inventory.equipWeapon(weapon);
+        } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
+            inventory.equipArmor(armor);
+        } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
+            inventory.equipPendant(pendant);
+        }
     }
     
-    for (const Effect* eff : item->getEffects()) {
-        // TO DO: change from factory
-        Effect* effect = Factory::cloneEffect(eff).get();
-        effect->setDuration(MAX_BATTLE_TURN);
-        addEffect(effect);
+    for (Effect* eff : item->getEffects()) {
+        if (eff) {
+            Effect* effect = Factory::cloneEffect(eff);
+            effect->setDuration(MAX_BATTLE_TURN);
+            addEffect(effect);
+        }
     }
 }
 
@@ -145,7 +148,7 @@ void Character::reset() {
     for (auto& equip : inventory.getEquipped()){
         for (const Effect* eff : equip->getEffects()) {
             // TO DO: change from factory
-            Effect* effect = Factory::cloneEffect(eff).get();
+            Effect* effect = Factory::cloneEffect(eff);
             effect->setDuration(MAX_BATTLE_TURN);
             addEffect(effect);
         }
@@ -154,4 +157,21 @@ void Character::reset() {
 
 void Character::learnSkillPath(int idx) {
     skillPaths[idx].learn();
+}
+
+Inventory& Character::getInventory() {
+    return inventory;
+}
+
+void Character::showProfile(){
+    cout << "===================[    Profile    ]====================" << endl;
+    cout << "Name          :  " << getName() << endl;
+    cout << "Level         :  " << getLevel() << endl;
+    cout << "Type          :  " << getType() << endl;
+    cout << "Exp           :  " << getExp() << endl;
+    cout << "Mastery       :  " << getMastery() << endl;
+    cout << "Gold          :  " << getGold() << endl;
+    inventory.printEquipped();
+
+    cout << "Note: use and remove equipment through Backpack menu." << endl;
 }
