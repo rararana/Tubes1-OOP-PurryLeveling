@@ -75,14 +75,17 @@ void Cheat::levelUp(int amount, Character* player){
 
 void Cheat::unlockSkillPath(Character* player){
     std::vector<SkillPath> st = player->getSkillTree();
-    std::vector<Effect*> eff = player->getActiveEffects();
+    std::vector<Skill> sk = player->getSkills();
     for(int i=0; i<st.size(); i++){
         while(!st[i].getAdvancedSkills().empty()){
             player->addSkill(Game::getSkillsConfig()[st[i].learn().getSkillName()]);
             st[i].learn();
         }
-        auto it = find(eff.begin(), eff.end(), st[i].learn().getSkillName());
-        eff.erase(it);
+        std::string baseSkillName = st[i].getBaseSkill(); 
+        auto it = std::find_if(sk.begin(), sk.end(), [&](const Skill& s) {
+            return s.getSkillName() == baseSkillName;
+        });
+                sk.erase(it);
     }
     std::cout << "All skills in skill path is successfully unlocked!" << endl;
 }

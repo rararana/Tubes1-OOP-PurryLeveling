@@ -153,7 +153,7 @@ std::vector<Quest> QuestManager::getUncompletedItemQuests() {
     return quests;
 }
 
-void QuestManager::showAllQuest() const{
+void QuestManager::showAllQuest(){
     std::cout << "QUESTS" << std::endl;
     std::cout << "Dungeon Quests:" << std::endl;
     for (const auto& quest : getUncompletedDungeonQuests()) {

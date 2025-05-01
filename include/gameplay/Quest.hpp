@@ -49,7 +49,7 @@ class QuestManager {
         static std::vector<Quest> getUncompletedDungeonQuests();
         static std::vector<Quest> getUncompletedMobQuests();
         static std::vector<Quest> getUncompletedItemQuests();
-        void showAllQuest() const;
+        static void showAllQuest();
         static void notifyEvent(const char eventType, std::string objective);
         static void checkComplete();
 };

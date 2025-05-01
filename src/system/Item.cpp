@@ -29,7 +29,7 @@ static int rarityPriceFactor(Rarity rarity) {
 
 /* Item Implementation */
 
-Item::Item(string _id) : id(_id) {
+Item::Item(string _id) {
     auto& itemMap = Game::getItemsConfig();
     auto itemIt = itemMap.find(_id);
     if (itemIt != itemMap.end()) {
@@ -38,9 +38,7 @@ Item::Item(string _id) : id(_id) {
         baseStat = info.getBaseStat();
         rarity = info.getRarity();
         for (string effectName : info.getEffectName()) {
-            Effect* effect = Factory::cloneEffect(Game::getEffectsConfig(effectName));
-            effect->setRarity(rarityStatFactor(rarity));
-            effects.push_back(effect);
+            effects.push_back(Game::getEffectsConfig(effectName));
         }
     
         auto shopMap = Game::getShopConfig();
@@ -54,9 +52,11 @@ Item::Item(string _id) : id(_id) {
 }
 
 Item::~Item(){
-    for (Effect* e : effects) {
-        delete e;
+    for(auto eff : effects) {
+        delete eff;
+        eff = nullptr;
     }
+    effects.clear();
 }
 
 int Item::getStat() const {
@@ -85,6 +85,14 @@ string Item::getName() const {
     return name;
 }
 
+const vector<Effect*>& Item::getEffects() const{
+    return effects;
+}
+
+void Item::setRarity(Rarity _rarity){
+    rarity = _rarity;
+}
+
 bool Item::toTarget(){
     for(auto effect : effects){
         if (!effect->getTarget()){
@@ -94,23 +102,22 @@ bool Item::toTarget(){
     return false;
 }
 
-vector<Effect*> Item::getEffects() const {
-    return effects;
-}
-
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}
+Weapon::~Weapon() {Item::~Item();}
 ItemType Weapon::getType() const { return ItemType::Weapon; }
 
 /* Potion Implementation */
 
 Potion::Potion(string _id) : Item(_id) {}
+Potion::~Potion() {Item::~Item();}
 ItemType Potion::getType() const { return ItemType::Potion; }
 
 /* Pendant Implementation */
 
 Pendant::Pendant(string _id) : Item(_id) {}
+Pendant::~Pendant() {Item::~Item();}
 ItemType Pendant::getType() const { return ItemType::Pendant; }
 
 /* Armor Implementation */
@@ -118,9 +125,10 @@ ItemType Pendant::getType() const { return ItemType::Pendant; }
 Armor::Armor(string _id) : Item(_id) {
         armorType = "Body"; // default is body
     }
+Armor::~Armor() {Item::~Item();}
 ItemType Armor::getType() const { return ItemType::Armor; }
 
-void Armor::setArmorType(string _armorType) {
+void Armor::setArmorType(const std::string _armorType) {
     armorType = _armorType;
 }
 

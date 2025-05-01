@@ -297,7 +297,8 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
 
     } else {
         throw FailedOpenFile(filePath);
-    }
+ 
+   }
 }
 
 
