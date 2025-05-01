@@ -195,6 +195,10 @@ bool Dungeon::isFinished(){
     return true;
 }
 
+std::string Dungeon::getRank() const {
+    return rank;
+}
+
 void Dungeon::showStats(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
     std::cout << " [HP:" << player->getCurrentHealth()
@@ -239,8 +243,9 @@ void Dungeon::handleAction(int action, int chamberIdx){
             string potionChoice;
             cout << "What potion do you want to choose?" << endl;
             cin >> potionChoice;
-            Item* t = player->getInventory().findItem<Item *>(potionChoice);
-            if (t->toTarget()){
+            std::shared_ptr<Item> item = player->getInventory().findItem<std::shared_ptr<Item>>(potionChoice);
+            Item* t = item.get();
+            if (item->toTarget()){
                 std::cout << "Select target's index: ";
                 int idx; 
                 std::cin >> idx;
@@ -324,9 +329,76 @@ void Dungeon::finishDungeon(){
         player->addGold(getTotalReward().second);
         std::cout << getTotalReward().second << " gold" << std::endl;
         std::cout << "Current exp: " << player->getExp() << std::endl;
+        std::cout << "You can now gacha for coins." << endl;
+        std::cout << "Win big or go home!" << endl;
+        std::cout << "Will you win the GRAND PRIZE 300 coins?" << endl;
+        std::cout << "Cost: 50 coins" << endl;
+        std::cout << "Do you want to gacha for coins? (y/n)" << endl;
+        char choice;
+        std::cin >> choice;
+        if (choice == 'y' || choice == 'Y') {
+            std::cout << "Giving luck a chance I see." << endl;
+            coinGacha();
+        } else {
+            std::cout << "You chose not to gacha." << endl;
+        }
     } else {
         std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
         std::cout << "Current gold: " << player->getGold() << " gold" << endl;
         player->addGold((-1) * getTotalPenalty());
     }
+}
+
+void Dungeon::coinGacha() {
+    std::shared_ptr<Character> player = Game::getPlayer();
+    int coin = player->getGold();
+    int gachaCost = 50;
+
+    if (coin < gachaCost) {
+        std::cout << "Not enough coins!" << std::endl;
+        return;
+    }
+
+    player->addGold(-gachaCost);
+
+    const int numBoxes = 5;
+    int finalPos = rand() % numBoxes;
+    int totalFrames = 15 + finalPos; 
+    int pos = 0;
+
+    for (int frame = 0; frame <= totalFrames; ++frame) {
+        int pos = frame % numBoxes;
+
+        system("clear"); 
+        std::cout << "[   ] [   ] [   ] [   ] [   ]\n";
+        for (int i = 0; i < numBoxes; ++i) {
+            if (i == pos)
+                std::cout << "  ↑   ";
+            else
+                std::cout << "      ";
+        }
+        std::cout << "\n";
+        std::this_thread::sleep_for(std::chrono::milliseconds(100 + frame * 10));
+    }
+
+    // hasil akhir
+    system("clear");
+    std::cout << "[   ] [   ] [   ] [   ] [   ]\n";
+    for (int i = 0; i < numBoxes; ++i) {
+        if (i == finalPos)
+            std::cout << "  ↑   ";
+        else
+            std::cout << "      ";
+    }
+    std::cout << "\n";
+
+    float winGacha = RandomGenerator::getFloatRandomValue();
+    if (winGacha < 0.8) {
+        std::cout << "Ouch, you only get 5 coins\n";
+        player->addGold(5);
+    } else {
+        std::cout << "Congratulations! You win 300 coins\n";
+        player->addGold(300);
+    }
+    std::cout << "Current coins: " << player->getGold() << std::endl;
 }
