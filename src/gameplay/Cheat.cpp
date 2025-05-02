@@ -7,29 +7,24 @@
 
 #include <memory>
 
-void Cheat::finishDungeon(std::shared_ptr<Character> player, Dungeon* d, std::vector<Quest> dungeon_quests){
+void Cheat::finishDungeon(std::shared_ptr<Character> player, Dungeon* d){
     std::vector<Chamber> ch = d->getChambers();
     for(int i=0; i<(int)ch.size(); i++){
         ch[i].setClearedCheat(true);
     }
-    string rank = d->getRank();
-    for(int i=0; i<(int)dungeon_quests.size(); i++){
-        if(dungeon_quests[i].getObjective() == rank && !dungeon_quests[i].isCompleted()){
-            dungeon_quests[i].addCount();
-        }
-        if(dungeon_quests[i].getObjectiveCount() >= dungeon_quests[i].getTargetCount()){
-            dungeon_quests[i].markAsCompleted();
-            player->addExp(dungeon_quests[i].getReward().first);
-            player->setGold(player->getGold()+dungeon_quests[i].getReward().second);
-        }
-    }
+    QuestManager& qm = Game::getQuestManager();
+    qm.notifyEvent('D', d->getRank());   
+    qm.checkComplete(); 
     std::cout << "The dungeon falls silent. Your conquest is complete." << endl;
 }
 
-void Cheat::finishQuest(std::shared_ptr<Character> player, Quest dungeon_quest){
-    dungeon_quest.markAsCompleted();
-    player->addExp(dungeon_quest.getReward().first);
-    player->setGold(player->getGold()+dungeon_quest.getReward().second);
+void Cheat::finishQuest(std::shared_ptr<Character> player, Quest* dungeon_quest){
+    dungeon_quest->markAsCompleted();
+    for (int i=0; i < dungeon_quest->getTargetCount(); i++){
+        dungeon_quest->addCount();
+    }
+    player->addExp(dungeon_quest->getReward().first);
+    player->setGold(player->getGold()+dungeon_quest->getReward().second);
     std::cout << "From promise to glory, your mission is complete." << endl;
 }
 
@@ -72,7 +67,7 @@ void Cheat::godMode(std::shared_ptr<Character> player) {
 
 void Cheat::levelUp(int amount, std::shared_ptr<Character> player){
     player->setLevel(player->getLevel()+amount);
-    std::cout << "All skills in skill path is successfully unlocked!" << endl;
+    std::cout << "You are now at level "<< player->getLevel()+amount << endl;
 }
 
 void Cheat::unlockSkillPath(std::shared_ptr<Character> player){

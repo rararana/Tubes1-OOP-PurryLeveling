@@ -45,6 +45,7 @@
 
 #include <iostream>
 #include <string>
+#include <limits>
 
 using namespace std;
 
@@ -273,7 +274,7 @@ void Game::home() {
                         cout << "What dungeon rank do you want to go to? ";
                         cin >> rank;
                         Dungeon d(rank);
-                        Cheat::finishDungeon(player, &d, QuestManager::getUncompletedDungeonQuests());
+                        Cheat::finishDungeon(player, &d);
                         break;
                     }
                     case CheatCode::FINISHQUEST:{
@@ -281,7 +282,7 @@ void Game::home() {
                         cout << "What quest do you want to finish? (Write the QuestId) ";
                         int id;
                         cin >> id;
-                        Quest quest = QuestManager::getQuestById(id);
+                        Quest* quest = QuestManager::getQuestById(id);
                         Cheat::finishQuest(player, quest);
                         break;
                     }
@@ -300,12 +301,16 @@ void Game::home() {
                         break;
                     }
                     case CheatCode::ADDGOLD:{
-                        cout << "How much gold do you want to add? ";
                         int gold;
-                        cin >> gold;
-                        if (gold < 0) {
-                            cout << "Input must be positive." << endl;
-                            break;
+                        while (true){
+                            std::cout << "How much gold do you want to add? ";
+                            if (std::cin >> gold && gold >= 0) {    
+                                break;
+                            }   
+                            std::cout << "Input must be a positive whole number, and not too big, please!\n";
+
+                            std::cin.clear();
+                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                         }
                         Cheat::addGold(gold, player);
                         break;
@@ -317,12 +322,16 @@ void Game::home() {
                         Cheat::godMode(player);
                         break;
                     case CheatCode::LEVELUP:{
-                        cout << "how much level do you want to add? ";
                         int level;
-                        cin >> level;
-                        if (level < 0) {
-                            cout << "Input must be positive." << endl;
-                            break;
+                        while (true){
+                            std::cout << "How many level do you want to add? ";
+                            if (std::cin >> level && level >= 0)   {       
+                                break;
+                            }
+                            std::cout << "Input must be a positive whole number, and not too big, please!\n";
+
+                            std::cin.clear();
+                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
                         }
                         Cheat::levelUp(level, player);
                         break;
