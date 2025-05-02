@@ -26,7 +26,6 @@ vector<tuple<string, int, string, float>> bossMobData = {
 Mob::Mob(string name, int healVal, int _level) 
     : Unit(name), healValue(healVal) {
     setLevel(_level);
-    addSkill(Game::getSkillsConfig()["HealMob"]);
     skillChance.push_back(0.05);
     auto lootItem = Game::getMobLoot().find(name);
     if (lootItem != Game::getMobLoot().end()) {
@@ -64,6 +63,8 @@ BasicMob::BasicMob(int id, int _level, int scalingFactor)
     setStrength(scalingFactor * (DEFAULT_STRENGTH + (3*_level)));
     setIntelligence(scalingFactor * (DEFAULT_INTELLIGENCE + (3*_level)));
     setAgility(scalingFactor * (DEFAULT_AGILITY + (3*_level)));
+    addSkill(Game::getSkillsConfig()["HealMob"]);
+    skillChance.push_back(0.05);
     addSkill(Game::getSkillsConfig()[skill]);
     skillChance.push_back(get<3>(basicMobData[id]));
 }
@@ -77,7 +78,5 @@ BossMob::BossMob(int id, int _level, int scalingFactor)
     setMaxHealth(MAX_HEALTH_BOSS);
     setMaxMana(MAX_MANA_BOSS);
     setAttackDamage(DAMAGE_BOSS);
-    addSkill(Game::getSkillsConfig()[skill]);
-    skillChance.push_back(0.05);
     addSkill(Game::getSkillsConfig()["RageMob"]); // rage mob always last, skills[2]
 }
