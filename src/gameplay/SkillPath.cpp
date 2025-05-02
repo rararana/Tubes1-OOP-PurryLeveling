@@ -13,11 +13,7 @@ SkillPath::SkillPath(const SkillPath& other): skillPathName(other.skillPathName)
 }
 
 //Destructor
-SkillPath::~SkillPath(){
-    while(!advancedSkills.empty()){
-        advancedSkills.pop();      
-    }
-}
+SkillPath::~SkillPath(){}
 
 //Assignment operator
 SkillPath& SkillPath::operator=(const SkillPath& other){

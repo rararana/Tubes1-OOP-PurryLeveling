@@ -58,12 +58,6 @@ Unit::~Unit(){
     for (Effect* effect : activeEffects) {
         delete effect;
     }
-    activeEffects.clear();
-
-    for (SkillPath* path : skillPaths) {
-        delete path;
-    }
-    skillPaths.clear();
 }
 
 // getters

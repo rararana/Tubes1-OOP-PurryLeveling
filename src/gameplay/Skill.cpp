@@ -24,7 +24,7 @@ damage(other.damage), manaCost(other.manaCost), effectChance(other.effectChance)
 
 //Destructor
 Skill::~Skill(){
-    for (auto& effect : effects) {
+    for (Effect* effect : effects) {
         delete effect;  // Delete each Effect object in the vector
     }
 }
