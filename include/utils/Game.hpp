@@ -33,7 +33,7 @@ class Game {
         static map<string, pair<string, float>> mobLoot; // <mobName, <item id, chanceLoot>>
         static map<string, Effect*> effectsConfig; // key = name
         static vector<tuple<int, int, string, int>> backpackConfig;
-        static map<string, string> equipmentConfig;
+        static map<string, pair<string, string>> equipmentConfig;
         static map<string, vector<SkillPath>> skillPathConfig;
         static QuestManager questManager;
 
@@ -41,7 +41,7 @@ class Game {
         static shared_ptr<Character> player;
 
     public:
-        ~Game();
+        // ~Game();
         static void init();
         static void home();
         static void end();
@@ -54,7 +54,7 @@ class Game {
         static map<string, Effect*> &getEffectsConfig();
         static Effect* getEffectsConfig(string& name);
         static map<string, vector<SkillPath>> &getSkillsPathConfig();
-        static map<string, string>& getEquipmentConfig();
+        static map<string, pair<string, string>>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
         static QuestManager& getQuestManager();
         static void configInit();
