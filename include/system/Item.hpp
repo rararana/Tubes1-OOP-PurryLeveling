@@ -46,8 +46,8 @@ class Item {
         
         // Operator Overloading untuk ==
         bool operator==(const Item& other) const {
-            return id == other.id; // Item dianggap sama kalau id sama
-        }
+            return id == other.id && rarity == other.rarity; // Item dianggap sama kalau id n rarity sama 
+                    }
         static string getId(const string& itemName);
         bool toTarget();
 };

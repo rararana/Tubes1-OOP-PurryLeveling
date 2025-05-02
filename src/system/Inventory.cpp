@@ -5,6 +5,18 @@
 
 using namespace std;
 
+static string convertRaritytoString(Rarity rarity) {
+    switch (rarity) {
+        case Rarity::Common     : return "E";
+        case Rarity::Uncommon   : return "D";
+        case Rarity::Rare       : return "C";
+        case Rarity::Epic       : return "B";
+        case Rarity::Legendary  : return "A";
+        case Rarity::Mythic     : return "S";
+        default                 : return "E";
+    }
+}
+
 Inventory::Inventory() {
     backpack = vector<vector<BackpackSlot>>(8, vector<BackpackSlot>(4, {nullptr, 0, 0, 0}));
     for (int row = 0; row < 8; ++row) {
@@ -145,7 +157,7 @@ void Inventory::printBackpack() const {
 
 void Inventory::menuEquipment() {
     while (true) {
-        cout << "Menu options:\n 1. See backpack details\n 2. Use equipment\n 3. Back to home\n";
+        cout << "Menu options:\n 1. See backpack details\n 2. See equipment\n 3. Use Equipment\n 4. Remove equipment\n 5. Back to home\n";
         cout << "Your input (number): ";
         int input;
         cin >> input;
@@ -154,15 +166,85 @@ void Inventory::menuEquipment() {
                 showItems();
                 break;
             case 2:
-                useEquipmentOption();
+                printEquipped();
                 break;
             case 3:
+                useEquipmentOption();
+                break;
+            case 4:
+                removeEquipmentOption();
+                break;
+            case 5:
                 return;
             default:
-                cout << "Input must be between 1-3." << endl;
+                cout << "Input must be between 1-5." << endl;
         }
         cin.clear();
+        cin.ignore(1000, '\n');
     }
+}
+
+void Inventory::removeEquipmentOption() {
+    printEquipped();
+    cout << endl;
+    while (true) {
+        cout << "Choose equipment to unequip:\n 1. Weapon\n 2. Armor (Head)\n 3. Armor (Body)\n 4. Armor (Leg)\n 5. Pendant\n 6. Back\n";
+        cout << "Your choice (number): ";
+        int input;
+        cin >> input;
+        cout << endl;
+        switch (input) {
+            case 1:
+                handleRemoveEquipped("Weapon");
+                return;
+            case 2:
+                handleRemoveEquipped("Armor Head");
+                return;
+            case 3:
+                handleRemoveEquipped("Armor Body");
+                return;
+            case 4:
+                handleRemoveEquipped("Armor Foot");
+                return;
+            case 5:
+                handleRemoveEquipped("Pendant");
+                return;
+            case 6:
+                return;
+            default:
+                cout << "Input must be between 1 - 6" << endl;                
+        }
+        cin.clear();
+        cin.ignore(1000, '\n');
+    }
+}
+
+void Inventory::handleRemoveEquipped(string type) {
+    bool isEquipped = false;
+    shared_ptr<Item> item;
+    if (type == "Weapon" && equippedWeapon) {
+        isEquipped = true;
+        item = equippedWeapon; equippedWeapon = nullptr;
+    } else if (type == "Armor Head" && equippedArmorHead) {
+        isEquipped = true;
+        item = equippedArmorHead; equippedArmorHead = nullptr;
+    } else if (type == "Armor Body" && equippedArmorBody) {
+        isEquipped = true;
+        item = equippedArmorBody; equippedArmorBody = nullptr;
+    } else if (type == "Armor Foot" && equippedArmorLegs) {
+        isEquipped = true;
+        item = equippedArmorLegs; equippedArmorLegs = nullptr;
+    } else if (type == "Pendant" && equippedPendant) {
+        isEquipped = true;
+        item = equippedPendant; equippedPendant = nullptr;
+    }
+
+    if (isEquipped) {
+        if (addItem(item, 1)) {
+            cout << item->getName() << " has been unequipped as " << type << endl;    
+            cout << item->getName() << " has been added in inventory " << endl;   
+        }
+    } 
 }
 
 void Inventory::useEquipmentOption() {
@@ -280,7 +362,7 @@ void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> i
 
     if (partEquipped) {
         if (addItem(wornItem, 1)) {
-            cout << wornItem->getName() << " has been unequipped!" << endl;     
+            cout << item->getName() << " has been unequipped as " << type << endl;   
         }
     } 
 
@@ -399,13 +481,13 @@ bool Inventory::operator==(const Inventory& other) const {
     return true;
 }
 
-vector<pair<bool, string>> Inventory::getInfoEquipped() const {
-    vector<pair<bool, string>> info;
-    info.push_back({equippedWeapon != nullptr, equippedWeapon == nullptr ? "" : equippedWeapon->getId()});
-    info.push_back({equippedArmorHead != nullptr, equippedArmorHead == nullptr ? "" : equippedArmorHead->getId()});
-    info.push_back({equippedArmorBody != nullptr, equippedArmorBody == nullptr ? "" : equippedArmorBody->getId()});
-    info.push_back({equippedArmorLegs != nullptr, equippedArmorLegs == nullptr ? "" : equippedArmorLegs->getId()});
-    info.push_back({equippedPendant != nullptr, equippedPendant == nullptr ? "" : equippedPendant->getId()});
+vector<tuple<bool, string, string>> Inventory::getInfoEquipped() const {
+    vector<tuple<bool, string, string>> info;
+    info.push_back({equippedWeapon != nullptr, equippedWeapon == nullptr ? "" : equippedWeapon->getId(), equippedWeapon == nullptr ? "" : convertRaritytoString(equippedWeapon->getRarity())});
+    info.push_back({equippedArmorHead != nullptr, equippedArmorHead == nullptr ? "" : equippedArmorHead->getId(), equippedArmorHead == nullptr ? "" : convertRaritytoString(equippedArmorHead->getRarity())});
+    info.push_back({equippedArmorBody != nullptr, equippedArmorBody == nullptr ? "" : equippedArmorBody->getId(), equippedArmorBody == nullptr ? "" : convertRaritytoString(equippedArmorBody->getRarity())});
+    info.push_back({equippedArmorLegs != nullptr, equippedArmorLegs == nullptr ? "" : equippedArmorLegs->getId(), equippedArmorLegs == nullptr ? "" : convertRaritytoString(equippedArmorLegs->getRarity())});
+    info.push_back({equippedPendant != nullptr, equippedPendant == nullptr ? "" : equippedPendant->getId(), equippedPendant == nullptr ? "" : convertRaritytoString(equippedPendant->getRarity())});
     return info;
 }
 

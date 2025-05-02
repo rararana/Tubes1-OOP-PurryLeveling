@@ -190,6 +190,24 @@ void Shop::sellItemMenu() {
 
     inventory.removeItem(itemId, qty);
     Game::getPlayer()->addGold(sellPrice);
+    addStock(item, qty);
 
     cout << "Your remaining gold.: " << Game::getPlayer()->getGold() << "\n\n";
+}
+
+void Shop::addStock(shared_ptr<Item> item, int amount) {
+    bool found = false;
+    for (auto& items : shopItems) {
+        if (items.first == item->getName() && items.second.getRarity() == item->getRarity()) {
+            cout << "added1 " << amount << endl;
+            found = true;
+            items.second.addStock(amount);
+            cout << "stock cur: " << items.second.getStock() << endl;
+        }
+    }
+    if (!found) {
+        cout << "added2 " << amount << endl;
+        shopItems.insert({item->getName(), ShopConfig(item->getName(), item->getRarity(), item->getPrice(), amount)});
+    }
+    cout << "only this" << endl;
 }
