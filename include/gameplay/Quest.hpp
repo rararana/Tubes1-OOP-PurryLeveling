@@ -19,7 +19,7 @@ class Quest {
 
     public:
         Quest(int id, std::string description, char type,
-            std::string objective, int targetCount, std::pair<int,int> reward);
+            std::string objective, int objectiveCount, int targetCount, std::pair<int,int> reward, bool completed);
 
         int getId() const;
         std::string getDescription() const;
@@ -38,20 +38,17 @@ class QuestManager {
     private:
         static std::vector<Quest> dungeon_quests;
         static std::vector<Quest> mob_quests;
-        static std::vector<Quest> gold_quests;
+        static std::vector<Quest> item_quests;
 
     public:
         void addQuest(const Quest& quest);
-        static std::vector<Quest> getAllQuests();
-        static std::vector<Quest> getCompletedDungeonQuests();
-        static std::vector<Quest> getCompletedMobQuests();
-        static std::vector<Quest> getCompletedItemQuests();
-        static std::vector<Quest> getUncompletedDungeonQuests();
-        static std::vector<Quest> getUncompletedMobQuests();
-        static std::vector<Quest> getUncompletedItemQuests();
-        static Quest getQuestById(int id);
+        static std::vector<Quest>& getAllQuests();
+        static std::vector<Quest>& getDungeonQuests();
+        static std::vector<Quest>& getMobQuests();
+        static std::vector<Quest>& getItemQuests();
+        static Quest* getQuestById(int id);
         static void showAllQuest();
-        static void notifyEvent(const char eventType, std::string objective);
+        static void notifyEvent(char eventType, const std::string& objective);
         static void checkComplete();
 };
 

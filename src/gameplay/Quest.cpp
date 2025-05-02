@@ -14,19 +14,19 @@
 
 std::vector<Quest> QuestManager::dungeon_quests;
 std::vector<Quest> QuestManager::mob_quests;
-std::vector<Quest> QuestManager::gold_quests;
+std::vector<Quest> QuestManager::item_quests;
 
 
 Quest::Quest(int id, std::string description, char type,
-    std::string objective, int targetCount, std::pair<int,int> reward){
+    std::string objective, int objectiveCount, int targetCount, std::pair<int,int> reward, bool completed){
     this->id = id;
     this->description = description;
     this->type = type;
     this->objective = objective;
-    this->objectiveCount = 0;
+    this->objectiveCount = objectiveCount;
     this->targetCount = targetCount;
     this->reward = reward;
-    this->completed = false;
+    this->completed = completed;
     }
 
 int Quest::getId() const{
@@ -83,159 +83,147 @@ void QuestManager::addQuest(const Quest& quest){
         dungeon_quests.push_back(quest);
     } else if (quest.getType() == 'M') {
         mob_quests.push_back(quest);
-    } else if (quest.getType() == 'G') {
-        gold_quests.push_back(quest);
+    } else if (quest.getType() == 'I') {
+        item_quests.push_back(quest);
     } else {
         std::cout << "Invalid quest type." << std::endl;
     }
 }
 
-std::vector<Quest> QuestManager::getAllQuests() {
-    std::vector<Quest> quests;
-    quests.insert(quests.end(), dungeon_quests.begin(), dungeon_quests.end());
-    quests.insert(quests.end(), mob_quests.begin(), mob_quests.end());
-    quests.insert(quests.end(), gold_quests.begin(), gold_quests.end());
-    return quests;
+std::vector<Quest>& QuestManager::getDungeonQuests(){
+    return dungeon_quests;
 }
 
-std::vector<Quest> QuestManager::getCompletedDungeonQuests() {
-    std::vector<Quest> quests;
-    for (const auto& quest : dungeon_quests) {
-        if (quest.isCompleted()) {
-            quests.push_back(quest);
-        }
-    }
-    return quests;
+std::vector<Quest>& QuestManager::getMobQuests(){
+    return mob_quests;
 }
-std::vector<Quest> QuestManager::getCompletedMobQuests() {
-    std::vector<Quest> quests;
-    for (const auto& quest : mob_quests) {
-        if (quest.isCompleted()) {
-            quests.push_back(quest);
-        }
-    }
-    return quests;
-}
-std::vector<Quest> QuestManager::getCompletedItemQuests() {
-    std::vector<Quest> quests;
-    for (const auto& quest : gold_quests) {
-        if (quest.isCompleted()) {
-            quests.push_back(quest);
-        }
-    }
-    return quests;
-}
-std::vector<Quest> QuestManager::getUncompletedDungeonQuests() {
-    std::vector<Quest> quests;
-    for (const auto& quest : dungeon_quests) {
-        if (!quest.isCompleted()) {
-            quests.push_back(quest);
-        }
-    }
-    return quests;
-}
-std::vector<Quest> QuestManager::getUncompletedMobQuests() {
-    std::vector<Quest> quests;
-    for (const auto& quest : mob_quests) {
-        if (!quest.isCompleted()) {
-            quests.push_back(quest);
-        }
-    }
-    return quests;
-}
-std::vector<Quest> QuestManager::getUncompletedItemQuests() {
-    std::vector<Quest> quests;
-    for (const auto& quest : gold_quests) {
-        if (!quest.isCompleted()) {
-            quests.push_back(quest);
-        }
-    }
-    return quests;
+
+std::vector<Quest>& QuestManager::getItemQuests(){
+    return item_quests;
 }
 
 void QuestManager::showAllQuest(){
+    QuestManager& qm = Game::getQuestManager();
     std::cout << "QUESTS" << std::endl;
     std::cout << "Dungeon Quests:" << std::endl;
-    for (const auto& quest : getUncompletedDungeonQuests()) {
-        std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
-        std::cout << quest.getDescription() << std::endl;
-        std::cout << std::endl;
+
+    if (qm.dungeon_quests.empty()){
+        std::cout << "No dungeon quests" << std::endl;
     }
-    for (const auto& quest : getCompletedDungeonQuests()) {
-        std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
-        std::cout << quest.getDescription() << std::endl;
-        std::cout << std::endl;
+    for (Quest& quest : qm.dungeon_quests) {
+        if(!quest.isCompleted()){
+            std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold " << "Progress: " << quest.getObjectiveCount() << " Status: " << quest.getStatus() << std::endl;
+            std::cout << quest.getDescription() << std::endl;
+            std::cout << std::endl;
+        }
     }
-    for (const auto& quest : getUncompletedMobQuests()) {
-        std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
-        std::cout << quest.getDescription() << std::endl;
-        std::cout << std::endl;
+    for (Quest& quest : qm.dungeon_quests) {
+        if(quest.isCompleted()){
+            std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold " << "Progress: " << quest.getObjectiveCount() << " Status: " << quest.getStatus() << std::endl;
+            std::cout << quest.getDescription() << std::endl;
+            std::cout << std::endl;
+        }
     }
-    for (const auto& quest : getCompletedMobQuests()) {
-        std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
-        std::cout << quest.getDescription() << std::endl;
-        std::cout << std::endl;
+
+    std::cout << "Mob Quests:" << std::endl;
+    if (qm.mob_quests.empty()){
+        std::cout << "No mob quests" << std::endl;
     }
-    for (const auto& quest : getUncompletedItemQuests()) {
-        std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
-        std::cout << quest.getDescription() << std::endl;
-        std::cout << std::endl;
+    for (Quest& quest : qm.mob_quests) {
+        if(!quest.isCompleted()){
+            std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold " << "Progress: " << quest.getObjectiveCount() << " Status: " << quest.getStatus() << std::endl;
+            std::cout << quest.getDescription() << std::endl;
+            std::cout << std::endl;
+        }
     }
-    for (const auto& quest : getCompletedItemQuests()) {
-        std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold" << "Status: " << quest.getStatus() << std::endl;
-        std::cout << quest.getDescription() << std::endl;
-        std::cout << std::endl;
+    for (Quest& quest : qm.mob_quests) {
+        if(quest.isCompleted()){
+            std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold " << "Progress: " << quest.getObjectiveCount() << " Status: " << quest.getStatus() << std::endl;
+            std::cout << quest.getDescription() << std::endl;
+            std::cout << std::endl;
+        }
+    }
+
+    std::cout << "Item Quests:" << std::endl;
+    if (qm.item_quests.empty()){
+        std::cout << "No item quests" << std::endl;
+    }
+    for (Quest& quest : qm.item_quests) {
+        if(!quest.isCompleted()){
+            std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold " << "Progress: " << quest.getObjectiveCount() << " Status: " << quest.getStatus() << std::endl;
+            std::cout << quest.getDescription() << std::endl;
+            std::cout << std::endl;
+        }
+    }
+    for (Quest& quest : qm.item_quests) {
+        if(quest.isCompleted()){
+            std::cout << "ID: " << quest.getId()  <<  " Reward: " << quest.getReward().first << " exp, " << quest.getReward().second << " gold " << "Progress: " << quest.getObjectiveCount() << " Status: " << quest.getStatus() << std::endl;
+            std::cout << quest.getDescription() << std::endl;
+            std::cout << std::endl;
+        }
     }
 }
-void QuestManager::notifyEvent(const char eventType, std::string objective){
-    if(eventType == 'D'){
-        std::vector<Quest> quests = getUncompletedDungeonQuests();
-        for(auto quest : quests){
-            if (quest.getObjective() == objective){
+void QuestManager::notifyEvent(char eventType, const std::string& objective){   
+    auto update = [&](std::vector<Quest>& list){
+        for (Quest& quest : list){
+            std::cout << "[debug] quest objective = '" << quest.getObjective()
+          << "', signal = '" << objective << "'\n";
+
+            if (!quest.isCompleted() &&
+                quest.getObjective() == objective)
+            {
                 quest.addCount();
             }
         }
+    };
+
+    if (eventType == 'D') {
+        update(dungeon_quests);                   
     }
-    else if (eventType == 'M'){
-        std::vector<Quest> quests = getUncompletedMobQuests();
-        for(auto quest : quests){
-            if (quest.getObjective() == objective){
-                quest.addCount();
-            }
-        }
+    else if (eventType == 'M') {
+        update(mob_quests);
     }
-    else if (eventType == 'I'){
-        std::vector<Quest> quests = getUncompletedItemQuests();
-        for(auto quest : quests){
-            if (quest.getObjective() == objective){
-                quest.addCount();
-            }
-        }
+    else if (eventType == 'I') {  
+        update(item_quests);
+    }
+    else {
+        std::cerr << "notifyEvent: unknown eventType '" << eventType << "'\n";
     }
 }
 
-void QuestManager::checkComplete(){
-    std::vector<Quest> quests = getAllQuests();
-    shared_ptr<Character> player = Game::getPlayer();
-    for (auto quest : quests){
-        if (quest.getObjectiveCount() >= quest.getTargetCount()){
-            quest.markAsCompleted();
-            std::pair<int,int> reward = quest.getReward();
-            player->addExp(reward.first);
-            player->addGold(reward.second);
-            std::cout << "Congrats! You finished quest '" << quest.getDescription() << "' " << std::endl;
-            std::cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << std::endl;
+
+void QuestManager::checkComplete()
+{
+    auto finishAndReward = [&](std::vector<Quest>& list){
+        for (Quest& quest : list){
+            if (!quest.isCompleted() && quest.getObjectiveCount() >= quest.getTargetCount()){
+                quest.markAsCompleted();                           
+                auto reward  = quest.getReward();
+                auto player  = Game::getPlayer();
+                player->addExp (reward.first);
+                player->addGold(reward.second);
+                std::cout << "Congrats! You finished quest '" << quest.getDescription() << "'\n"
+                          << "You got " << reward.first  << " exp and " << reward.second << " gold!\n";
+            }
         }
-    }
+    };
+
+    finishAndReward(dungeon_quests);   
+    finishAndReward(mob_quests);
+    finishAndReward(item_quests);
 }
 
-Quest QuestManager::getQuestById(int id){
-    std::vector<Quest> quests = QuestManager::getAllQuests();
-    for (const auto& quest : quests) {
-        if (quest.getId() == id) {
-            return quest;
-        }
-    }
-    std::cout << "Quest with ID " << id << " not found." << std::endl;
-    return Quest(-1, "", ' ', "", 0, std::make_pair(0, 0)); // return dummy
+
+Quest* QuestManager::getQuestById(int id)
+{
+    for (Quest& q : dungeon_quests)        
+        if (q.getId() == id) return &q;    
+
+    for (Quest& q : mob_quests)
+        if (q.getId() == id) return &q;
+
+    for (Quest& q : item_quests)           
+        if (q.getId() == id) return &q;
+
+    return nullptr;                        
 }

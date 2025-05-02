@@ -71,6 +71,7 @@ void SaveLoad::loadGame(int type) {
         loadItemsConfig(folderPath + "/item.txt");
         loadShopConfig(folderPath + "/shop.txt");
         loadMobLootConfig(folderPath + "/mobloot.txt");
+        loadQuestConfig(folderPath + "/quest.txt");
 
         if (type == 1) {
             loadBackpackConfig(folderPath + "/backpack.txt");
@@ -304,6 +305,68 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
    }
 }
 
+#include <iomanip>   // std::quoted
+
+void SaveLoad::loadQuestConfig(const std::string& filePath)
+{
+    std::ifstream file(filePath);
+    if (!file) throw FailedOpenFile(filePath);
+
+    std::string line;
+    while (std::getline(file, line))
+    {
+        std::istringstream iss(line);
+
+        int  id, objectiveCount, targetCount, rewardExp, rewardGold, completedInt;
+        char type;
+        std::string description, objective;
+
+        // read the quoted description with std::quoted(...) –
+        // it removes the surrounding " ... " for you
+        iss >> id >> std::quoted(description)
+            >> type >> objective
+            >> objectiveCount >> targetCount
+            >> rewardExp >> rewardGold >> completedInt;
+
+        // validate the category *before* storing it
+        if (type != 'D' && type != 'M' && type != 'G') {
+            std::cerr << "Quest " << id << " ignored – unknown type '" << type << "'\n";
+            continue;
+        }
+
+        Quest q(id, description, type,
+                objective, objectiveCount, targetCount,
+                {rewardExp, rewardGold}, completedInt == 1);
+        Game::getQuestManager().addQuest(q);
+    }
+}
+
+
+void SaveLoad::saveQuestConfig(const string& filePath) {
+    std::ofstream file(filePath);
+    if (file.is_open()) {
+        const auto& d = QuestManager::getDungeonQuests();
+        const auto& m = QuestManager::getMobQuests();
+        const auto& i = QuestManager::getItemQuests();
+    
+        std::vector<Quest> allQuests;
+        allQuests.reserve(d.size() + m.size() + i.size());   // 1× alokasi
+    
+        allQuests.insert(allQuests.end(), d.begin(), d.end());
+        allQuests.insert(allQuests.end(), m.begin(), m.end());
+        allQuests.insert(allQuests.end(), i.begin(), i.end());        
+        for (size_t i = 0; i < allQuests.size(); ++i) {
+            const Quest& q = allQuests[i];
+            file << q.getId() << " " << q.getDescription() << " " << q.getType() << " "
+                 << q.getObjective() << " " << q.getObjectiveCount() << " " << q.getTargetCount() << " "
+                 << q.getReward().first << " " << q.getReward().second << " " << (q.isCompleted() ? 1 : 0);
+            if (i != allQuests.size() - 1) file << "\n";
+        }
+        file.close();
+    } else {
+        std::cerr << "Failed to write quest file: " << filePath << std::endl;
+    }
+}
 
 void SaveLoad::saveGame() {
     try {
@@ -324,6 +387,7 @@ void SaveLoad::saveGame() {
         saveBackpackConfig(folderPath + "/backpack.txt");
         saveEquipmentConfig(folderPath + "/equipment.txt");
         savePlayerConfig(folderPath + "/player.txt");
+        saveQuestConfig(folderPath + "/quest.txt");
 
     } catch (const exception& e) {
         cerr << "Error saving state: " << e.what() << endl;
