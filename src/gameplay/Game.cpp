@@ -74,20 +74,20 @@ CheatCode getCheatCodeFromString(const std::string& code) {
     return static_cast<CheatCode>(-1); // invalid
 }
 
-map<string, Skill> Game::skillsConfig; // key = name
+map<string, Skill*> Game::skillsConfig; // key = name
 map<string, Effect*> Game::effectsConfig; // key = name
 map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
 map<string, ShopConfig> Game::shopConfig; // key = itemName
 map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
 vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem, totStack>
-map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
+map<string, pair<string, string>> Game::equipmentConfig; // <equipConfig, <idItem, rarity>>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
 QuestManager Game::questManager;
 
 shared_ptr<Character> Game::player;
 shared_ptr<Character> player = nullptr;
 
-map<string, Skill> &Game::getSkillsConfig() {
+map<string, Skill*> &Game::getSkillsConfig() {
     return skillsConfig;
 }
 map<string, ItemsConfig> &Game::getItemsConfig() {
@@ -117,7 +117,7 @@ map<string, pair<string, float>> &Game::getMobLoot() {
     return mobLoot;
 }
 
-map<string, string>& Game::getEquipmentConfig() {
+map<string, pair<string, string>>& Game::getEquipmentConfig() {
     return equipmentConfig;
 }
 
@@ -146,76 +146,68 @@ void Game::init() {
                 cin >> choice; cout << endl;
         
                 if (choice == 1 || choice == 2) {
-                    SaveLoad::loadGame(choice);
-                    Shop::setupShopItems();
-                }
-        
-                // (for debug)
-                // for (auto it = itemsConfig.begin(); it != itemsConfig.end(); ++it){
-                //     ItemsConfig& info = it->second;
-                //     cout << it->first << " - " << info.getName() << " " << info.getBaseStat() << " ";
-                //     for (auto eff : info.getEffectName()) {
-                //         cout << eff << ", ";
-                //     }
-                //     cout << endl;
-                // }
-                // for (auto it = shopConfig.begin(); it != shopConfig.end(); ++it){
-                //     ShopConfig& info = it->second;
-                //     cout << it->first << " - " << info.getBasePrice() << " " << info.getStock() << endl;
-                // }
-        
-                if (choice == 1) {
-                    Shop::setupShopItems();
-                    home(); // go to Home
-                    return;
-                }
-        
-                if (choice == 2) {
-                    bool valid = false;
-                    while (!valid) {
-                        cout << "Choose your character: " << endl;
-                        cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
-                        cout << "Your choice (number): ";
-                        cin >> choice; cout << endl;
-                        cout << "Enter your name: ";
-                        string name;
-                        cin >> name;
-                        switch (choice) {
-                            case 1:
-                                player = make_shared<Fighter>(name);
-                                valid = true;
-                                break;
-                            case 2:
-                                player = make_shared<Mage>(name);
-                                valid = true;
-                                break;
-                            case 3:
-                                player = make_shared<Assassin>(name);
-                                valid = true;
-                                break;
-                            case 4:
-                                player = make_shared<Necromancer>(name);
-                                valid = true;
-                                break;
-                            case 5:
-                                player = make_shared<Berserker>(name);
-                                valid = true;
-                                break;
-                            default:
-                                cout << "Input must between 1-5." << endl;
-                                cin.clear();
-                                cin.ignore(1000, '\n');
+                    try {
+                        SaveLoad::loadGame(choice);
+                        Shop::setupShopItems();
+                        if (choice == 2) {
+                            bool valid = false;
+                            while (!valid) {
+                                cout << "Choose your character: " << endl;
+                                cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
+                                cout << "Your choice (number): ";
+                                cin >> choice; cout << endl;
+                                cout << "Enter your name: ";
+                                string name;
+                                cin >> name;
+                                switch (choice) {
+                                    case 1:
+                                        player = make_shared<Fighter>(name);
+                                        valid = true;
+                                        break;
+                                    case 2:
+                                        player = make_shared<Mage>(name);
+                                        valid = true;
+                                        break;
+                                    case 3:
+                                        player = make_shared<Assassin>(name);
+                                        valid = true;
+                                        break;
+                                    case 4:
+                                        player = make_shared<Necromancer>(name);
+                                        valid = true;
+                                        break;
+                                    case 5:
+                                        player = make_shared<Berserker>(name);
+                                        valid = true;
+                                        break;
+                                    default:
+                                        cout << "Input must between 1-5." << endl;
+                                        //cin.clear();
+                                        cin.ignore(1000, '\n');
+                                }
+                            }
                         }
-        
+
+                        if (choice == 2 || choice == 1) {
+                            home(); // go to Home
+                            return;
+                        } else {
+                            cout << "Input must between 1-2." << endl;
+                        }
+                    } catch (exception& e) {
+                        cout << e.what() << endl;
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                        continue;
                     }
-                    home(); // go to Home
-                    return;
+                } else {
+                    cout << "Input must between 1-2." << endl;
                 }
+                cin.clear();
+                cin.ignore(1000, '\n');             
             } catch (exception& e) {
                 cout << e.what() << endl;
             }
-
-        cout << "Input must between 1-2." << endl;
         cin.clear();
         cin.ignore(1000, '\n');
      }
@@ -228,6 +220,25 @@ void Game::home() {
         cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7. Cheat\n 8. Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
+        bool first = true;
+        //auto mageSkillPath = getSkillsPathConfig()["Mage"];
+        // if (!mageSkillPath.empty()) {
+        //     cout << "Mage skill path exists." << endl;
+        //     auto advancedSkills = mageSkillPath.at(0).getAdvancedSkills();
+        //     if (!advancedSkills.empty()) {
+        //         cout << "Advanced skills are available." << endl;
+        //         cout << advancedSkills.front()->getSkillName() << " INI YE" << endl;
+        //     } else {
+        //         cout << "No advanced skills available." << endl;
+        //     }
+        // } else {
+        //     cout << "No skill path for Mage found." << endl;
+        // }
+
+        //cout << getSkillsPathConfig()["Mage"].at(0).getAdvancedSkills().front()->getSkillName() << " INI YE" << endl;
+        //vector<SkillPath> st;// = player->getSkillTree();
+        //cout << "HALO" << endl;
+        //cout << player->getSkillPaths(0).getBaseSkill();
         switch (choice) {
             case 1:
                 // Profile
@@ -242,11 +253,60 @@ void Game::home() {
                 player->getInventory().printBackpack();
                 player->getInventory().menuEquipment();
                 break;
-            case 3:
+            case 3: {
+                //int cnt = 1;
+                //vector<SkillPath> st;
                 // print skill tree and is mau learn? + opsi mau learn apa?
                 Styling::delay(1);
                 //Styling::SkillTreeHeader();
+                player->showSkillPathTree();
+                cout << "Your chosen path grants you: ";
+                //bool first = true;
+                for(auto skill: player->getSkills()){
+                    if(!first) cout << ", ";
+                    cout << skill->getSkillName();
+                    if(first) first = false;
+                }
+                cout << endl;
+                cout << "Your current mastery: " << player->getMastery() << endl;
+                cout << "What path do you want to choose?" << endl;
+                vector<SkillPath*> st = player->getSkillTree(); // pakai pointer langsung
+                vector<int> validIndexes;
+                int cnt = 1;
+                for (size_t i = 0; i < st.size(); i++) {
+                    auto tmp = st[i]->getAdvancedSkills();
+                    if (tmp.empty()) continue;
+
+                    cout << cnt << ". Skill name: " << tmp.front()->getSkillName() << endl;
+                    cout << "Mastery cost: " << tmp.front()->getMasteryCost() << endl;
+                    cout << endl;
+
+                    validIndexes.push_back(i); // simpan indeks yang valid
+                    cnt++;
+                }
+
+                cout << "Do you want to learn new skill? (type 0 to cancel): ";
+                cin >> choice;
+
+                if (choice <= 0 || choice > (int)validIndexes.size()) {
+                    cout << "Input is invalid!" << endl;
+                } else {
+                    int skillPathIdx = validIndexes[choice - 1];
+                    auto tmpQueue = st[skillPathIdx]->getAdvancedSkills();
+                    if (tmpQueue.empty()) {
+                        cout << "No advanced skills available for this path." << endl;
+                    } else {
+                        double cost = tmpQueue.front()->getMasteryCost();
+                        if (player->getMastery() < cost) {
+                            cout << "Your mastery is not sufficient to learn this skill." << endl;
+                        } else {
+                            player->learnSkillPath(skillPathIdx);
+                        }
+                    }
+                }
+                    
                 break;
+            }
             case 4: 
                 // Shop
                 Styling::delay(1);
@@ -257,7 +317,14 @@ void Game::home() {
                 // Train in Dungeon
                 Styling::delay(1);
                 //Styling::DungeonHeader();
-                Game::startDungeon();
+                try {
+                    Game::startDungeon();
+                } catch (InvalidRank& e) {
+                    cout << e.what() << endl;
+                    cout << "Please select a valid rank." << endl;
+                    cout << endl;
+                    continue;
+                } 
                 break;
             case 6:
                 //Styling::QuestHeader();
@@ -351,7 +418,7 @@ void Game::home() {
                 end();
                 return;
             default:
-                cout << "Input must between 1-6." << endl;
+                cout << "Input must between 1-8." << endl;
                 cin.clear();
                 cin.ignore(1000, '\n');
         }
@@ -367,34 +434,51 @@ void Game::home() {
     }
 }
 
-
-void Game::startDungeon(){
-    //int level = player->getLevel();
-    //int gold = player->getGold();
+void Game::startDungeon() {
     string rank;
-    cout << "Select Dungeon Rank:" << endl;
-    cout << "E - D - C - B - A - S - SPECIAL" << endl;
-    cin >> rank; 
+    cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
+    cin >> rank;
+
+    if (rank != "S" && rank != "A" && rank != "B" && rank != "C" && rank != "D" && rank != "E" && rank != "SPECIAL"
+        && rank != "s" && rank != "a" && rank != "b" && rank != "c" && rank != "d" && rank != "e" && rank != "special" && rank != "Special") {
+        throw InvalidRank();
+    }
     cout << endl;
-    // add try catch block
+
     Dungeon d(rank);
     int countChamber = 0;
-    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()){
-        while (!d.getChambers()[countChamber].getCleared() && player->getCurrentHealth() > 0 && !d.getFled()){
-            d.showStats(countChamber);
-            cout << "Choose action: " << endl
-            << "1) Attack " << endl
-            << "2) Use Item " << endl
-            << "3) Use Skill " << endl
-            << "4) Flee " << endl
-            << "> ";
-            int action;
-            cin >> action;
-            d.handleAction(action, countChamber);
-            d.mobsTurn(countChamber); 
-        }  
-        countChamber++; 
+
+    while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
+        while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
+            d.showStats(countChamber); // print stats once per round
+
+            bool actionDone = false;
+            while (!actionDone && !d.getFled()) {
+                cout << "YOUR TURN!!!" << endl;
+                cout << "Choose action:" << endl
+                     << "1) Attack " << endl
+                     << "2) Use Item " << endl
+                     << "3) Use Skill " << endl
+                     << "4) Flee " << endl
+                     << "> ";
+                int action;
+                cin >> action;
+
+                try {
+                    d.handleAction(action, countChamber, &actionDone);
+                } catch (const OutOfRangeException& e) {
+                    cout << "Invalid index! " << e.what() << endl;
+                    continue; // skip mob's turn if exception
+                }
+            }
+
+            if (!d.getFled()) {
+                d.mobsTurn(countChamber);
+            }
+        }
+        countChamber++;
     }
+
     d.finishDungeon();
 }
 
@@ -411,7 +495,7 @@ void Game::end() {
             break;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
-        cin.clear();
+        //cin.clear();
         cin.ignore(1000, '\n');
     }
     //Styling::ExitHeader();
@@ -420,74 +504,77 @@ void Game::end() {
 }
 
 void Game::cleanGame() {
-    // delete effectConfig
     for (auto& effect : effectsConfig) {
         delete effect.second;
     }
-    player.reset();
+
+    for (auto& skill : skillsConfig) {
+        delete skill.second;
+    }
 }
 
 void Game::configInit() {
     //SKILLS INITIALIZATION
-    skillsConfig["Slash"] = Skill("Slash", 0, 0, 5);
-    skillsConfig["Quick Slash"] = Skill("Quick Slash", 0, 1, 5);
-    skillsConfig["Power Strike"] = Skill("Power Strike", 0, 3, 11);
-    skillsConfig["Crushing Blow"] = Skill("Crushing Blow", 0, 5, 15);
-    skillsConfig["Fireball"] = Skill("Fireball", 10, 0, 5);
-    skillsConfig["Firestorm"] = Skill("Firestorm", 35, 2, 10);
-    skillsConfig["Exploding Fireball"] = Skill("Exploding Fireball", 15, 1, 7);
-    skillsConfig["Ember Shackles"] = Skill("Ember Shackles", 20, 3, 9);
-    skillsConfig["Stab"] = Skill("Stab", 0, 0, 5);
-    skillsConfig["Poisoned Blade"] = Skill("Poisoned Blade", 0, 1, 6);
-    skillsConfig["Lingering Venom"] = Skill("Lingering Venom", 0, 4, 10);
-    skillsConfig["Hemorrhage"] = Skill("Hemorrhage", 0, 2, 9);
-    skillsConfig["Profane Touch"] = Skill("Profane Touch", 10, 0, 3);
-    skillsConfig["Nerve Hex"] = Skill("Nerve Hex", 15, 2, 0);
-    skillsConfig["Overload Pulse"] = Skill("Overload Pulse", 15, 3, 6);
-    skillsConfig["Blood Surge"] = Skill("Blood Surge", 15, 3, 6);
-    skillsConfig["Heavy Swing"] = Skill("Heavy Swing", 0, 0, 5);
-    skillsConfig["Axe Slam"] = Skill("Axe Slam", 0, 2, 8);
-    skillsConfig["Earth Break"] = Skill("Earth Break", 0, 4, 11);
-    skillsConfig["Groundbreaker"] = Skill("Groundbreaker", 0, 3, 9);
-    
-    //MOB SKILLS
-    skillsConfig["Acidic Corrosion"] = Skill("Acidic Corrosion", 0, 0, 7);
-    skillsConfig["Sneaky Stab"] = Skill("Sneaky Stab", 0, 0, 5);
-    skillsConfig["Bone Shard"] = Skill("Bone Shard", 0, 0, 6);
-    skillsConfig["Brutal Strike"] = Skill("Brutal Strike", 0, 0, 8);
-    skillsConfig["Pulverize"] = Skill("Pulverize", 0, 0, 12);
-    skillsConfig["Soul Siphon"] = Skill("Soul Siphon", 0, 0, 10);
-    skillsConfig["Infernal Curse"] = Skill("Infernal Curse", 0, 0, 9);
-    skillsConfig["Withering Touch"] = Skill("Withering Touch", 0, 0, 10);
-    
+    // Simpan skill menggunakan raw pointer
+    skillsConfig["Slash"] = new Skill("Slash", 0, 0, 5);
+    skillsConfig["Quick Slash"] = new Skill("Quick Slash", 0, 1, 5);
+    skillsConfig["Power Strike"] = new Skill("Power Strike", 0, 3, 11);
+    skillsConfig["Crushing Blow"] = new Skill("Crushing Blow", 0, 5, 15);
+    skillsConfig["Fireball"] = new Skill("Fireball", 10, 0, 5);
+    skillsConfig["Firestorm"] = new Skill("Firestorm", 35, 2, 10);
+    skillsConfig["Exploding Fireball"] = new Skill("Exploding Fireball", 15, 1, 7);
+    skillsConfig["Ember Shackles"] = new Skill("Ember Shackles", 20, 3, 9);
+    skillsConfig["Stab"] = new Skill("Stab", 0, 0, 5);
+    skillsConfig["Poisoned Blade"] = new Skill("Poisoned Blade", 0, 1, 6);
+    skillsConfig["Lingering Venom"] = new Skill("Lingering Venom", 0, 4, 10);
+    skillsConfig["Hemorrhage"] = new Skill("Hemorrhage", 0, 2, 9);
+    skillsConfig["Profane Touch"] = new Skill("Profane Touch", 10, 0, 3);
+    skillsConfig["Nerve Hex"] = new Skill("Nerve Hex", 15, 2, 0);
+    skillsConfig["Overload Pulse"] = new Skill("Overload Pulse", 15, 3, 6);
+    skillsConfig["Blood Surge"] = new Skill("Blood Surge", 15, 3, 6);
+    skillsConfig["Heavy Swing"] = new Skill("Heavy Swing", 0, 0, 5);
+    skillsConfig["Axe Slam"] = new Skill("Axe Slam", 0, 2, 8);
+    skillsConfig["Earth Break"] = new Skill("Earth Break", 0, 4, 11);
+    skillsConfig["Groundbreaker"] = new Skill("Groundbreaker", 0, 3, 9);
 
-    //ADD EFFECT
-    skillsConfig["Quick Slash"].addEffect(new Speed(), 0.7);
-    skillsConfig["Firestorm"].addEffect(new Burn(), 0.5);
-    skillsConfig["Exploding Fireball"].addEffect(new Burn(), 0.2);
-    skillsConfig["Poisoned Blade"].addEffect(new Poison(), 0.3);
-    skillsConfig["Lingering Venom"].addEffect(new Wound(), 0.6);
-    skillsConfig["Hemorrhage"].addEffect(new Bleed(), 0.3);
-    skillsConfig["Profane Touch"].addEffect(new Bleed(), 0.5);
-    skillsConfig["Nerve Hex"].addEffect(new Weak(), 1);
-    skillsConfig["Earth Break"].addEffect(new Daze(), 0.2);
-    skillsConfig["Groundbreaker"].addEffect(new Daze(), 0.3);
+    // MOB SKILLS
+    skillsConfig["Acidic Corrosion"] = new Skill("Acidic Corrosion", 0, 0, 7);
+    skillsConfig["Sneaky Stab"] = new Skill("Sneaky Stab", 0, 0, 5);
+    skillsConfig["Bone Shard"] = new Skill("Bone Shard", 0, 0, 6);
+    skillsConfig["Brutal Strike"] = new Skill("Brutal Strike", 0, 0, 8);
+    skillsConfig["Pulverize"] = new Skill("Pulverize", 0, 0, 12);
+    skillsConfig["Soul Siphon"] = new Skill("Soul Siphon", 0, 0, 10);
+    skillsConfig["Infernal Curse"] = new Skill("Infernal Curse", 0, 0, 9);
+    skillsConfig["Withering Touch"] = new Skill("Withering Touch", 0, 0, 10);
 
-    //MOB EFFECTS
-    skillsConfig["Acidic Corrosion"].addEffect(new Infuse(), 1);
-    skillsConfig["Sneaky Stab"].addEffect(new Immunity(), 1);
-    skillsConfig["Sneaky Stab"].addEffect(new Strike(), 1);
-    skillsConfig["Bone Shard"].addEffect(new Brittle(), 1);
-    skillsConfig["Brutal Strike"].addEffect(new Empower(), 1);
-    skillsConfig["Brutal Strike"].addEffect(new Immunity(), 0.5);
-    skillsConfig["Pulverize"].addEffect(new Devastate(), 1);
-    skillsConfig["Pulverize"].addEffect(new Immunity(), 0.9);
-    skillsConfig["Soul Siphon"].addEffect(new Amplify(), 1);
-    skillsConfig["Soul Siphon"].addEffect(new Leech(), 0.8);
-    skillsConfig["Soul Siphon"].addEffect(new Leech(), 0.8);
-    skillsConfig["Infernal Curse"].addEffect(new Wither(), 1);
-    skillsConfig["Withering Touch"].addEffect(new Enchant(), 1);
-    skillsConfig["Withering Touch"].addEffect(new Drain(), 1);
+    // Add effects (using raw pointers for effects)
+    skillsConfig["Quick Slash"]->addEffect(new Speed(), 0.7);
+    skillsConfig["Firestorm"]->addEffect(new Burn(), 0.5);
+    skillsConfig["Exploding Fireball"]->addEffect(new Burn(), 0.2);
+    skillsConfig["Poisoned Blade"]->addEffect(new Poison(), 0.3);
+    skillsConfig["Lingering Venom"]->addEffect(new Wound(), 0.6);
+    skillsConfig["Hemorrhage"]->addEffect(new Bleed(), 0.3);
+    skillsConfig["Profane Touch"]->addEffect(new Bleed(), 0.5);
+    skillsConfig["Nerve Hex"]->addEffect(new Weak(), 1);
+    skillsConfig["Earth Break"]->addEffect(new Daze(), 0.2);
+    skillsConfig["Groundbreaker"]->addEffect(new Daze(), 0.3);
+
+    // MOB EFFECTS
+    skillsConfig["Acidic Corrosion"]->addEffect(new Infuse(), 1);
+    skillsConfig["Sneaky Stab"]->addEffect(new Immunity(), 1);
+    skillsConfig["Sneaky Stab"]->addEffect(new Strike(), 1);
+    skillsConfig["Bone Shard"]->addEffect(new Brittle(), 1);
+    skillsConfig["Brutal Strike"]->addEffect(new Empower(), 1);
+    skillsConfig["Brutal Strike"]->addEffect(new Immunity(), 0.5);
+    skillsConfig["Pulverize"]->addEffect(new Devastate(), 1);
+    skillsConfig["Pulverize"]->addEffect(new Immunity(), 0.9);
+    skillsConfig["Soul Siphon"]->addEffect(new Amplify(), 1);
+    skillsConfig["Soul Siphon"]->addEffect(new Leech(), 0.8);
+    skillsConfig["Soul Siphon"]->addEffect(new Leech(), 0.8);
+    skillsConfig["Infernal Curse"]->addEffect(new Wither(), 1);
+    skillsConfig["Withering Touch"]->addEffect(new Enchant(), 1);
+    skillsConfig["Withering Touch"]->addEffect(new Drain(), 1);
+
 
     // EFFECT INITIALIZATION
     effectsConfig.insert({"Amplify", new Amplify()});
@@ -515,34 +602,34 @@ void Game::configInit() {
 
     // SKILL PATH INITIALIZATION
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 1", "Slash"));
-    skillPathConfig["Fighter"].at(0).addToSkillPath(&Game::skillsConfig["Quick Slash"]);
+    skillPathConfig["Fighter"].at(0).addToSkillPath(Game::skillsConfig["Quick Slash"]);
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 2", "Slash"));
-    skillPathConfig["Fighter"].at(1).addToSkillPath(&Game::skillsConfig["Power String"]);
-    skillPathConfig["Fighter"].at(1).addToSkillPath(&Game::skillsConfig["Crushing"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power String"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing"]);
 
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 1", "Fireball"));
-    skillPathConfig["Mage"].at(0).addToSkillPath(&Game::skillsConfig["Firestorm"]);
+    skillPathConfig["Mage"].at(0).addToSkillPath(Game::skillsConfig["Firestorm"]);
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 2", "Fireball"));
-    skillPathConfig["Mage"].at(1).addToSkillPath(&Game::skillsConfig["Exploding Fireball"]);
-    skillPathConfig["Mage"].at(1).addToSkillPath(&Game::skillsConfig["Ember Shackles"]);
+    skillPathConfig["Mage"].at(1).addToSkillPath(Game::skillsConfig["Exploding Fireball"]);
+    skillPathConfig["Mage"].at(1).addToSkillPath(Game::skillsConfig["Ember Shackles"]);
 
     skillPathConfig["Assassin"].push_back(SkillPath("Lethal Arts 1", "Stab"));
-    skillPathConfig["Assassin"].at(0).addToSkillPath(&Game::skillsConfig["Hemorrhage"]);
+    skillPathConfig["Assassin"].at(0).addToSkillPath(Game::skillsConfig["Hemorrhage"]);
     skillPathConfig["Assassin"].push_back(SkillPath("Lethal Arts 2", "Stab"));
-    skillPathConfig["Assassin"].at(1).addToSkillPath(&Game::skillsConfig["Poisoned Blade"]);
-    skillPathConfig["Assassin"].at(1).addToSkillPath(&Game::skillsConfig["Lingering Venom"]);
+    skillPathConfig["Assassin"].at(1).addToSkillPath(Game::skillsConfig["Poisoned Blade"]);
+    skillPathConfig["Assassin"].at(1).addToSkillPath(Game::skillsConfig["Lingering Venom"]);
 
     skillPathConfig["Necromancer"].push_back(SkillPath("Dark Rituals 1", "Profone Touch"));
-    skillPathConfig["Necromancer"].at(0).addToSkillPath(&Game::skillsConfig["Blood Surge"]);
+    skillPathConfig["Necromancer"].at(0).addToSkillPath(Game::skillsConfig["Blood Surge"]);
     skillPathConfig["Necromancer"].push_back(SkillPath("Dark Rituals 2", "Profone Touch"));
-    skillPathConfig["Necromancer"].at(1).addToSkillPath(&Game::skillsConfig["Nerve Hex"]);
-    skillPathConfig["Necromancer"].at(1).addToSkillPath(&Game::skillsConfig["Overload Pulse"]);
+    skillPathConfig["Necromancer"].at(1).addToSkillPath(Game::skillsConfig["Nerve Hex"]);
+    skillPathConfig["Necromancer"].at(1).addToSkillPath(Game::skillsConfig["Overload Pulse"]);
 
     skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 1", "Heavy Swing"));
-    skillPathConfig["Berserker"].at(0).addToSkillPath(&Game::skillsConfig["Axe Slam"]);
+    skillPathConfig["Berserker"].at(0).addToSkillPath(Game::skillsConfig["Axe Slam"]);
     skillPathConfig["Berserker"].push_back(SkillPath("Brutal Weaponry 2", "Heavy Swing"));
-    skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Earth Break"]);
-    skillPathConfig["Berserker"].at(1).addToSkillPath(&Game::skillsConfig["Groundbreaker"]);
+    skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Earth Break"]);
+    skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Groundbreaker"]);
 
     cout << "DONE INIT CONFIG\n" << endl;
 }

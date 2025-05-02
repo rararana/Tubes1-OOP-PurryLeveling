@@ -58,7 +58,6 @@ Unit::~Unit(){
     for (Effect* effect : activeEffects) {
         delete effect;
     }
-    activeEffects.clear();
 }
 
 // getters
@@ -98,7 +97,7 @@ int Unit::getIntelligence() const {
 int Unit::getAgility() const {
     return stats[2];
 }
-std::vector<Skill> Unit::getSkills() const{
+std::vector<Skill*> Unit::getSkills() const{
     return skills;
 }
 std::vector<Effect*> Unit::getActiveEffects() const{
@@ -187,21 +186,23 @@ void Unit::useSkill(Skill& skill, Unit* target){
                 if(!target->getIsGod()){
                     target->addEffect(eff); 
                     eff->apply(target);
+                    cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
                 if(!target->getIsGod()){
                     target->addEffect(eff); 
                     eff->apply(this, target);
+                    cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
         }
         i++;
     }
 }
-void Unit::addSkill(Skill skill){
+void Unit::addSkill(Skill* skill){
     skills.push_back(skill);
 }
-void Unit::removeSkill(Skill& skill){
+void Unit::removeSkill(Skill* skill){
     auto it = find(skills.begin(), skills.end(), skill);
     if (it == skills.end()) {
         throw SkillNotFound();
@@ -209,7 +210,7 @@ void Unit::removeSkill(Skill& skill){
     skills.erase(it);
 }
 
-void Unit::addSkillPath(SkillPath skillPath){
+void Unit::addSkillPath(SkillPath* skillPath){
     skillPaths.push_back(skillPath);
 }
 
@@ -246,9 +247,9 @@ void Unit::reset(){
 }
 
 const SkillPath& Unit::getSkillPaths(int idx) const {
-    return skillPaths[idx];
+    return *skillPaths[idx];
 }
 
-std::vector<SkillPath> Unit::getSkillTree() const{
+std::vector<SkillPath*> Unit::getSkillTree() const{
     return skillPaths;
 }

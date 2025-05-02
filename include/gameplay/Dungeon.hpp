@@ -11,6 +11,7 @@
 #include "RandomGenerator.hpp"
 #include "Quest.hpp"
 #include "Styling.hpp"
+#include "DungeonException.hpp"
 
 using namespace std;
 
@@ -38,7 +39,7 @@ class Dungeon {
         vector<Chamber> getChambers() const;
         void showStats(int chamberIdx); 
         bool isFinished();
-        void handleAction(int action, int chamberIdx);
+        void handleAction(int action, int chamberIdx, bool *actionDone);
         void mobsTurn(int chamberIdx);
         void setFled(bool f);
         bool getFled();

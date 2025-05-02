@@ -38,6 +38,7 @@ public:
 
     bool addItem(std::shared_ptr<Item> item, int qty);
     void useItem(const std::string& itemId);
+    int countPotion() const;
     void printBackpack() const;
     void printEquipped() const;
     void menuEquipment();
@@ -46,7 +47,7 @@ public:
     void equipArmor(std::shared_ptr<Armor> armor, string type);
     void equipPendant(std::shared_ptr<Pendant> pendant);
 
-    vector<pair<bool, string>> getInfoEquipped() const;
+    vector<tuple<bool, string, string>> getInfoEquipped() const;
     vector<std::vector<BackpackSlot>> getBackpack() const;
 
     // Operator Overloading
@@ -75,6 +76,8 @@ public:
     void handleEquip(string type, ItemType typeChosen, shared_ptr<Item> item);
     shared_ptr<Item> getItemFromBackpack(int row, int col);
     int slotFilled();
+    void removeEquipmentOption();
+    void handleRemoveEquipped(string type);
 };
 
 // Template Generic untuk mencari item

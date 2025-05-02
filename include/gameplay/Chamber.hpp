@@ -40,8 +40,12 @@ class Chamber {
         void setCleared();
         void setClearedCheat(bool cleared);
         vector<Mob*> getMobs() const;
+        vector<Mob*>& getMobsChamber();
         bool getCleared() const;
-
+        bool checkIfCleared();
+        ~Chamber();
+        Chamber(const Chamber& other);
+        Chamber& operator=(const Chamber& other);
 };
 
 #endif //CHAMBER_HPP

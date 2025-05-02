@@ -36,7 +36,7 @@ public:
     void removeSkill();
     void addToSkillPath(Skill *skill);
     void removeFromSkillPath();
-    Skill& learn();
+    Skill* learn();
 };
 
 #endif

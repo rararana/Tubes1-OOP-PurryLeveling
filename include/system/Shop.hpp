@@ -16,7 +16,7 @@ class Shop {
         static void openShopMenu();
         static void restockShop();
         static void sellItemMenu();
-        static void addStock(std::string itemName, int amount);
+        static void addStock(shared_ptr<Item> item, int amount);
         static int getShopItemsStock(string name);
         static void setupShopItems();
 };

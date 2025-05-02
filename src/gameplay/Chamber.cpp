@@ -30,16 +30,26 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     if(bossRoom){
          for (int i = 0; i < (int) mobNum/2; i++){
             mobList.push_back(new BossMob(randomMobId, randomLevel, scalingFactor));
-            cout << "membuat Bossmob level" << bossLevel << endl;
+            // print bossmob header here
+            cout << "Making a level " << bossLevel << " Boss Mob." << endl;
          }
     } else {
         for (int i = 0; i < mobNum; i++){
-            mobList.push_back(new BasicMob(randomMobId, randomLevel, scalingFactor));
-            cout << "Membuat Mob level " << randomLevel << endl;
+            // print mob header here
+            cout << "Making a level " << randomLevel << " Mob." << endl;
             int charaLevel = Game::getPlayer()->getLevel();
+            int randomLevel = RandomGenerator::getIntRandomValue(mobMinLevel, mobMaxLevel);
+            int randomMobId = RandomGenerator::getIntRandomValue(0, 3);
+            mobList.push_back(new BasicMob(randomMobId, randomLevel, scalingFactor));
             setReward(getReward().first + 10, getReward().second + abs(charaLevel - randomLevel) * 10);
             setPenalty(getPenalty() + abs(charaLevel - randomLevel) * 2);
         }
+    }
+}
+
+Chamber::~Chamber(){
+    for (auto& mob : mobList) {
+        delete mob;
     }
 }
 
@@ -79,4 +89,53 @@ bool Chamber::getCleared() const{
 
 vector<Mob*> Chamber::getMobs() const{
     return mobList;
+}
+
+vector<Mob*>& Chamber::getMobsChamber() {
+    return mobList;
+}
+
+bool Chamber::checkIfCleared() {
+    for (auto& mob : mobList) {
+        if (mob->getCurrentHealth() > 0) {
+            return false; // If any mob is still alive, the chamber isn't cleared
+        }
+    }
+    return true; // All mobs are defeated
+}
+Chamber::Chamber(const Chamber& other) {
+    bossRoom = other.bossRoom;
+    cleared = other.cleared;
+    scalingFactor = other.scalingFactor;
+    penalty = other.penalty;
+    mobMinLevel = other.mobMinLevel;
+    mobMaxLevel = other.mobMaxLevel;
+    bossLevel = other.bossLevel;
+    chamberReward = other.chamberReward;
+    mobNum = other.mobNum;
+    for (auto mob : other.mobList) {
+        mobList.push_back(mob->clone());  // pastikan ada metode clone() virtual di Mob
+    }
+}
+
+Chamber& Chamber::operator=(const Chamber& other) {
+    if (this != &other) {
+        // hapus yang lama
+        for (auto mob : mobList) delete mob;
+        mobList.clear();
+        // copy field
+        bossRoom = other.bossRoom;
+        cleared = other.cleared;
+        scalingFactor = other.scalingFactor;
+        penalty = other.penalty;
+        mobMinLevel = other.mobMinLevel;
+        mobMaxLevel = other.mobMaxLevel;
+        bossLevel = other.bossLevel;
+        chamberReward = other.chamberReward;
+        mobNum = other.mobNum;
+        for (auto mob : other.mobList) {
+            mobList.push_back(mob->clone());
+        }
+    }
+    return *this;
 }

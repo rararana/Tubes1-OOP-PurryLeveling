@@ -13,11 +13,7 @@ SkillPath::SkillPath(const SkillPath& other): skillPathName(other.skillPathName)
 }
 
 //Destructor
-SkillPath::~SkillPath(){
-    while(!advancedSkills.empty()){
-        advancedSkills.pop();      
-    }
-}
+SkillPath::~SkillPath(){}
 
 //Assignment operator
 SkillPath& SkillPath::operator=(const SkillPath& other){
@@ -37,13 +33,13 @@ void SkillPath::addToSkillPath(Skill *skill){
     advancedSkills.push(skill);
 }
 
-Skill& SkillPath::learn(){
+Skill* SkillPath::learn(){
     if (advancedSkills.empty()) {
         throw AllSkillPathLearned();
     }
     Skill *newSkill = advancedSkills.front();
     advancedSkills.pop();
-    return *newSkill;
+    return newSkill;
 }
 
 void SkillPath::removeFromSkillPath() {

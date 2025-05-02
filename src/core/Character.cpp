@@ -155,7 +155,14 @@ void Character::reset() {
 }
 
 void Character::learnSkillPath(int idx) {
-    skillPaths[idx].learn();
+    if(skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost() > mastery){
+        cout << "You have insufficient mastery!" << endl; //bisa exception;
+        return;
+    }
+    setMastery(getMastery()-skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost());
+    Skill* newSkill = skillPaths[idx]->learn();
+    addSkill(newSkill);
+    cout << "Well done, hero! You have mastered the skill of " << newSkill->getSkillName() << "." << endl;
 }
 
 Inventory& Character::getInventory() {
@@ -173,8 +180,8 @@ void Character::showProfile(){
     cout << "Skills        :  ";
     int cnt = 0;
     int size = skills.size();
-    for (Skill skill : skills) {
-        cout << skill.getSkillName();
+    for (Skill* skill : skills) {
+        cout << skill->getSkillName();
         cnt++;
         if (cnt < size) {
             cout << ", ";
@@ -189,9 +196,9 @@ void Character::showProfile(){
 
 void Character::showSkillPathTree() const {
     for (const auto& path : skillPaths) {
-        std::cout << "Skill Path: " << path.getBaseSkill() << "\n";
+        std::cout << "Skill Path: " << path->getBaseSkill() << "\n";
 
-        std::queue<Skill*> q = path.getAdvancedSkills();
+        std::queue<Skill*> q = path->getAdvancedSkills();
         int count = q.size();
 
         for (int i = 0; i < count; ++i) {

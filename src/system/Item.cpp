@@ -104,19 +104,19 @@ bool Item::toTarget(){
 /* Weapon Implementation */
 
 Weapon::Weapon(string _id) : Item(_id) {}
-Weapon::~Weapon() {Item::~Item();}
+Weapon::~Weapon() {}
 ItemType Weapon::getType() const { return ItemType::Weapon; }
 
 /* Potion Implementation */
 
 Potion::Potion(string _id) : Item(_id) {}
-Potion::~Potion() {Item::~Item();}
+Potion::~Potion() {}
 ItemType Potion::getType() const { return ItemType::Potion; }
 
 /* Pendant Implementation */
 
 Pendant::Pendant(string _id) : Item(_id) {}
-Pendant::~Pendant() {Item::~Item();}
+Pendant::~Pendant() {}
 ItemType Pendant::getType() const { return ItemType::Pendant; }
 
 /* Armor Implementation */
@@ -124,7 +124,7 @@ ItemType Pendant::getType() const { return ItemType::Pendant; }
 Armor::Armor(string _id) : Item(_id) {
         armorType = "Body"; // default is body
     }
-Armor::~Armor() {Item::~Item();}
+Armor::~Armor() {}
 ItemType Armor::getType() const { return ItemType::Armor; }
 
 void Armor::setArmorType(const std::string _armorType) {

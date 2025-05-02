@@ -17,4 +17,10 @@ class FailedOpenFile : public Exception {
         }
 };
 
+class FolderPathInvalid : public Exception {
+    public:
+        const char* what() const noexcept override {
+            return "Folder path is invalid!";
+        }
+};
 #endif  // !SAVELOAD_EXCEPTION_HPP

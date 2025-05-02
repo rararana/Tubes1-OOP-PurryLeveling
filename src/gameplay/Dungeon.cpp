@@ -10,150 +10,147 @@
 #include "Item.hpp"
 #include <random>
 
-    // string rank;
-    // int minLevel;
-    // int mobMinLevel;
-    // int mobMaxLevel;
-    // int cost;
-    // int chamberNum;
-    // int bossLevel;
-    // float scalingFactor;
-    // vector<Chamber> chambers;
-    // pair<int,int> totalReward;
-    // float scale;
-    // bool fled;
-    // bool isDoubleDungeon
-
 Dungeon::Dungeon(string r) : rank(r){
     totalReward.first = 0;
     totalReward.second = 0;
     totalPenalty = 0;
+    fled = false;
 
     float doubleDungeonChance = RandomGenerator::getFloatRandomValue(0.0, 1.0);
 
-    if (doubleDungeonChance < 0.5){ // biar gampang dulu 
+    if (doubleDungeonChance < 0.2) {  
         isDoubleDungeon = true;
         scale = 2.0;
         std::cout << "Double Dungeon!" << endl;
+        cout << "Double the difficulty, but triple the reward." << endl;
+        cout << endl;
     } else {
+        isDoubleDungeon = false;
         scale = 1.0;
     }
-
-    if (rank == "E") {
+    if (rank == "E" || rank == "e") {
         minLevel = 0;
-        cost  = 0;
+        cost = 0;
         chamberNum = 1;
-        Chamber c(false, 1.0*scale, 0, 10, 0, 1);
-        chambers.push_back(c); 
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        Chamber c(false, 1.0 * scale, 0, 10, 0, 1);
+        chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
-    }
-    else if (rank == "D") {
+    } 
+    else if (rank == "D" || rank == "d") {
         minLevel = 10;
         cost = 0;
         chamberNum = 2;
-        for (int i = 0; i < chamberNum; i++){
-            Chamber c(false, 1.5*scale, 0, 25, 0, i+1);
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        for (int i = 0; i < chamberNum; i++) {
+            Chamber c(false, 1.5 * scale, 0, 25, 0, i + 1);
             chambers.push_back(c);
             totalReward.first += c.getReward().first;
-            totalReward.second += c.getReward().second; 
+            totalReward.second += c.getReward().second;
             totalPenalty += c.getPenalty();
         }
-    }
-    else if (rank == "C") {
+    } 
+    else if (rank == "C" || rank == "c") {  
         minLevel = 20;
         cost = 150;
         chamberNum = 3;
-        for (int i = 0; i < chamberNum-1; i++){
-            Chamber c(false, 2.0*scale, 10, 35, 1, i+1);
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        for (int i = 0; i < chamberNum - 1; i++) {
+            Chamber c(false, 2.0 * scale, 10, 35, 1, i + 1);
             chambers.push_back(c);
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
             totalPenalty += c.getPenalty();
         }
-        Chamber c(true, 2.0*scale, 10, 35, 1, 1);
+        Chamber c(true, 2.0 * scale, 10, 35, 1, 1);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
-    }
-    else if (rank == "B") {
-        minLevel     = 25;
-        cost         = 300;
-        chamberNum   = 4;
-        for (int i = 0; i < chamberNum-1; i++){
-            Chamber c(false, 3.0*scale, 20, 50, 2, i+1);
+    } 
+    else if (rank == "B" || rank == "b") {
+        minLevel = 25;
+        cost = 300;
+        chamberNum = 4;
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        for (int i = 0; i < chamberNum - 1; i++) {
+            Chamber c(false, 3.0 * scale, 20, 50, 2, i + 1);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
             totalPenalty += c.getPenalty();
         }
-        Chamber c(true, 3.0*scale, 20, 50, 2, 2);
+        Chamber c(true, 3.0 * scale, 20, 50, 2, 2);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
-    }
-    else if (rank == "A") {
-        minLevel     = 35;
-        cost         = 500;
-        chamberNum   = 5;
-        for (int i = 0; i < chamberNum-1; i++){
-            Chamber c(false, 4.0*scale, 30, 70, 3, i+1);
+    } 
+    else if (rank == "A" || rank == "a") {
+        minLevel = 35;
+        cost = 500;
+        chamberNum = 5;
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        for (int i = 0; i < chamberNum - 1; i++) {
+            Chamber c(false, 4.0 * scale, 30, 70, 3, i + 1);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
             totalPenalty += c.getPenalty();
         }
-        Chamber c(true, 4.0*scale, 30, 70, 3, 3);
+        Chamber c(true, 4.0 * scale, 30, 70, 3, 3);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
-    }
-    else if (rank == "S") {
-        minLevel     = 50;
-        cost         = 1000;
-        chamberNum   = 6;
-        mobMinLevel  = 50;
-        mobMaxLevel  = 100;
+    } 
+    else if (rank == "S" || rank == "s") {
+        minLevel = 50;
+        cost = 1000;
+        chamberNum = 6;
+        mobMinLevel = 50;
+        mobMaxLevel = 100;
         scalingFactor = 5.0;
-        for (int i = 0; i < chamberNum-1; i++){
-            Chamber c(false, 5.0*scale, 50, 100, 4, i+1);
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        for (int i = 0; i < chamberNum - 1; i++) {
+            Chamber c(false, 5.0 * scale, 50, 100, 4, i + 1);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
             totalPenalty += c.getPenalty();
         }
-        Chamber c(true, 5.0*scale, 50, 100, 3, 4);
+        Chamber c(true, 5.0 * scale, 50, 100, 4, 4);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
-    }
-    else if (rank == "SPECIAL") {
+    } 
+    else if (rank == "SPECIAL" || rank == "special" || rank == "Special") {
         random_device rd;
         mt19937 gen(rd());
-        uniform_int_distribution<> distrib(0, 100);
+        uniform_int_distribution<> distrib(1, 100);
         uniform_int_distribution<> distrib1(1, 5);
-        minLevel     = 0;
-        cost         = 0;
-        chamberNum   = 100;
-        int mobNum  = distrib(gen);  
-        for (int i = 0; i < chamberNum-1; i++){
-            Chamber c(false, 5.0*scale, 0, i, distrib1(gen), mobNum);
+        minLevel = 0;
+        cost = 0;
+        chamberNum = 100;
+        int mobNum = distrib(gen);  
+        std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
+        for (int i = 0; i < chamberNum - 1; i++) {
+            Chamber c(false, 5.0 * scale, 0, i, distrib1(gen), mobNum);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
             totalPenalty += c.getPenalty();
         }
-        Chamber c(true, 5.0*scale, 0, 10, distrib1(gen), mobNum);
+        Chamber c(true, 5.0 * scale, 0, 10, distrib1(gen), mobNum);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
-    }
+    }    
+    cout << endl;
 }
 
 int Dungeon::getCost() const{
@@ -201,151 +198,182 @@ std::string Dungeon::getRank() const {
 
 void Dungeon::showStats(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
-    std::cout << " [HP:" << player->getCurrentHealth()
-    << "/" << player->getMaxHealth() << endl;
-    std::cout << "  Mana:" << player->getCurrentMana()
-    << "/" << player->getMaxMana() << "] ";
+    std::cout << "[Player] " << std::endl;
+    std::cout << " HP: " << player->getCurrentHealth()
+    << "/" << player->getMaxHealth() << std::endl;
+    std::cout << " Mana: " << player->getCurrentMana()
+    << "/" << player->getMaxMana() << std::endl;
 
-    std::cout << "Enemies: ";
+    std::cout << "[Enemies]" << std::endl;
     for (size_t i = 0; i < chambers[chamberIdx].getMobs().size(); ++i) {
-        std::cout << " [" << i << "] " 
+        std::cout << " [" << i + 1 << "] " 
                   << chambers[chamberIdx].getMobs()[i]->getName()
-                  << " (HP " << chambers[chamberIdx].getMobs()[i]->getCurrentHealth()
-                  << ") ";
+                  << " (HP: " << chambers[chamberIdx].getMobs()[i]->getCurrentHealth()
+                  << ") " << std::endl;
     }    
+    std::cout << std::endl;
 }
 
-
-void Dungeon::handleAction(int action, int chamberIdx){
+void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
     shared_ptr<Character> player = Game::getPlayer();
-    if (action == 1){
-        std::cout << "Select target's index: ";
-        size_t idx; 
-        std::cin >> idx;
-        if (idx < chambers[chamberIdx].getMobs().size()) {
-            Mob* m = chambers[chamberIdx].getMobs()[idx];
-            player->attack(*m);
-            std::cout << "You hit " <<  m->getName() << " for " << player->getAttackDamage() << " dmg. ";
-            if (m->getCurrentHealth() <= 0) {
-                std::cout <<  m->getName() << " died. ";
-                shared_ptr<Item> loot = m->dropLoot();
-                QuestManager::notifyEvent('I', loot->getName());
-                player->getInventory().addItem(loot, 1);
-                QuestManager::notifyEvent('M', m->getName());
-                chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
-            }
-        }
-    } else if (action == 2) { // item
-        if (player->getInventory().getBackpack().empty()) {
-            std::cout << "No items! ";
-        } else {
-            player->getInventory().showPotion();
-            string potionChoice;
-            cout << "What potion do you want to choose?" << endl;
-            cin >> potionChoice;
-            std::shared_ptr<Item> item = player->getInventory().findItem<std::shared_ptr<Item>>(potionChoice);
-            Item* t = item.get();
-            if (item->toTarget()){
-                std::cout << "Select target's index: ";
-                int idx; 
-                std::cin >> idx;
-                player->useItem(t, *chambers[chamberIdx].getMobs()[idx]);
+    try {
+        auto& mobs = chambers[chamberIdx].getMobsChamber();
+
+        if (action == 1) {
+            std::cout << "Select target's index: ";
+            size_t idx;
+            std::cin >> idx;
+            idx--;
+            if (idx < mobs.size()) {
+                Mob* m = mobs[idx];
+                std::string mobName = m->getName();
+                player->attack(*m);
+                std::cout << "You hit " << mobName << " for " << player->getAttackDamage() << " damage." << std::endl;
+                *actionDone = true;
+                if (m->getCurrentHealth() <= 0) {
+                    std::cout << mobName << " died. " << std::endl;
+                    shared_ptr<Item> loot = m->dropLoot();
+                    QuestManager::notifyEvent('I', loot->getName());
+                    player->getInventory().addItem(loot, 1);
+                    QuestManager::notifyEvent('M', mobName);
+                    mobs.erase(mobs.begin() + idx);
+                }
             } else {
-                player->useItem(t, *chambers[chamberIdx].getMobs()[0]);
+                throw OutOfRangeException();
             }
-            std::cout << "Used item: " << potionChoice << " ";
-        }
-    }
-    else if (action == 3) { // skills
-        if (player->getSkills().empty()) {
-            std::cout << "No skills! ";
-        } else {
-            std::vector<Skill> skills = player->getSkills();
-            string sk;
-            int skillChoice; 
-            int counter = 0;
-            std::cout << "Select skill: " << endl;
-            for (auto& skill : player->getSkills()) {
-                std::cout << counter+1 << ". ";
-                sk = skill.getSkillName();
+        } else if (action == 2) { // item
+            if (player->getInventory().getBackpack().empty() || player->getInventory().countPotion() == 0) {
+                std::cout << "No potions to use! ";
+            } else {
+                player->getInventory().showPotion();
+                std::string potionChoice;
+                std::cout << "What potion do you want to choose? ";
+                std::cin >> potionChoice;
+                std::shared_ptr<Item> item = player->getInventory().findItem<std::shared_ptr<Item>>(potionChoice);
+                Item* t = item.get();
+                if (item->toTarget()) {
+                    std::cout << "Select target's index: ";
+                    int idx;
+                    std::cin >> idx;
+                    idx--;
+                    if (idx < 0 || idx >= (int) mobs.size()) {
+                        throw OutOfRangeException();
+                    }
+                    player->useItem(t, *mobs[idx]);
+                } else {
+                    if (!mobs.empty()) {
+                        player->useItem(t, *mobs[0]);
+                    }
+                }
+                std::cout << "Used item: " << potionChoice << std::endl;
+                *actionDone = true;
             }
-            std::cin >> skillChoice;
-            if (skills[skillChoice-1].toTarget()){
-                std::cout << "Select target's index: ";
-                int idx; 
-                std::cin >> idx;
-                if (idx < (int) chambers[chamberIdx].getMobs().size()) {
-                    Mob* m = chambers[chamberIdx].getMobs()[idx];
-                    player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[idx]);
+        } else if (action == 3) { // skills
+            if (player->getSkills().empty()) {
+                std::cout << "No skills! ";
+            } else {
+                std::vector<Skill*> skills = player->getSkills();
+                int counter = 0;
+                std::cout << "Select skill: " << std::endl;
+                for (auto& skill : skills) {
+                    std::cout << counter + 1 << ". " << skill->getSkillName() << std::endl;
+                    counter++;
+                }
+                int skillChoice;
+                std::cin >> skillChoice;
+                if (skillChoice <= 0 || skillChoice > (int)skills.size()) {
+                    throw OutOfRangeException();
+                }
+                Skill& chosenSkill = *skills[skillChoice - 1];
+                std::string sk = chosenSkill.getSkillName();
+
+                if (chosenSkill.toTarget()) {
+                    std::cout << "Select target's index: ";
+                    int idx;
+                    std::cin >> idx;
+                    idx--;
+                    if (idx < 0 || idx >= (int)mobs.size()) {
+                        throw OutOfRangeException();
+                    }
+                    Mob* m = mobs[idx];
+                    std::string mobName = m->getName();
+                    player->useSkill(chosenSkill, m);
                     if (m->getCurrentHealth() <= 0) {
-                        std::cout <<  m->getName() << " died. ";
+                        std::cout << mobName << " died. ";
                         shared_ptr<Item> loot = m->dropLoot();
                         QuestManager::notifyEvent('I', loot->getName());
                         player->getInventory().addItem(loot, 1);
-                        QuestManager::notifyEvent('M', m->getName());
-                        chambers[chamberIdx].getMobs().erase(chambers[chamberIdx].getMobs().begin()+idx);
+                        QuestManager::notifyEvent('M', mobName);
+                        mobs.erase(mobs.begin() + idx);
+                    }
+                } else {
+                    if (!mobs.empty()) {
+                        player->useSkill(chosenSkill, mobs[0]);
                     }
                 }
-            } else {
-                player->useSkill(skills[skillChoice-1], chambers[chamberIdx].getMobs()[0]);
+                //std::cout << "Using skill " << sk << std::endl;
+                *actionDone = true;
             }
-                                                        // targetnya ga dipake  
-            std::cout << "Using skill " << sk << " ";
+        } else if (action == 4) { // fled
+            std::cout << "You Fled!" << std::endl;
+            setTotalPenalty(getTotalPenalty() / 2);
+            setFled(true);
+            *actionDone = true;
+        } else {
+            throw OutOfRangeException();
         }
-    }
-    else if (action == 4) { //fled
-        std::cout << "You Fled!" << endl;
-        setTotalPenalty((int) getTotalPenalty()/2);   
-        setFled(true); // TODO : kalau ga dibutuhin hapus aja atributnya
+    } catch (OutOfRangeException& e) {
+        std::cout << "Invalid index! " << e.what() << std::endl;
     }
 }
 
-void Dungeon::mobsTurn(int chamberIdx){
+void Dungeon::mobsTurn(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
-    for (auto mob:chambers[chamberIdx].getMobs()){
-        int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size()-1);
-        mob->useSkill(mob->getSkills()[randomSkill], player.get());
-        std::cout << mob->getName() << "used " << mob->getSkills()[randomSkill].getSkillName() << std::endl;
+    std::cout << std::endl << "ENEMY'S TURN!!!" << std::endl;
+    for (auto mob : chambers[chamberIdx].getMobs()) {
+        mob->attack(*player);
+        // if (!mob->getSkills().empty()) {
+        //     int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size() - 1);
+        //     mob->useSkill(*mob->getSkills()[randomSkill], player.get());
+        //     std::cout << mob->getName() << " used " << (*mob->getSkills()[randomSkill]).getSkillName() << std::endl;
+        // }
     }
+    std::cout << std::endl;
 }
 
-void Dungeon::finishDungeon(){
+void Dungeon::finishDungeon() {
     shared_ptr<Character> player = Game::getPlayer();
-    if (player->getCurrentHealth() <= 0){
-        std::cout << "For losing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
-        std::cout << "Current gold: " << player->getGold() << " gold" << endl;
+    if (player->getCurrentHealth() <= 0) {
+        std::cout << "For losing you got a penalty of " << getTotalPenalty() << " gold!" << std::endl;
+        std::cout << "Current gold: " << player->getGold() << " gold" << std::endl;
         player->addGold((-1) * getTotalPenalty());
-    } else if (isFinished()){
+    } else if (isFinished()) {
         std::cout << "You finished the dungeon!" << std::endl;
         QuestManager::notifyEvent('D', getRank());
         if (isDoubleDungeon) {
             player->addExp(getTotalReward().first * 3);
-            std::cout << "You got " << getTotalReward().first * 3 << " exp and"; 
-        }
-        else {
+            std::cout << "You got " << getTotalReward().first * 3 << " exp and " << getTotalReward().second * 3 << " gold!" << std::endl;
+        } else {
             player->addExp(getTotalReward().first);
-            std::cout << "You got " << getTotalReward().first << " exp and"; 
+            std::cout << "You got " << getTotalReward().first << " exp and " << getTotalReward().second << " gold!" << std::endl;
         }
         player->addGold(getTotalReward().second);
-        std::cout << "You can now gacha for coins." << endl;
-        std::cout << "Win big or go home!" << endl;
-        std::cout << "Will you win the GRAND PRIZE 300 coins?" << endl;
-        std::cout << "Cost: 50 coins" << endl;
-        std::cout << "Do you want to gacha for coins? (y/n)" << endl;
+        std::cout << "You can now gacha for coins." << std::endl;
+        std::cout << "Wanna give it a try to win the GRAND PRIZE of 300 coins?" << std::endl;
+        std::cout << "Cost: 50 coins" << std::endl;
+        std::cout << "Do you want to gacha for coins? (y/n) ";
         char choice;
         std::cin >> choice;
         if (choice == 'y' || choice == 'Y') {
-            //Styling::CoinGachaHeader();
-            std::cout << "Giving luck a chance I see." << endl;
+            std::cout << "Giving luck a chance I see." << std::endl;
             coinGacha();
         } else {
-            std::cout << "You chose not to gacha." << endl;
+            std::cout << "You chose not to gacha." << std::endl;
         }
     } else {
-        std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << endl;
-        std::cout << "Current gold: " << player->getGold() << " gold" << endl;
+        std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << std::endl;
         player->addGold((-1) * getTotalPenalty());
-
+        std::cout << "Current gold: " << player->getGold() << " gold" << std::endl;
     }
 }
 
