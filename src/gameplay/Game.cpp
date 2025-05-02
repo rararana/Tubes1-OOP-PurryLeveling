@@ -425,44 +425,52 @@ void Game::home() {
     }
 }
 
-
-void Game::startDungeon(){
+void Game::startDungeon() {
     string rank;
     cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
-    cin >> rank; 
+    cin >> rank;
+
     if (rank != "S" && rank != "A" && rank != "B" && rank != "C" && rank != "D" && rank != "E" && rank != "SPECIAL"
         && rank != "s" && rank != "a" && rank != "b" && rank != "c" && rank != "d" && rank != "e" && rank != "special" && rank != "Special") {
         throw InvalidRank();
     }
     cout << endl;
-    // add try catch block
+
     Dungeon d(rank);
     int countChamber = 0;
+
     while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
         while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
-            d.showStats(countChamber);
+            d.showStats(countChamber); // print stats once per round
 
-            cout << "YOUR TURN!!!" << endl;
-            cout << "Choose action:" << endl
-            << "1) Attack " << endl
-            << "2) Use Item " << endl
-            << "3) Use Skill " << endl
-            << "4) Flee " << endl
-            << "> ";
-            int action;
-            cin >> action;
-            try {
-                d.handleAction(action, countChamber);
-            } catch (OutOfRangeException& e) {
-                cout << "Invalid index! " << e.what() << endl;
-            } 
-            if (!d.getFled()){
-                d.mobsTurn(countChamber); 
+            bool actionDone = false;
+            while (!actionDone && !d.getFled()) {
+                cout << "YOUR TURN!!!" << endl;
+                cout << "Choose action:" << endl
+                     << "1) Attack " << endl
+                     << "2) Use Item " << endl
+                     << "3) Use Skill " << endl
+                     << "4) Flee " << endl
+                     << "> ";
+                int action;
+                cin >> action;
+
+                try {
+                    d.handleAction(action, countChamber, &actionDone);
+                } catch (const OutOfRangeException& e) {
+                    cout << "Invalid index! " << e.what() << endl;
+                    continue; // skip mob's turn if exception
+                }
+            }
+
+            if (!d.getFled()) {
+                d.mobsTurn(countChamber);
             }
         }
-        countChamber++; 
+        countChamber++;
     }
-    d.finishDungeon();    
+
+    d.finishDungeon();
 }
 
 void Game::end() {

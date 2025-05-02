@@ -103,3 +103,39 @@ bool Chamber::checkIfCleared() {
     }
     return true; // All mobs are defeated
 }
+Chamber::Chamber(const Chamber& other) {
+    bossRoom = other.bossRoom;
+    cleared = other.cleared;
+    scalingFactor = other.scalingFactor;
+    penalty = other.penalty;
+    mobMinLevel = other.mobMinLevel;
+    mobMaxLevel = other.mobMaxLevel;
+    bossLevel = other.bossLevel;
+    chamberReward = other.chamberReward;
+    mobNum = other.mobNum;
+    for (auto mob : other.mobList) {
+        mobList.push_back(mob->clone());  // pastikan ada metode clone() virtual di Mob
+    }
+}
+
+Chamber& Chamber::operator=(const Chamber& other) {
+    if (this != &other) {
+        // hapus yang lama
+        for (auto mob : mobList) delete mob;
+        mobList.clear();
+        // copy field
+        bossRoom = other.bossRoom;
+        cleared = other.cleared;
+        scalingFactor = other.scalingFactor;
+        penalty = other.penalty;
+        mobMinLevel = other.mobMinLevel;
+        mobMaxLevel = other.mobMaxLevel;
+        bossLevel = other.bossLevel;
+        chamberReward = other.chamberReward;
+        mobNum = other.mobNum;
+        for (auto mob : other.mobList) {
+            mobList.push_back(mob->clone());
+        }
+    }
+    return *this;
+}

@@ -14,6 +14,7 @@ Dungeon::Dungeon(string r) : rank(r){
     totalReward.first = 0;
     totalReward.second = 0;
     totalPenalty = 0;
+    fled = false;
 
     float doubleDungeonChance = RandomGenerator::getFloatRandomValue(0.0, 1.0);
 
@@ -126,7 +127,7 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.second += c.getReward().second;
         totalPenalty += c.getPenalty();
     } 
-    else if (rank == "SPECIAL" || rank == "special") {
+    else if (rank == "SPECIAL" || rank == "special" || rank == "Special") {
         random_device rd;
         mt19937 gen(rd());
         uniform_int_distribution<> distrib(1, 100);
@@ -213,7 +214,7 @@ void Dungeon::showStats(int chamberIdx) {
     std::cout << std::endl;
 }
 
-void Dungeon::handleAction(int action, int chamberIdx) {
+void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
     shared_ptr<Character> player = Game::getPlayer();
     try {
         auto& mobs = chambers[chamberIdx].getMobsChamber();
@@ -227,9 +228,10 @@ void Dungeon::handleAction(int action, int chamberIdx) {
                 Mob* m = mobs[idx];
                 std::string mobName = m->getName();
                 player->attack(*m);
-                std::cout << "You hit " << mobName << " for " << player->getAttackDamage() << " dmg." << std::endl;
+                std::cout << "You hit " << mobName << " for " << player->getAttackDamage() << " damage." << std::endl;
+                *actionDone = true;
                 if (m->getCurrentHealth() <= 0) {
-                    std::cout << mobName << " died. ";
+                    std::cout << mobName << " died. " << std::endl;
                     shared_ptr<Item> loot = m->dropLoot();
                     QuestManager::notifyEvent('I', loot->getName());
                     player->getInventory().addItem(loot, 1);
@@ -264,6 +266,7 @@ void Dungeon::handleAction(int action, int chamberIdx) {
                     }
                 }
                 std::cout << "Used item: " << potionChoice << std::endl;
+                *actionDone = true;
             }
         } else if (action == 3) { // skills
             if (player->getSkills().empty()) {
@@ -308,12 +311,14 @@ void Dungeon::handleAction(int action, int chamberIdx) {
                         player->useSkill(chosenSkill, mobs[0]);
                     }
                 }
-                std::cout << "Using skill " << sk << std::endl;
+                //std::cout << "Using skill " << sk << std::endl;
+                *actionDone = true;
             }
         } else if (action == 4) { // fled
             std::cout << "You Fled!" << std::endl;
             setTotalPenalty(getTotalPenalty() / 2);
             setFled(true);
+            *actionDone = true;
         } else {
             throw OutOfRangeException();
         }
@@ -326,11 +331,12 @@ void Dungeon::mobsTurn(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
     std::cout << std::endl << "ENEMY'S TURN!!!" << std::endl;
     for (auto mob : chambers[chamberIdx].getMobs()) {
-        if (!mob->getSkills().empty()) {
-            int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size() - 1);
-            mob->useSkill(*mob->getSkills()[randomSkill], player.get());
-            std::cout << mob->getName() << " used " << (*mob->getSkills()[randomSkill]).getSkillName() << std::endl;
-        }
+        mob->attack(*player);
+        // if (!mob->getSkills().empty()) {
+        //     int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size() - 1);
+        //     mob->useSkill(*mob->getSkills()[randomSkill], player.get());
+        //     std::cout << mob->getName() << " used " << (*mob->getSkills()[randomSkill]).getSkillName() << std::endl;
+        // }
     }
     std::cout << std::endl;
 }
