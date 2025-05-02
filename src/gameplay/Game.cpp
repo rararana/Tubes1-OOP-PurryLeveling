@@ -79,7 +79,7 @@ map<string, ItemsConfig> Game::itemsConfig; // key = id, value = props
 map<string, ShopConfig> Game::shopConfig; // key = itemName
 map<string, pair<string, float>> Game::mobLoot; // <mobName, <idItem, chance>>
 vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem, totStack>
-map<string, string> Game::equipmentConfig; // <equipConfig, itemID>
+map<string, pair<string, string>> Game::equipmentConfig; // <equipConfig, <idItem, rarity>>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
 QuestManager Game::questManager;
 
@@ -116,7 +116,7 @@ map<string, pair<string, float>> &Game::getMobLoot() {
     return mobLoot;
 }
 
-map<string, string>& Game::getEquipmentConfig() {
+map<string, pair<string, string>>& Game::getEquipmentConfig() {
     return equipmentConfig;
 }
 
@@ -145,64 +145,69 @@ void Game::init() {
                 cin >> choice; cout << endl;
         
                 if (choice == 1 || choice == 2) {
-                    SaveLoad::loadGame(choice);
-                    Shop::setupShopItems();
-                }
-                // catch dulu di sini biar kalo error ga mulai dr load config
-        
-                if (choice == 1) {
-                    Shop::setupShopItems();
-                    home(); // go to Home
-                    return;
-                }
-        
-                if (choice == 2) {
-                    bool valid = false;
-                    while (!valid) {
-                        cout << "Choose your character: " << endl;
-                        cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
-                        cout << "Your choice (number): ";
-                        cin >> choice; cout << endl;
-                        cout << "Enter your name: ";
-                        string name;
-                        cin >> name;
-                        switch (choice) {
-                            case 1:
-                                player = make_shared<Fighter>(name);
-                                valid = true;
-                                break;
-                            case 2:
-                                player = make_shared<Mage>(name);
-                                valid = true;
-                                break;
-                            case 3:
-                                player = make_shared<Assassin>(name);
-                                valid = true;
-                                break;
-                            case 4:
-                                player = make_shared<Necromancer>(name);
-                                valid = true;
-                                break;
-                            case 5:
-                                player = make_shared<Berserker>(name);
-                                valid = true;
-                                break;
-                            default:
-                                cout << "Input must between 1-5." << endl;
-                                //cin.clear();
-                                cin.ignore(1000, '\n');
+                    try {
+                        SaveLoad::loadGame(choice);
+                        Shop::setupShopItems();
+                        if (choice == 2) {
+                            bool valid = false;
+                            while (!valid) {
+                                cout << "Choose your character: " << endl;
+                                cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
+                                cout << "Your choice (number): ";
+                                cin >> choice; cout << endl;
+                                cout << "Enter your name: ";
+                                string name;
+                                cin >> name;
+                                switch (choice) {
+                                    case 1:
+                                        player = make_shared<Fighter>(name);
+                                        valid = true;
+                                        break;
+                                    case 2:
+                                        player = make_shared<Mage>(name);
+                                        valid = true;
+                                        break;
+                                    case 3:
+                                        player = make_shared<Assassin>(name);
+                                        valid = true;
+                                        break;
+                                    case 4:
+                                        player = make_shared<Necromancer>(name);
+                                        valid = true;
+                                        break;
+                                    case 5:
+                                        player = make_shared<Berserker>(name);
+                                        valid = true;
+                                        break;
+                                    default:
+                                        cout << "Input must between 1-5." << endl;
+                                        //cin.clear();
+                                        cin.ignore(1000, '\n');
+                                }
+                            }
                         }
-        
+
+                        if (choice == 2 || choice == 1) {
+                            home(); // go to Home
+                            return;
+                        } else {
+                            cout << "Input must between 1-2." << endl;
+                        }
+                    } catch (exception& e) {
+                        cout << e.what() << endl;
+                        cin.clear();
+                        cin.ignore(1000, '\n');
+                        continue;
                     }
-                    home(); // go to Home
-                    return;
+                } else {
+                    cout << "Input must between 1-2." << endl;
                 }
+                cin.clear();
+                cin.ignore(1000, '\n');             
             } catch (exception& e) {
                 cout << e.what() << endl;
             }
-
-        cout << "Input must between 1-2." << endl;
-        //cin.clear();
+        cin.clear();
         cin.ignore(1000, '\n');
      }
 }
@@ -482,11 +487,13 @@ void Game::end() {
 }
 
 void Game::cleanGame() {
-    // delete effectConfig
     for (auto& effect : effectsConfig) {
         delete effect.second;
     }
-    player.reset();
+
+    for (auto& skill : skillsConfig) {
+        delete skill.second;
+    }
 }
 
 void Game::configInit() {
@@ -608,28 +615,4 @@ void Game::configInit() {
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Groundbreaker"]);
 
     cout << "DONE INIT CONFIG\n" << endl;
-}
-
-Game::~Game() {
-    // Hapus semua Skill* yang dialokasikan dinamis
-    for (auto& [name, skillPtr] : skillsConfig) {
-        delete skillPtr;
-    }
-    skillsConfig.clear();
-
-    // Hapus semua Effect* yang dialokasikan dinamis
-    for (auto& [name, effectPtr] : effectsConfig) {
-        delete effectPtr;
-    }
-    effectsConfig.clear();
-
-    // Tidak perlu delete map lainnya karena tidak pakai pointer
-    itemsConfig.clear();
-    shopConfig.clear();
-    mobLoot.clear();
-    backpackConfig.clear();
-    equipmentConfig.clear();
-    skillPathConfig.clear();
-
-    // Jika QuestManager punya alokasi dinamis di dalamnya, pastikan itu dibersihkan dalam destructor QuestManager
 }
