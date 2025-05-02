@@ -43,7 +43,7 @@ class Chamber {
         vector<Mob*>& getMobsChamber();
         bool getCleared() const;
         bool checkIfCleared();
-
+        ~Chamber();
 };
 
 #endif //CHAMBER_HPP

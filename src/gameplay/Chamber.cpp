@@ -47,6 +47,12 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     }
 }
 
+Chamber::~Chamber(){
+    for (auto& mob : mobList) {
+        delete mob;
+    }
+}
+
 void Chamber::setReward(int e, int g){
     chamberReward.first = e;
     chamberReward.second = g;
