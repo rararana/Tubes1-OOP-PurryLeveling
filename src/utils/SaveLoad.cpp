@@ -71,6 +71,7 @@ void SaveLoad::loadGame(int type) {
         loadShopConfig(folderPath + "/shop.txt");
         loadMobLootConfig(folderPath + "/mobloot.txt");
         loadQuestConfig(folderPath + "/quest.txt");
+        loadSecretCodeConfig(folderPath + "/secretcode.txt");
 
         if (type == 1) {
             loadBackpackConfig(folderPath + "/backpack.txt");
@@ -369,6 +370,22 @@ void SaveLoad::saveQuestConfig(const string& filePath) {
     }
 }
 
+void SaveLoad::loadSecretCodeConfig(const string& filePath) {
+    ifstream file(filePath);
+    if (file.is_open()) {
+        map<int, SecretCodeConfig> loadedMap;
+        int code;
+        int claimed;
+        while (file >> code >> claimed) {
+            loadedMap[code] = SecretCodeConfig(code, claimed == 1);  // Membuat objek SecretCodeConfig
+        }
+        file.close();
+        Game::setSecretCodeStatus(loadedMap);  // Memanggil Game::setSecretCodeStatus yang baru
+    } else {
+        cerr << "Failed to open file: " << filePath << endl;
+    }
+}
+
 void SaveLoad::saveGame() {
     try {
         string folder;
@@ -389,6 +406,7 @@ void SaveLoad::saveGame() {
         saveEquipmentConfig(folderPath + "/equipment.txt");
         savePlayerConfig(folderPath + "/player.txt");
         saveQuestConfig(folderPath + "/quest.txt");
+        saveSecretCodeConfig("data/config/secretcode.txt");
 
     } catch (const exception& e) {
         cerr << "Error saving state: " << e.what() << endl;
@@ -542,4 +560,21 @@ void SaveLoad::saveEquipmentConfig(const string& filePath) {
     } else {
         cerr << "Failed to write file: " << filePath << endl;
     }
+}
+
+void SaveLoad::saveSecretCodeConfig(const string& filePath) {
+    ofstream file(filePath);
+    if (file.is_open()) {
+        const auto& statusMap = Game::getSecretCodeStatus();
+        for (const auto& [code, config] : statusMap) {
+            file << code << " " << (config.isClaimed() ? "1" : "0") << "\n";
+        }
+        file.close();
+    } else {
+        cerr << "Failed to write file: " << filePath << endl;
+    }
+}
+
+void SaveLoad::setSecretCodeStatus(const std::map<int, SecretCodeConfig>& newStatus) {
+    Game::getSecretCodeStatus() = newStatus;
 }

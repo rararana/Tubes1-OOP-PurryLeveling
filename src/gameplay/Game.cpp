@@ -42,6 +42,7 @@
 #include "Necromancer.hpp"
 
 #include "Styling.hpp"
+#include "SaveLoad.hpp"
 
 #include <iostream>
 #include <string>
@@ -83,6 +84,7 @@ vector<tuple<int, int, string, int>> Game::backpackConfig; // <row, col, idItem,
 map<string, pair<string, string>> Game::equipmentConfig; // <equipConfig, <idItem, rarity>>
 map<string, vector<SkillPath>> Game::skillPathConfig; //<character type, vector<SkillPath>>
 QuestManager Game::questManager;
+map<int, SecretCodeConfig> Game::secretCodeStatus;
 
 shared_ptr<Character> Game::player;
 shared_ptr<Character> player = nullptr;
@@ -127,6 +129,28 @@ vector<tuple<int, int, string, int>>& Game::getBackpackConfig() {
 
 QuestManager& Game::getQuestManager() {
     return questManager;
+}
+
+map<int, SecretCodeConfig>& Game::getSecretCodeStatus() {
+    return secretCodeStatus;
+}
+
+void Game::setSecretCodeStatus(const map<int, SecretCodeConfig>& status) {
+    secretCodeStatus = status;
+}
+
+bool Game::canClaimSecretCode(int code) {
+    auto it = secretCodeStatus.find(code);
+    return it != secretCodeStatus.end() && !it->second.isClaimed();
+}
+
+void Game::claimSecretCode(int code) {
+    auto it = secretCodeStatus.find(code);
+    if (it != secretCodeStatus.end()) {
+        it->second.setClaimed(true);
+    } else {
+        std::cerr << "Warning: Trying to claim unknown secret code " << code << std::endl;
+    }
 }
 
 void Game::init() {
@@ -418,12 +442,45 @@ void Game::home() {
                 end();
                 return;
             
-            // case 135:
-
-            //     Character::addExp(135);
-
-            //     cout << "You got 135 exp!" << endl;
-
+            case 135:
+                if (Game::canClaimSecretCode(135)) {
+                    Game::claimSecretCode(135);
+                    cout << "Woww, you found a special code!\n";
+                    cout << "Congratss!\n";
+                    cout << "You got 135 exp!\n";
+                    Game::player->addExp(135);
+                    cout << "Your current gold :" << player->getGold() << endl;
+                } else {
+                    cout << "The code has already been claimed before. Please try to find another one!\n";
+                    cout << "Good luck!\n";
+                }
+                break;
+            case 2010:
+                if (Game::canClaimSecretCode(2010)) {
+                    Game::claimSecretCode(2010);
+                    cout << "Woww, you found a special code!\n";
+                    cout << "Congratss!\n";
+                    cout << "You got 2010 gold!\n";
+                    Game::player->addGold(2010);
+                    cout << "Your current gold :" << player->getGold() << endl;
+                } else {
+                    cout << "The code has already been claimed before. Please try to find another one!\n";
+                    cout << "Good luck!\n";
+                }
+                break;
+            case 123:
+                if (Game::canClaimSecretCode(123)) {
+                    Game::claimSecretCode(123);
+                    cout << "Woww, you found a special code!\n";
+                    cout << "Congratulations!\n";
+                    cout << "You got a special dungeon\n";
+                    cout << "Enjoy!\n";
+                    startDungeon("Special");                    
+                } else {
+                    cout << "The code has already been claimed before. Please try to find another one!\n";
+                    cout << "Good luck!\n";
+                }
+                break;
             default:
                 cout << "Input must between 1-8." << endl;
                 cin.clear();
@@ -441,23 +498,13 @@ void Game::home() {
     }
 }
 
-void Game::startDungeon() {
-    string rank;
-    cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
-    cin >> rank;
-
-    if (rank != "S" && rank != "A" && rank != "B" && rank != "C" && rank != "D" && rank != "E" && rank != "SPECIAL"
-        && rank != "s" && rank != "a" && rank != "b" && rank != "c" && rank != "d" && rank != "e" && rank != "special" && rank != "Special") {
-        throw InvalidRank();
-    }
-    cout << endl;
-
+void Game::startDungeon(const string& rank) {
     Dungeon d(rank);
     int countChamber = 0;
 
     while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
         while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
-            d.showStats(countChamber); // print stats once per round
+            d.showStats(countChamber);
 
             bool actionDone = false;
             while (!actionDone && !d.getFled()) {
@@ -475,7 +522,7 @@ void Game::startDungeon() {
                     d.handleAction(action, countChamber, &actionDone);
                 } catch (const OutOfRangeException& e) {
                     cout << "Invalid index! " << e.what() << endl;
-                    continue; // skip mob's turn if exception
+                    continue;
                 }
             }
 
@@ -487,6 +534,20 @@ void Game::startDungeon() {
     }
 
     d.finishDungeon();
+}
+
+void Game::startDungeon() {
+    string rank;
+    cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
+    cin >> rank;
+
+    if (rank != "S" && rank != "A" && rank != "B" && rank != "C" && rank != "D" && rank != "E" && rank != "SPECIAL"
+        && rank != "s" && rank != "a" && rank != "b" && rank != "c" && rank != "d" && rank != "e" && rank != "special" && rank != "Special") {
+        throw InvalidRank();
+    }
+    cout << endl;
+
+    startDungeon(rank); // gunakan versi parameterized
 }
 
 void Game::end() {

@@ -80,7 +80,7 @@ shared_ptr<Item> Mob::dropLoot() {
 
 BasicMob::BasicMob(int id, int _level, int scalingFactor) 
     : Mob(get<0>(basicMobData[id]), get<1>(basicMobData[id]), _level) {
-    //string& skill = get<2>(basicMobData[id]);
+    string& skill = get<2>(basicMobData[id]);
     setStrength(scalingFactor * (DEFAULT_STRENGTH + (3*_level)));
     setIntelligence(scalingFactor * (DEFAULT_INTELLIGENCE + (3*_level)));
     setAgility(scalingFactor * (DEFAULT_AGILITY + (3*_level)));

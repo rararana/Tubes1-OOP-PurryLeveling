@@ -36,6 +36,7 @@ class Game {
         static map<string, pair<string, string>> equipmentConfig;
         static map<string, vector<SkillPath>> skillPathConfig;
         static QuestManager questManager;
+        static map<int, SecretCodeConfig> secretCodeStatus; // key = kode, SecretCodeConfig
 
         // user
         static shared_ptr<Character> player;
@@ -46,6 +47,7 @@ class Game {
         static void home();
         static void end();
         static void startDungeon();
+        static void startDungeon(const string& rank);
         static shared_ptr<Character> getPlayer();
         static map<string, Skill*> &getSkillsConfig();
         static map<string, ItemsConfig> &getItemsConfig();
@@ -57,8 +59,13 @@ class Game {
         static map<string, pair<string, string>>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
         static QuestManager& getQuestManager();
-        static void configInit();
+        // static map<int, bool>& getSecretCodeStatus();
+        static map<int, SecretCodeConfig>& getSecretCodeStatus();
+        static void setSecretCodeStatus(const map<int, SecretCodeConfig>& status);      static void configInit();
         static void cleanGame();
+
+        static bool canClaimSecretCode(int code);
+        static void claimSecretCode(int code);
 };
 
 #endif // GAME_HPP
