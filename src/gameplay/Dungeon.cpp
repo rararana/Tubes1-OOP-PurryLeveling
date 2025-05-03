@@ -383,6 +383,7 @@ void Dungeon::finishDungeon() {
         player->addGold((-1) * getTotalPenalty());
         std::cout << "Current gold: " << player->getGold() << " gold" << std::endl;
     }
+    player->resetCurrentHealth();
 }
 
 void Dungeon::coinGacha() {
