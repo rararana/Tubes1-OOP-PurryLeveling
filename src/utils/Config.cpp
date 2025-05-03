@@ -52,3 +52,15 @@ void ShopConfig::setStock(int _stock) {
 void ShopConfig::minusStock(int min) {
     stock -= min;
 }
+
+SecretCodeConfig::SecretCodeConfig(int _code, bool _claimed) : code(_code), claimed(_claimed) {}
+SecretCodeConfig::SecretCodeConfig() : code(0), claimed(false) {}
+int SecretCodeConfig::getCode() const { 
+    return code; 
+}
+bool SecretCodeConfig::isClaimed() const { 
+    return claimed; 
+}
+void SecretCodeConfig::setClaimed(bool status) { 
+    claimed = status; 
+}

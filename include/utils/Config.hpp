@@ -42,4 +42,16 @@ class ShopConfig {
         void minusStock(int min);
 };
 
+class SecretCodeConfig {
+    private:
+        int code;
+        bool claimed;
+    
+    public:
+        SecretCodeConfig(int _code, bool _claimed);
+        SecretCodeConfig();
+        int getCode() const;
+        bool isClaimed() const ;
+        void setClaimed(bool status);
+};
 #endif
