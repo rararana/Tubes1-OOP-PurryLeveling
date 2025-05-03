@@ -2,16 +2,6 @@
 #include "Game.hpp"
 #include "Character.hpp"
 
-    // private:
-    //     int id;
-    //     std::string description;
-    //     std::string type;
-    //     std::pair<int,int> reward;
-    //     std::string objective;
-    //     int objectiveCount;
-    //     int targetCount;
-    //     bool completed;
-
 std::vector<Quest> QuestManager::dungeon_quests;
 std::vector<Quest> QuestManager::mob_quests;
 std::vector<Quest> QuestManager::item_quests;

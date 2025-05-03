@@ -2,6 +2,7 @@
 #include "InventoryException.hpp"
 #include <iomanip>
 #include "Game.hpp"
+#include "Styling.hpp"
 
 using namespace std;
 
@@ -125,7 +126,7 @@ int Inventory::countPotion() const {
 }
 
 void Inventory::printBackpack() const {
-    cout << "> BACKPACK\n";
+    cout << Styling::BackpackHeader;
     cout << "=======================[ Inventory ]=======================" << endl;
 
     // Column headers

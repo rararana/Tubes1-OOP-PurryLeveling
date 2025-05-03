@@ -33,6 +33,8 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
             // print bossmob header here
             cout << "Making a level " << bossLevel << " Boss Mob." << endl;
          }
+         cout << endl;
+         cout << Styling::BossHeader;
     } else {
         for (int i = 0; i < mobNum; i++){
             // print mob header here
@@ -44,6 +46,8 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
             setReward(getReward().first + 10, getReward().second + abs(charaLevel - randomLevel) * 10);
             setPenalty(getPenalty() + abs(charaLevel - randomLevel) * 2);
         }
+        cout << endl;
+        cout << Styling::MobHeader;
     }
 }
 

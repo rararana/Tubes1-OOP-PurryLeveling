@@ -9,6 +9,7 @@
 #include "RandomGenerator.hpp"
 #include "Mob.hpp"
 #include "Game.hpp"
+#include "Styling.hpp"
 
 #pragma once
 
