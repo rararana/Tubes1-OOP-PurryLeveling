@@ -92,6 +92,7 @@ void Styling::ExitHeader() {
 
 void Styling::GameOverHeader() {
     const string RED = "\033[31m";
+    const string RESET = "\033[0m";
     cout << "" << endl;
     cout << RED;
     cout << "  GGGG    AAA   MM    MM EEEEEEE     OOOOO  VV     VV EEEEEEE RRRRRR  " << endl;
@@ -124,6 +125,7 @@ void Styling::GameOverHeader() {
     cout << "                           @@@@@@@@@@@@@@@@            " << endl;
     cout << "                            @@@@@@@@@@@@@@@            " << endl;
     cout << "" << endl;
+    cout << RESET;
 }
 
 void Styling::PicPerryHome() {

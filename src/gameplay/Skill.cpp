@@ -7,7 +7,10 @@
 #include <vector>
 using namespace std;
 
-Skill::Skill() : skillName("noname"), masteryCost(0), damage(0), manaCost(0), effectCount(0) {};
+Skill::Skill() : skillName("noname"), masteryCost(0), damage(0), manaCost(0), effectCount(0) {
+    this->effects = {};
+    this->effectChance = {};
+};
 
 //User-defined constructor
 Skill::Skill(string skillName, double manaCost, double masteryCost, double damage)
@@ -109,7 +112,7 @@ float Skill::getEffectChance(int idx) const {
 
 bool Skill::toTarget() const{
     for(auto effect : effects){
-        if (!effect->getTarget()){
+        if (!effect->getTarget() || (effect->getTarget() && effect->getDoubleTarget())){
             return true;
         }
     }

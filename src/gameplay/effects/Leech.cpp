@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-Leech::Leech(): Effect("Leech", "Upon dealing damage, there is an 0.8 chance to restore health based on the damage inflicted.", 1, true){}
+Leech::Leech(): Effect("Leech", "Upon dealing damage, there is an 0.8 chance to restore health based on the damage inflicted.", 1, true, true){}
 
 Leech::~Leech(){}
 

@@ -4,8 +4,8 @@
 #include <vector>
 using namespace std;
 
-Effect::Effect(string effectName, string description, int duration, bool isSelf)
-    : effectName(effectName), description(description), duration(duration), isSelf(isSelf){
+Effect::Effect(string effectName, string description, int duration, bool isSelf, bool doubleTarget)
+    : effectName(effectName), description(description), duration(duration), isSelf(isSelf), doubleTarget(doubleTarget){
     this->remainingDuration = duration;
 }
 
@@ -36,6 +36,9 @@ int Effect::getRemainingDuration() const{
 }
 bool Effect::getTarget() const{
     return isSelf;
+}
+bool Effect::getDoubleTarget() const{
+    return doubleTarget;
 }
 float Effect::getRarity() const{
     return rarity;

@@ -177,7 +177,10 @@ void Unit::useSkill(Skill& skill, Unit* target){
     int newMana = currentMana - skill.getManaCost();
     if (newMana < 0) throw ManaCostNotEnough();
     setCurrentMana(newMana);
-    if(target != nullptr) target->takeDamage(skill.getDamage());
+    if(target != nullptr){
+        if(skill.getDamage() > 0) std::cout << target->getName() << " received " << skill.getDamage() << " damages from " << skill.getSkillName() << '.' << endl; 
+        target->takeDamage(skill.getDamage());
+    } 
     handleEffects(target);
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
@@ -186,13 +189,13 @@ void Unit::useSkill(Skill& skill, Unit* target){
                 if(!target->getIsGod()){
                     target->addEffect(eff); 
                     eff->apply(target);
-                    cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
+                    if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
                 if(!target->getIsGod()){
                     target->addEffect(eff); 
                     eff->apply(this, target);
-                    cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
+                    if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
         }

@@ -278,14 +278,11 @@ void Game::home() {
                 player->getInventory().menuEquipment();
                 break;
             case 3: {
-                //int cnt = 1;
-                //vector<SkillPath> st;
-                // print skill tree and is mau learn? + opsi mau learn apa?
+                // Explore Skills
                 Styling::delay(1);
                 cout << Styling::SkillTreeHeader;
                 player->showSkillPathTree();
                 cout << "Your chosen path grants you: ";
-                //bool first = true;
                 for(auto skill: player->getSkills()){
                     if(!first) cout << ", ";
                     cout << skill->getSkillName();
@@ -294,7 +291,7 @@ void Game::home() {
                 cout << endl;
                 cout << "Your current mastery: " << player->getMastery() << endl;
                 cout << "What path do you want to choose?" << endl;
-                vector<SkillPath*> st = player->getSkillTree(); // pakai pointer langsung
+                vector<SkillPath*> st = player->getSkillTree(); 
                 vector<int> validIndexes;
                 int cnt = 1;
                 for (size_t i = 0; i < st.size(); i++) {
@@ -305,7 +302,7 @@ void Game::home() {
                     cout << "Mastery cost: " << tmp.front()->getMasteryCost() << endl;
                     cout << endl;
 
-                    validIndexes.push_back(i); // simpan indeks yang valid
+                    validIndexes.push_back(i);
                     cnt++;
                 }
 
@@ -615,6 +612,8 @@ void Game::configInit() {
     skillsConfig["Soul Siphon"] = new Skill("Soul Siphon", 0, 0, 10);
     skillsConfig["Infernal Curse"] = new Skill("Infernal Curse", 0, 0, 9);
     skillsConfig["Withering Touch"] = new Skill("Withering Touch", 0, 0, 10);
+    skillsConfig["Heal Mob"] = new Skill("Heal Mob", 0, 0, 0);
+    skillsConfig["Rage Mob"] = new Skill("Rage Mob", 0, 0, 0);
 
     // Add effects (using raw pointers for effects)
     skillsConfig["Quick Slash"]->addEffect(new Speed(), 0.7);
@@ -643,6 +642,8 @@ void Game::configInit() {
     skillsConfig["Infernal Curse"]->addEffect(new Wither(), 1);
     skillsConfig["Withering Touch"]->addEffect(new Enchant(), 1);
     skillsConfig["Withering Touch"]->addEffect(new Drain(), 1);
+    skillsConfig["Heal Mob"]->addEffect(new Heal(), 1);
+    skillsConfig["Rage Mob"]->addEffect(new Rage(), 1);
 
 
     // EFFECT INITIALIZATION

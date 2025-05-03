@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-Wither::Wither(): Effect("Wither", "For 5 turns, reduces Attack and Defense Power by 30%.", 5, true){}
+Wither::Wither(): Effect("Wither", "For 5 turns, reduces Attack and Defense Power by 30%.", 5, true, true){}
 
 Wither::~Wither(){}
 

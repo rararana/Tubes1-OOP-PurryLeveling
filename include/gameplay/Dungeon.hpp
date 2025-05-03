@@ -12,6 +12,7 @@
 #include "Quest.hpp"
 #include "Styling.hpp"
 #include "DungeonException.hpp"
+#include "UnitException.hpp"
 
 using namespace std;
 

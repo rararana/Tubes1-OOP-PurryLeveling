@@ -330,6 +330,8 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
         }
     } catch (OutOfRangeException& e) {
         std::cout << "Invalid index! " << e.what() << std::endl;
+    }catch (ManaCostNotEnough& e) {
+        std::cout << "Invalid index! " << e.what() << std::endl;
     }
 }
 
@@ -337,20 +339,22 @@ void Dungeon::mobsTurn(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
     std::cout << std::endl << "ENEMY'S TURN!!!" << std::endl;
     for (auto mob : chambers[chamberIdx].getMobs()) {
-        mob->attack(*player);
-        // if (!mob->getSkills().empty()) {
-        //     int randomSkill = RandomGenerator::getIntRandomValue(0, mob->getSkills().size() - 1);
-        //     mob->useSkill(*mob->getSkills()[randomSkill], player.get());
-        //     std::cout << mob->getName() << " used " << (*mob->getSkills()[randomSkill]).getSkillName() << std::endl;
-        // }
+        if (auto boss = dynamic_cast<BossMob*>(mob)) {
+            boss->attack(*player);
+        } else {
+            //std::cerr << "Warning: unknown Mob type for " << mob->getName() << ", using base attack.\n";
+            mob->attack(*player); // fallback — pastikan aman kalau ini dipanggil
+        }
     }
+
     std::cout << std::endl;
 }
 
 void Dungeon::finishDungeon() {
-    cout << Styling::GameOverHeader;
+    //cout << Styling::GameOverHeader;
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0) {
+        std::cout << Styling::GameOverHeader;
         std::cout << "For losing you got a penalty of " << getTotalPenalty() << " gold!" << std::endl;
         std::cout << "Current gold: " << player->getGold() << " gold" << std::endl;
         player->addGold((-1) * getTotalPenalty());

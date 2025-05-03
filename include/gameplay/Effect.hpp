@@ -20,9 +20,10 @@ private:
     int remainingDuration;
     float rarity = 1.0f;
     bool isSelf;
+    bool doubleTarget;
 public:
     //User-defined constructor
-    Effect(string effectName, string description, int duration, bool isSelf); //set remainingDuration = duration
+    Effect(string effectName, string description, int duration, bool isSelf, bool doubleTarget= false); //set remainingDuration = duration
 
     //Destructor
     virtual ~Effect();
@@ -39,6 +40,7 @@ public:
     int getDuration() const;
     int getRemainingDuration() const;
     bool getTarget() const; //cek tujuan effect ke self atau enemy, kalo self nilainya true, false kalo ke lawan
+    bool getDoubleTarget() const;
     float getRarity() const;
 
     //Ngasih effect di suatu unit
