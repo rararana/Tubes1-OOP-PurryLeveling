@@ -336,6 +336,7 @@ void Dungeon::mobsTurn(int chamberIdx) {
 }
 
 void Dungeon::finishDungeon() {
+    cout << Styling::GameOverHeader;
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0) {
         std::cout << "For losing you got a penalty of " << getTotalPenalty() << " gold!" << std::endl;
@@ -360,6 +361,7 @@ void Dungeon::finishDungeon() {
         std::cin >> choice;
         if (choice == 'y' || choice == 'Y') {
             std::cout << "Giving luck a chance I see." << std::endl;
+            cout << Styling::CoinGachaHeader;
             coinGacha();
         } else {
             std::cout << "You chose not to gacha." << std::endl;
