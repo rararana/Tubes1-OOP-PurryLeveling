@@ -233,8 +233,10 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                 if (m->getCurrentHealth() <= 0) {
                     std::cout << mobName << " died. " << std::endl;
                     shared_ptr<Item> loot = m->dropLoot();
-                    QuestManager::notifyEvent('I', loot->getName());
-                    player->getInventory().addItem(loot, 1);
+                    if (loot) {                                     
+                        QuestManager::notifyEvent('I', loot->getName());
+                        player->getInventory().addItem(loot, 1);
+                    }
                     QuestManager::notifyEvent('M', mobName);
                     mobs.erase(mobs.begin() + idx);
                 }
@@ -250,6 +252,10 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                 std::cout << "What potion do you want to choose? ";
                 std::cin >> potionChoice;
                 std::shared_ptr<Item> item = player->getInventory().findItem<std::shared_ptr<Item>>(potionChoice);
+                if (!item) {
+                    std::cout << "Item not found.\n";
+                    return;                                     
+                }
                 Item* t = item.get();
                 if (item->toTarget()) {
                     std::cout << "Select target's index: ";
@@ -372,7 +378,7 @@ void Dungeon::finishDungeon() {
         } else {
             std::cout << "You chose not to gacha." << std::endl;
         }
-    } else {
+    } else if (getFled()) {
         std::cout << "For fleeing you got a penalty of " << getTotalPenalty() << " gold!" << std::endl;
         player->addGold((-1) * getTotalPenalty());
         std::cout << "Current gold: " << player->getGold() << " gold" << std::endl;

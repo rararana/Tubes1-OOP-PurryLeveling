@@ -508,6 +508,7 @@ void Game::startDungeon(const string& rank) {
 
             bool actionDone = false;
             while (!actionDone && !d.getFled()) {
+                player->setCurrentHealth(player->getCurrentHealth() + player->getHealthRegen());
                 cout << "YOUR TURN!!!" << endl;
                 cout << "Choose action:" << endl
                      << "1) Attack " << endl
