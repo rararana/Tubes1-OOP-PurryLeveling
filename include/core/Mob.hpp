@@ -31,17 +31,21 @@ class Mob : public Unit {
         Mob(string name, int healValue, int _level);
         shared_ptr<Item> dropLoot(); // return nullptr if not loot
         int getHealValue() const;
-        void attack(Unit& target);
+        virtual void attack(Unit& target);
+        virtual Mob* clone() const = 0;
 };
 
 class BasicMob : public Mob {
     public:
         BasicMob(int id, int level, int scalingFactor);
+        BasicMob* clone() const override;
 };
 
 class BossMob : public Mob {
     public:
         BossMob(int id, int level, int scalingFactor);
+        void attack(Unit& target) override;
+        BossMob* clone() const override;
 };
 
 #endif // MOB_HPP

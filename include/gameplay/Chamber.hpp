@@ -45,6 +45,8 @@ class Chamber {
         bool getCleared() const;
         bool checkIfCleared();
         ~Chamber();
+        Chamber(const Chamber& other);
+        Chamber& operator=(const Chamber& other);
 };
 
 #endif //CHAMBER_HPP

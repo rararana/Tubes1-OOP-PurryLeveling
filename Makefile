@@ -2,7 +2,7 @@
 
 # Compiler settings
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -I include -I include/core -I include/gameplay -I include/gameplay/effects -I include/system -I include/utils -I include/core/characters -I include/exceptions
+CXXFLAGS = -Wall -Wextra -g -std=c++17 -I include -I include/core -I include/gameplay -I include/gameplay/effects -I include/system -I include/utils -I include/core/characters -I include/exceptions
 
 # Directories
 SRC_DIR = src
@@ -38,11 +38,15 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 run: all
 	@$(TARGET)
 
+# Run the game using Valgrind
+valgrind: all
+	valgrind --leak-check=full --track-origins=yes $(TARGET)
+
 # Clean up generated files
 clean:
-	@rm -rf $(OBJ_DIR) $(BIN_DIR)
+	@rm -rf $(OBJ_DIR) $(BIN_DIR) valgrind.log
 
 # Rebuild everything from scratch
 rebuild: clean all
 
-.PHONY: all clean rebuild run directories
+.PHONY: all clean rebuild run directories valgrind

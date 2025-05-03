@@ -186,11 +186,13 @@ void Unit::useSkill(Skill& skill, Unit* target){
                 if(!target->getIsGod()){
                     target->addEffect(eff); 
                     eff->apply(target);
+                    cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
                 if(!target->getIsGod()){
                     target->addEffect(eff); 
                     eff->apply(this, target);
+                    cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
         }
