@@ -29,7 +29,7 @@ class Mob : public Unit {
         float lootChance = 0.0;
     public:
         Mob(string name, int healValue, int _level);
-        Mob::~Mob();
+        ~Mob();
         shared_ptr<Item> dropLoot(); // return nullptr if not loot
         int getHealValue() const;
         virtual void attack(Unit& target);

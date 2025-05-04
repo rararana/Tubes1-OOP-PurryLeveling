@@ -532,10 +532,18 @@ void Game::startDungeon(const string& rank) {
             if (!d.getFled()) {
                 d.mobsTurn(countChamber);
             }
+            d.getChambers()[countChamber].setCleared();
         }
-        countChamber++;
+        if (d.getChambers()[countChamber].checkIfCleared()) {
+            cout << "You have cleared this chamber!" << endl;
+            auto reward = d.getChambers()[countChamber].getReward();
+            cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << endl;
+            cout << "Now you're entering chamber " << countChamber + 2 << endl;
+            countChamber++;
+        } else {
+            break;
+        }
     }
-
     d.finishDungeon();
 }
 

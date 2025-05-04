@@ -156,8 +156,8 @@ void QuestManager::showAllQuest(){
 void QuestManager::notifyEvent(char eventType, const std::string& objective){   
     auto update = [&](std::vector<Quest>& list){
         for (Quest& quest : list){
-            std::cout << "[debug] quest objective = '" << quest.getObjective()
-          << "', signal = '" << objective << "'\n";
+            // std::cout << "[debug] quest objective = '" << quest.getObjective()
+          // << "', signal = '" << objective << "'\n";
 
             if (!quest.isCompleted() &&
                 quest.getObjective() == objective)
