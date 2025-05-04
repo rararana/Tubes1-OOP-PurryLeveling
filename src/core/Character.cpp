@@ -109,11 +109,13 @@ void Character::useItem(Item* item, Unit& target) {
     for (const auto& eff : item->getEffects()) {
         eff->setRarity(Item::rarityStatFactor(item->getRarity()));
         if(!eff->getTarget()){ // targetnya lawan
-            target.addEffect(eff); 
-            eff->apply(&target);
+            Effect* clone = Factory::cloneEffect(eff);
+            target.addEffect(clone); 
+            clone->apply(&target);
         } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
-            addEffect(eff); 
-            eff->apply(this, &target);
+            Effect* clone = Factory::cloneEffect(eff);
+            addEffect(clone); 
+            clone->apply(this, &target);
         }
     }
 }

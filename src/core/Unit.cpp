@@ -187,14 +187,16 @@ void Unit::useSkill(Skill& skill, Unit* target){
         if (RandomGenerator::roll(skill.getEffectChance(i))) {
             if(!eff->getTarget()){ // targetnya lawan
                 if(!target->getIsGod()){
-                    target->addEffect(eff); 
-                    eff->apply(target);
+                    Effect* clone = Factory::cloneEffect(eff);
+                    target->addEffect(clone); 
+                    clone->apply(target);
                     if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
                 if(!target->getIsGod()){
-                    target->addEffect(eff); 
-                    eff->apply(this, target);
+                    Effect* clone = Factory::cloneEffect(eff);
+                    target->addEffect(clone); 
+                    clone->apply(this, target);
                     if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
@@ -218,7 +220,7 @@ void Unit::addSkillPath(SkillPath* skillPath){
 }
 
 void Unit::addEffect(Effect* effect){
-    activeEffects.push_back(effect);
+    if(effect != nullptr) activeEffects.push_back(effect);
 }
 
 void Unit::removeEffect(Effect& effect, Unit* target){

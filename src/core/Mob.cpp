@@ -34,6 +34,8 @@ Mob::Mob(string name, int healVal, int _level)
     }
 }
 
+Mob::~Mob() {}
+
 int Mob::getHealValue() const {
     return healValue;
 }

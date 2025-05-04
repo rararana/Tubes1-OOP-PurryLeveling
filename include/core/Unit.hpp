@@ -8,6 +8,7 @@
 #include "Effect.hpp"
 #include "Skill.hpp"
 #include "SkillPath.hpp"
+#include "Factory.hpp"
 
 #define MAX_HEALTH 100
 #define MAX_MANA 100

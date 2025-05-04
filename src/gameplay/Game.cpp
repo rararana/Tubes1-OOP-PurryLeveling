@@ -523,7 +523,12 @@ void Game::startDungeon(const string& rank) {
                     continue;
                 }
             }
+            // if(player->getCurrentHealth() <= 0){
 
+            // }
+            // if(mob->getCurrentHealth() <= 0){
+
+            // }
             if (!d.getFled()) {
                 d.mobsTurn(countChamber);
             }
