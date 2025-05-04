@@ -264,8 +264,18 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                     idx--;
                     if (idx < 0 || idx >= (int) mobs.size()) {
                         throw OutOfRangeException();
-                    }
+                    } 
                     player->useItem(t, *mobs[idx]);
+                    Mob* m = mobs[idx];
+                    std::string mobName = m->getName();
+                    if (m->getCurrentHealth() <= 0) {
+                        std::cout << mobName << " died. ";
+                        shared_ptr<Item> loot = m->dropLoot();
+                        QuestManager::notifyEvent('I', loot->getName());
+                        player->getInventory().addItem(loot, 1);
+                        QuestManager::notifyEvent('M', mobName);
+                        mobs.erase(mobs.begin() + idx);
+                    }
                 } else {
                     if (!mobs.empty()) {
                         player->useItem(t, *mobs[0]);
@@ -339,13 +349,18 @@ void Dungeon::mobsTurn(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
     std::cout << std::endl << "ENEMY'S TURN!!!" << std::endl;
     for (auto mob : chambers[chamberIdx].getMobs()) {
-        if (auto boss = dynamic_cast<BossMob*>(mob)) {
-            boss->attack(*player);
+        if (mob->getCurrentHealth() <= 0) {
+            continue; 
         } else {
-            //std::cerr << "Warning: unknown Mob type for " << mob->getName() << ", using base attack.\n";
-            mob->attack(*player); // fallback — pastikan aman kalau ini dipanggil
+            if (auto boss = dynamic_cast<BossMob*>(mob)) {
+                boss->attack(*player);
+            } else {
+                //std::cerr << "Warning: unknown Mob type for " << mob->getName() << ", using base attack.\n";
+                mob->attack(*player); // fallback — pastikan aman kalau ini dipanggil
+            }
         }
     }
+
 
     std::cout << std::endl;
 }
