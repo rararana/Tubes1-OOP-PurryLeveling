@@ -37,5 +37,6 @@ class Fighter : public Character {
         void useSkill(Skill& skillName, Unit& target) ;
         void levelUp() override;
         void reset() override;
+        string getBaseSkill();
 };
 #endif

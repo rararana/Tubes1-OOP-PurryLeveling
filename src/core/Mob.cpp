@@ -58,6 +58,10 @@ void Mob::attack(Unit& target) {
     }
 }
 
+string Mob::getBaseSkill(){
+    return "";
+}
+
 void BossMob::attack(Unit& target) {
     if (skills.size() < 3) {
         target.takeDamage(attackDamage);

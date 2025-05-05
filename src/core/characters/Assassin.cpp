@@ -81,3 +81,7 @@ void Assassin::levelUp(){
 void Assassin::reset(){
     Character::reset();
 }
+
+string Assassin::getBaseSkill(){
+    return "Stab";
+}

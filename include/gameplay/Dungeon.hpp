@@ -20,10 +20,6 @@ using namespace std;
 class Dungeon {
     protected:
         string rank;
-        int minLevel;
-        int mobMinLevel;
-        int mobMaxLevel;
-        int cost;
         int chamberNum;
         int bossLevel;
         float scalingFactor;
@@ -37,7 +33,7 @@ class Dungeon {
     public:
         Dungeon(string rank);
         string getRank() const;
-        int getCost() const; 
+        static int getCost(string rank);
         int getChamberNum() const;
         vector<Chamber>& getChambers();
         void showStats(int chamberIdx); 

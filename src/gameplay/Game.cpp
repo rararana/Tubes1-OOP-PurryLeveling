@@ -214,6 +214,12 @@ void Game::init() {
 void Game::home() {
     int choice;
     while (true) {
+        bool check = true;
+        vector<SkillPath*> stt = player->getSkillTree();
+        for(int i = 0; i < (int)stt.size(); i++) {
+            if(!stt[i]->getAdvancedSkills().empty() && stt[i] != nullptr) check = false;
+        }
+        if(check) player->removeBaseSkill(player->getBaseSkill());
         cout << Styling::MenuHeader;
         cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7. Cheat\n 8. Exit" << endl;
         cout << "Your choice (number): ";
@@ -235,23 +241,29 @@ void Game::home() {
             case 3: {
                 // Explore Skills
                 bool first = true;
+                vector<SkillPath*> st = player->getSkillTree();
                 Styling::delay(1);
                 cout << Styling::SkillTreeHeader;
+                //for(size_t i = 0; i < st.size(); i++)
                 player->showSkillPathTree();
                 cout << "Your chosen path grants you: ";
                 for(auto skill: player->getSkills()){
+                    if(skill == nullptr) continue;
                     if(!first) cout << ", ";
                     cout << skill->getSkillName();
                     if(first) first = false;
                 }
                 cout << endl;
                 cout << "Your current mastery: " << player->getMastery() << endl;
-                cout << "What path do you want to choose?" << endl;
-                vector<SkillPath*> st = player->getSkillTree(); 
+                cout << "What path do you want to choose?" << endl; 
                 vector<int> validIndexes;
                 int cnt = 1;
+                bool none = true;
                 for (size_t i = 0; i < st.size(); i++) {
                     auto tmp = st[i]->getAdvancedSkills();
+                    if(tmp.empty()) continue;
+                    none = false;
+                    while(tmp.front() == nullptr) tmp.pop();
                     if (tmp.empty()) continue;
 
                     cout << cnt << ". Skill name: " << tmp.front()->getSkillName() << endl;
@@ -261,7 +273,11 @@ void Game::home() {
                     validIndexes.push_back(i);
                     cnt++;
                 }
-
+                if(none){
+                    player->removeBaseSkill(player->getBaseSkill());
+                    cout << "You have learned all skills in this Skill Path." << endl;
+                    break;
+                }
                 cout << "Do you want to learn new skill? (type 0 to cancel): ";
                 cin >> choice;
 
@@ -277,7 +293,8 @@ void Game::home() {
                         if (player->getMastery() < cost) {
                             cout << "Your mastery is not sufficient to learn this skill." << endl;
                         } else {
-                            player->learnSkillPath(skillPathIdx);
+                            player->learnSkillPath(skillPathIdx, false);
+                            //if(none) player->removeBaseSkill(player->getBaseSkill());
                         }
                     }
                 }
@@ -368,16 +385,19 @@ void Game::home() {
                         Cheat::levelUp(level, player);
                         break;
                     }
-                    case CheatCode::UNLOCKSKILLPATH:
+                    case CheatCode::UNLOCKSKILLPATH:{
                         Cheat::unlockSkillPath(player);
+                        vector<SkillPath*> st = player->getSkillTree();
+                        player->removeBaseSkill(player->getBaseSkill());
                         break;
+                    }
                     default:
                         cout << "Cheat code doesn't exist." << endl;
                         continue;
                 }
+                home();
                 break;
             }
-            
             case 8:
                 Styling::delay(1);
                 end();
@@ -496,11 +516,23 @@ void Game::startDungeon() {
     string rank;
     try {
         while (true) {
-            cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
+            cout << "Dungeon Rank: \n"
+                << "E - Cost: 0 gold | Minimum level: 0\n"
+                << "D - Cost: 0 gold | Minimum level: 10\n"
+                << "C - Cost: 150 gold | Minimum level: 20\n"
+                << "B - Cost: 300 gold | Minimum level: 25\n"
+                << "A - Cost: 500 gold | Minimum level: 35\n"
+                << "S - Cost: 1000 gold | Minimum level: 50\n"
+                << "SPECIAL - Cost: 0 gold | Minimum level: 0\n";
+            cout << "Select Dungeon Rank: ";
             cin >> rank;
             if (rank == "S" || rank == "s") {
                 if (player->getLevel() < 50) {
                     cout << "You need to be at least level 50 to enter S rank dungeon." << endl;
+                    continue;
+                }
+                if (player->getGold() < 1000) {
+                    cout << "You need at least 1000 gold to enter S rank dungeon." << endl;
                     continue;
                 }
             } else if (rank == "A" || rank == "a") {
@@ -508,14 +540,26 @@ void Game::startDungeon() {
                     cout << "You need to be at least level 35 to enter A rank dungeon." << endl;
                     continue;
                 }
+                if (player->getGold() < 500) {
+                    cout << "You need at least 500 gold to enter A rank dungeon." << endl;
+                    continue;
+                }
             } else if (rank == "B" || rank == "b") {
                 if (player->getLevel() < 25) {
                     cout << "You need to be at least level 25 to enter B rank dungeon." << endl;
                     continue;
                 }
+                if (player->getGold() < 300) {
+                    cout << "You need at least 300 gold to enter B rank dungeon." << endl;
+                    continue;
+                }
             } else if (rank == "C" || rank == "c") {
                 if (player->getLevel() < 20) {
                     cout << "You need to be at least level 20 to enter C rank dungeon." << endl;
+                    continue;
+                }
+                if (player->getGold() < 150) {
+                    cout << "You need at least 150 gold to enter C rank dungeon." << endl;
                     continue;
                 }
             } else if (rank == "D" || rank == "d") {
@@ -530,6 +574,7 @@ void Game::startDungeon() {
             break; 
         }
         cout << endl;
+        player->addGold((-1) * Dungeon::getCost(rank)); // deduct gold cost
         startDungeon(rank); 
     } catch (const InvalidRank& e) {
         cout << "Invalid dungeon rank! " << e.what() << endl;
@@ -666,8 +711,8 @@ void Game::configInit() {
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 1", "Slash"));
     skillPathConfig["Fighter"].at(0).addToSkillPath(Game::skillsConfig["Quick Slash"]);
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 2", "Slash"));
-    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power String"]);
-    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power Strike"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing Blow"]);
 
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 1", "Fireball"));
     skillPathConfig["Mage"].at(0).addToSkillPath(Game::skillsConfig["Firestorm"]);

@@ -129,6 +129,11 @@ void Shop::openShopMenu() {
                     continue;
                 }
                 shared_ptr<Item> item = Factory::createItem(itemID);
+                QuestManager& qm = Game::getQuestManager();
+                for (int i = 0; i < qty; i++) {
+                    qm.notifyEvent('I', item->getName());   
+                }
+                qm.checkComplete();
                 Game::getPlayer()->getInventory().addItem(item, qty);
                 Game::getPlayer()->setGold(playerGold - totalPrice);
                 shopItems.at(selectedItem).minusStock(qty);

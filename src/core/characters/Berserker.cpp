@@ -61,3 +61,7 @@ void Berserker::reset() {
     Character::reset();
     setRageMultiplier(1.0);
 }
+
+string Berserker::getBaseSkill(){
+    return "Heavy Swing";
+}

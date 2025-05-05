@@ -40,5 +40,6 @@ class Assassin : public Character {
         void takeDamage(int damage) override;
         void levelUp() override;
         void reset() override;
+        string getBaseSkill();
 };
 #endif

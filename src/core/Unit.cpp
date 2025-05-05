@@ -150,15 +150,16 @@ void Unit::setStunned(bool isStunned){
 void Unit::setIsGod(bool isGod){
     this->isGod = isGod;
 }
-void Unit::removeBaseSkill(SkillPath* skillPath) {
-    if (skillPath->getAdvancedSkills().empty()) {
-        auto it = std::find_if(skills.begin(), skills.end(), [&](Skill* s) {
-            return s->getSkillName() == skillPath->getBaseSkill();
-        });
-        if (it != skills.end()) {
-            skills.erase(it);
-        }
-    }
+void Unit::removeBaseSkill(string baseSkill) {
+    auto it = std::find_if(skills.begin(), skills.end(), [&](Skill* s) {
+        return s && s->getSkillName() == baseSkill;
+    });
+
+    if (it != skills.end()) skills.erase(it);  // Hapus skill jika ditemukan
+}
+
+string Unit::getBaseSkill(){
+    return "";
 }
 
 // other methods
@@ -206,7 +207,7 @@ void Unit::useSkill(Skill& skill, Unit* target){
                         target->addEffect(clone); 
                         clone->apply(target);
                     }
-                    if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
+                    if(skill.getDamage() > 0) cout << this->getName() <<" hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
                 if(!getIsGod() && !(target->getIsGod() && eff->getDoubleTarget())){
@@ -220,7 +221,7 @@ void Unit::useSkill(Skill& skill, Unit* target){
                         if(eff->getDoubleTarget()) clone->apply(this, target);
                         else clone->apply(this);
                     }
-                    if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage()+(5*getLevel())+getIntelligence() << " damage." << endl;
+                    if(skill.getDamage() > 0) cout << this->getName() << " hit " << target->getName() << " for " << skill.getDamage()+(5*getLevel())+getIntelligence() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
         }

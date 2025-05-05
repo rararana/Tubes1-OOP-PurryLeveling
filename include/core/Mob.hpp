@@ -34,6 +34,7 @@ class Mob : public Unit {
         int getHealValue() const;
         virtual void attack(Unit& target);
         virtual Mob* clone() const = 0;
+        string getBaseSkill();
 };
 
 class BasicMob : public Mob {

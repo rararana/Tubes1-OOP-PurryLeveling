@@ -75,3 +75,7 @@ void Mage::reset() {
     Character::reset();
     setMagicDamage(0);
 }
+
+string Mage::getBaseSkill(){
+    return "Fireball";
+}
