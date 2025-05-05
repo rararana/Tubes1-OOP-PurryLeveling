@@ -273,7 +273,9 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                         if (loot) {               
                             loots.push_back(loot);                      
                         }
-                        QuestManager::notifyEvent('M', mobName);
+                        QuestManager& qm = Game::getQuestManager();
+                        qm.notifyEvent('M', mobName);   
+                        qm.checkComplete();
                         mobs.erase(mobs.begin() + idx);
                     }
                 } else {
@@ -320,7 +322,9 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                         if (loot) {               
                             loots.push_back(loot);                      
                         }
-                        QuestManager::notifyEvent('M', mobName);
+                        QuestManager& qm = Game::getQuestManager();
+                        qm.notifyEvent('M', mobName);   
+                        qm.checkComplete();
                         mobs.erase(mobs.begin() + idx);
                     }
                 } else {
@@ -412,7 +416,9 @@ void Dungeon::finishDungeon() {
         player->addGold((-1) * getTotalPenalty());
     } else if (isFinished()) {
         std::cout << "You finished the dungeon!" << std::endl;
-        QuestManager::notifyEvent('D', getRank());
+        QuestManager& qm = Game::getQuestManager();
+        qm.notifyEvent('D', getRank());   
+        qm.checkComplete();
         if (isDoubleDungeon) {
             player->addExp(getTotalReward().first * 3);
             std::cout << "You got " << getTotalReward().first * 3 << " exp and " << getTotalReward().second * 3 << " gold!" << std::endl;
@@ -424,7 +430,9 @@ void Dungeon::finishDungeon() {
         std::cout << "Items you got: " << std::endl;
         for (auto& loot : loots) {
             std::cout << loot->getName() << std::endl;
-            QuestManager::notifyEvent('I', loot->getName());
+            QuestManager& qm = Game::getQuestManager();
+            qm.notifyEvent('I', loot->getName());   
+            qm.checkComplete();
             player->getInventory().addItem(loot, 1);
         }
         std::cout << "You can now gacha for coins." << std::endl;

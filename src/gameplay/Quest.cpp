@@ -156,9 +156,8 @@ void QuestManager::showAllQuest(){
 void QuestManager::notifyEvent(char eventType, const std::string& objective){   
     auto update = [&](std::vector<Quest>& list){
         for (Quest& quest : list){
-            // std::cout << "[debug] quest objective = '" << quest.getObjective()
-          // << "', signal = '" << objective << "'\n";
-
+        //     std::cout << "[debug] quest objective = '" << quest.getObjective()
+        //   << "', signal = '" << objective << "'\n";
             if (!quest.isCompleted() &&
                 quest.getObjective() == objective)
             {
@@ -194,6 +193,7 @@ void QuestManager::checkComplete()
                 player->addGold(reward.second);
                 std::cout << "Congrats! You finished quest '" << quest.getDescription() << "'\n"
                           << "You got " << reward.first  << " exp and " << reward.second << " gold!\n";
+                std::cout << "Your current gold: " << player->getGold() << " gold\n";
             }
         }
     };

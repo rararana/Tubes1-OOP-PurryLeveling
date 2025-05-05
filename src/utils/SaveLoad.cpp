@@ -331,7 +331,7 @@ void SaveLoad::loadQuestConfig(const std::string& filePath)
             >> rewardExp >> rewardGold >> completedInt;
 
         // validate the category *before* storing it
-        if (type != 'D' && type != 'M' && type != 'G') {
+        if (type != 'D' && type != 'M' && type != 'I') {
             std::cerr << "Quest " << id << " ignored – unknown type '" << type << "'\n";
             continue;
         }

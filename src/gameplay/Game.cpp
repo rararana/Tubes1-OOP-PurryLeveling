@@ -377,7 +377,6 @@ void Game::home() {
                 }
                 break;
             }
-            
             case 8:
                 Styling::delay(1);
                 end();
