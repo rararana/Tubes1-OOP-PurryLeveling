@@ -113,9 +113,6 @@ void SaveLoad::loadItemsConfig(const string& filePath) {
 
         // debug
         cout << "\nLoad Item Success!" << endl;
-        // for (auto& item : Game::getItemsConfig()) {
-        //     cout << item.first << " - " << item.second.getName() << endl;
-        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -135,11 +132,6 @@ void SaveLoad::loadShopConfig(const string& filePath) {
             Game::shopConfig.insert({itemName, ShopConfig(itemName, convertRarity(rarity), basePrice, stock)});
         }
         file.close();
-
-        // cout << "\nLoad Shop Success!" << endl;
-        // for (auto& item : Game::getShopConfig()) {
-        //     cout << item.second.getItemName() << endl;
-        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -161,9 +153,6 @@ void SaveLoad::loadMobLootConfig(const string& filePath) {
         file.close();
 
         cout << "\nLoad Mob Loot Success!" << endl;
-        // for (auto& mob : Game::getMobLoot()) {
-        //     cout << mob.first << " - " << mob.second.first  << endl;
-        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -184,11 +173,6 @@ void SaveLoad::loadBackpackConfig(const string& filePath) {
             Game::backpackConfig.push_back({row, col, idItem, totStack});
         }
         file.close();
-
-        // cout << "\nLoad Backpack Success!" << endl;
-        // for (auto& item : Game::getBackpackConfig()) {
-        //     cout << get<2>(item) << " - " << get<3>(item) << endl;
-        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -211,10 +195,6 @@ void SaveLoad::loadEquipmentConfig(const string& filePath) {
         file.close();
 
         cout << "\nLoad Equipment Success!" << endl;
-        // for (auto& item : Game::getEquipmentConfig()) {
-        //     cout << item.first << " - " << item.second.first << " - " << item.second.second << endl;
-        // }
-        // cout << endl;
 
     } else {
         throw FailedOpenFile(filePath);

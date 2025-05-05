@@ -59,9 +59,9 @@ class Game {
         static map<string, pair<string, string>>& getEquipmentConfig();
         static vector<tuple<int, int, string, int>>& getBackpackConfig();
         static QuestManager& getQuestManager();
-        // static map<int, bool>& getSecretCodeStatus();
         static map<int, SecretCodeConfig>& getSecretCodeStatus();
-        static void setSecretCodeStatus(const map<int, SecretCodeConfig>& status);      static void configInit();
+        static void setSecretCodeStatus(const map<int, SecretCodeConfig>& status);      
+        static void configInit();
         static void cleanGame();
 
         static bool canClaimSecretCode(int code);

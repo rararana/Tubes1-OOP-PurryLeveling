@@ -52,7 +52,6 @@ public:
 
     // Operator Overloading
     Inventory& operator+=(std::shared_ptr<Item> item);
-    Inventory operator+(std::shared_ptr<Item> item) const;
     bool operator==(const Inventory& other) const;           // Inventory == Inventory
 
     void insertItemAt(std::shared_ptr<Item> item, int amount, int row, int col);

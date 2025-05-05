@@ -500,12 +500,6 @@ Inventory& Inventory::operator+=(std::shared_ptr<Item> item) {
     return *this;
 }
 
-// Inventory Inventory::operator+(std::shared_ptr<Item> item) const {
-//     Inventory result = *this;  
-//     result += item;          
-//     return result;
-// }
-
 // Operator Overloading: membandingkan 2 Inventory
 bool Inventory::operator==(const Inventory& other) const {
     for (int i = 0; i < 8; ++i) {

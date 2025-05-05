@@ -19,8 +19,6 @@ using namespace std;
 #define INTELLIGENCE_BOSS 7
 #define AGILITY_BOSS 7
 
-/* TO DO */
-
 class Mob : public Unit {
     protected:
         const int healValue;

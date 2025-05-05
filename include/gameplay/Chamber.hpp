@@ -33,7 +33,6 @@ class Chamber {
 
     public:
         Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossLevel, int mobNum);
-        int initializeMobs(); 
         void setReward(int exp, int gold); 
         pair<int, int> getReward() const;
         void setPenalty(int p);

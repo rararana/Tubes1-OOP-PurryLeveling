@@ -8,7 +8,6 @@ using namespace std;
 
 #include <map>
 
-// <mobName, damage, skill, skillChance>
 vector<tuple<string, int, string, float>> basicMobData = {
     {"Slime", 3, "Acidic Corrosion", 0.2},
     {"Goblin", 2, "Sneaky Stab", 0.2},
@@ -26,7 +25,6 @@ vector<tuple<string, int, string, float>> bossMobData = {
 Mob::Mob(string name, int healVal, int _level) 
     : Unit(name), healValue(healVal) {
     setLevel(_level);
-    //skillChance.push_back(0.05);
     auto lootItem = Game::getMobLoot().find(name);
     if (lootItem != Game::getMobLoot().end()) {
         itemLoot = Factory::createItem(lootItem->second.first);
@@ -102,9 +100,7 @@ BasicMob::BasicMob(int id, int _level, int scalingFactor)
     setAgility(scalingFactor * (DEFAULT_AGILITY + (3*_level)));
     setAttackDamage(DEFAULT_ATTACK_DAMAGE+(_level-1));
     addSkill(Game::getSkillsConfig()["Heal Mob"]);
-    //cout << "Added skill: " << skill << endl;
     skillChance.push_back(0.05);
-    //addSkill(Game::getSkillsConfig()[skill]);
     cout << "Added skill: " << skill << endl;
     skillChance.push_back(get<3>(basicMobData[id]));
 }

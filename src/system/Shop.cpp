@@ -111,7 +111,6 @@ void Shop::openShopMenu() {
                 int playerGold = Game::getPlayer()->getGold();
                 int itemStock = shopItem.getStock();
 
-                // TO DOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
                 if (totalPrice > playerGold) {
                     throw GoldNotEnough();
                     continue;

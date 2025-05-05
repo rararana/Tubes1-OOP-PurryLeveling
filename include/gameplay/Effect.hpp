@@ -29,9 +29,6 @@ public:
     //Destructor
     virtual ~Effect();
     
-    //Assignment operator
-    Effect& operator=(const Effect&);
-    
     void setDuration(int duration);
     void setRemainingDuration(int remainingDuration);
     void setRarity(float rarity);
@@ -40,15 +37,15 @@ public:
     string getDescription() const;
     int getDuration() const;
     int getRemainingDuration() const;
-    bool getTarget() const; //cek tujuan effect ke self atau enemy, kalo self nilainya true, false kalo ke lawan
+    bool getTarget() const; // cek tujuan effect ke self atau enemy, kalo self nilainya true, false kalo ke lawan
     bool getDoubleTarget() const;
     Unit* getTargetPtr() const;
     float getRarity() const;
 
-    //Ngasih effect di suatu unit
-    //Saat menggunakan dua param, unit adalah self dan other adalah enemy
+    // Ngasih effect di suatu unit
+    // Saat menggunakan dua param, unit adalah self dan other adalah enemy
     virtual void apply(Unit *unit, Unit *other = nullptr) = 0;
-    //Menghilangkan effect di suatu unit
+    // Menghilangkan effect di suatu unit
     virtual void remove(Unit *unit, Unit *other = nullptr) = 0;
 };
 
