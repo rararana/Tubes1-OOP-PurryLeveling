@@ -331,7 +331,7 @@ void SaveLoad::loadQuestConfig(const std::string& filePath)
             >> rewardExp >> rewardGold >> completedInt;
 
         // validate the category *before* storing it
-        if (type != 'D' && type != 'M' && type != 'G') {
+        if (type != 'D' && type != 'M' && type != 'I') {
             std::cerr << "Quest " << id << " ignored – unknown type '" << type << "'\n";
             continue;
         }
@@ -389,14 +389,17 @@ void SaveLoad::loadSecretCodeConfig(const string& filePath) {
 void SaveLoad::saveGame() {
     try {
         string folder;
-        cout << "Input your folder name (folder name only): ";
-        cin >> folder;
-        string folderPath = "./data/" + folder;
-        // validate folder path
-        if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
-            std::cerr << "Folder path is invalid." << std::endl;
-            return;
-        } 
+        while(true){
+            cout << "Input your folder name (folder name only): ";
+            cin >> folder;
+            string folderPath = "./data/" + folder;
+            // validate folder path
+            if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
+                std::cerr << "Folder path is invalid." << std::endl;
+            } else {
+                break;
+            }
+        }
 
         // save state file
         saveItemsConfig(folderPath + "/item.txt");

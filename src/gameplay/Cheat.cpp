@@ -44,7 +44,7 @@ void Cheat::addHP(int amount, std::shared_ptr<Character> player){
 }
 
 void Cheat::addGold(int amount, std::shared_ptr<Character> player){   
-    player->setGold(player->getGold()+amount);
+    player->addGold(amount);
     std::cout << player->getName() << " gold succesfully added by " << amount << "." << endl;
 }
 

@@ -44,7 +44,6 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
             int randomMobId = RandomGenerator::getIntRandomValue(0, 3);
             mobList.push_back(new BasicMob(randomMobId, randomLevel, scalingFactor));
             setReward(getReward().first + 10, getReward().second + abs(charaLevel - randomLevel) * 10);
-            setPenalty(getPenalty() + abs(charaLevel - randomLevel) * 2);
         }
         cout << endl;
         cout << Styling::MobHeader;
@@ -113,7 +112,7 @@ Chamber::Chamber(const Chamber& other) {
     chamberReward = other.chamberReward;
     mobNum = other.mobNum;
     for (auto mob : other.mobList) {
-        mobList.push_back(mob->clone());  // pastikan ada metode clone() virtual di Mob
+        mobList.push_back(mob->clone());  
     }
 }
 

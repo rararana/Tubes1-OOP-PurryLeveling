@@ -4,6 +4,7 @@
 #include "Unit.hpp"
 #include "Inventory.hpp"
 #include "Factory.hpp"
+#include <limits.h>
 
 #pragma once
 

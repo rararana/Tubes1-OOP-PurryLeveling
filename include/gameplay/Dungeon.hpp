@@ -37,7 +37,7 @@ class Dungeon {
     public:
         Dungeon(string rank);
         string getRank() const;
-        int getCost() const; 
+        static int getCost(string rank);
         int getChamberNum() const;
         vector<Chamber>& getChambers();
         void showStats(int chamberIdx); 
