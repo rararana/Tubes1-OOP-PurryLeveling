@@ -87,4 +87,4 @@
    make run
 4. Mainkan game Purry Leveling sesuai dengan perintah yang muncul di CLI.
 > [!NOTE]
-> Konfigurasi default yang dapat digunakan saat permainan dapat diakses dengan path ./data/config
+> Konfigurasi default yang dapat digunakan saat permainan adalah "config"
