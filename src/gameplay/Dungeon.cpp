@@ -9,6 +9,7 @@
 #include "Unit.hpp"
 #include "Item.hpp"
 #include "Shop.hpp"
+#include "Factory.hpp"
 #include <random>
 
 Dungeon::Dungeon(string r) : rank(r){
@@ -418,14 +419,27 @@ void Dungeon::finishDungeon() {
             std::cout << "You got " << getTotalReward().first << " exp and " << getTotalReward().second << " gold!" << std::endl;
         }
         player->addGold(getTotalReward().second);
-        std::cout << "Items you got: " << std::endl;
-        for (auto& loot : loots) {
-            std::cout << loot->getName() << std::endl;
-            QuestManager& qm = Game::getQuestManager();
-            qm.notifyEvent('I', loot->getName());   
-            qm.checkComplete();
-            player->getInventory().addItem(loot, 1);
+        if (!loots.empty()){
+            std::cout << "Items you got: " << std::endl;
+            for (auto& loot : loots) {
+                std::cout << loot->getName() << std::endl;
+                QuestManager& qm = Game::getQuestManager();
+                qm.notifyEvent('I', loot->getName());   
+                qm.checkComplete();
+                player->getInventory().addItem(loot, 1);
+            }
         }
+
+        map<string, ItemsConfig>& items = Game::getItemsConfig();
+        int randomItemIndex = RandomGenerator::getIntRandomValue(0, items.size() - 1);
+        std::cout << "You got a random item!" << std::endl;
+        auto it = items.begin();
+        std::advance(it, randomItemIndex);
+        string itemId = it->first;
+        shared_ptr<Item> bonusItem = Factory::createItem(itemId);
+        std::cout << "You got: " << bonusItem->getName() << std::endl;
+        player->getInventory().addItem(bonusItem, 1);
+
         std::cout << "You can now gacha for coins." << std::endl;
         std::cout << "Wanna give it a try to win the GRAND PRIZE of 300 coins?" << std::endl;
         std::cout << "Cost: 50 coins" << std::endl;
