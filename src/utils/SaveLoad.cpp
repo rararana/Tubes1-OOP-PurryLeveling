@@ -82,7 +82,7 @@ void SaveLoad::loadGame(int type) {
             loadPlayerConfig(folderPath + "/player.txt");
         }
 
-        cout << "Load success!" << endl;
+        // cout << "Load success!" << endl;
 
         Styling::delay(3);
 
@@ -136,7 +136,7 @@ void SaveLoad::loadShopConfig(const string& filePath) {
         }
         file.close();
 
-        cout << "\nLoad Shop Success!" << endl;
+        // cout << "\nLoad Shop Success!" << endl;
         // for (auto& item : Game::getShopConfig()) {
         //     cout << item.second.getItemName() << endl;
         // }
@@ -185,7 +185,7 @@ void SaveLoad::loadBackpackConfig(const string& filePath) {
         }
         file.close();
 
-        cout << "\nLoad Backpack Success!" << endl;
+        // cout << "\nLoad Backpack Success!" << endl;
         // for (auto& item : Game::getBackpackConfig()) {
         //     cout << get<2>(item) << " - " << get<3>(item) << endl;
         // }
@@ -302,7 +302,7 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
         }
 
         file.close();
-        cout << "Load Player Success!" << endl;
+        // cout << "Load Player Success!" << endl;
 
     } else {
         throw FailedOpenFile(filePath);
