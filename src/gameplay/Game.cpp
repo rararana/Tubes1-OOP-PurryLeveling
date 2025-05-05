@@ -352,10 +352,9 @@ void Game::home() {
                 QuestManager::showAllQuest();
                 break;
             case 7: {
-                cout << "Masukkan kode cheat: ";
+                cout << "Enter cheat code: ";
                 string kodeCheat;
                 cin >> kodeCheat;
-                shared_ptr<Character> player = getPlayer();
                 switch (getCheatCodeFromString(kodeCheat)) {
                     case CheatCode::FINISHDUNGEON:{
                         string rank;
@@ -377,17 +376,6 @@ void Game::home() {
                     case CheatCode::HESOYAM:
                         Cheat::hesoyam(player);
                         break;
-                    case CheatCode::ADDHP:{
-                        cout << "How much HP do you want to add? ";
-                        int hp;
-                        cin >> hp;
-                        if (hp < 0) {
-                            cout << "Input must be positive." << endl;
-                            break;
-                        }
-                        Cheat::addHP(hp, player);
-                        break;
-                    }
                     case CheatCode::ADDGOLD:{
                         int gold;
                         while (true){
@@ -426,7 +414,7 @@ void Game::home() {
                     }
                     case CheatCode::UNLOCKSKILLPATH:
                         Cheat::unlockSkillPath(player);
-                        //break;
+                        break;
                     default:
                         cout << "Kode cheat tidak ada." << endl;
                         break;
@@ -506,6 +494,37 @@ void Game::startDungeon(const string& rank) {
             bool actionDone = false;
             while (!actionDone && !d.getFled()) {
                 player->setCurrentHealth(player->getCurrentHealth() + player->getHealthRegen());
+                cout << "Do you want to cheat? (y/n): ";
+                char choice;
+                cin >> choice;
+                if (choice == 'y') {
+                    cout << "Enter cheat code: ";
+                    string kodeCheat;
+                    cin >> kodeCheat;
+                    CheatCode code = getCheatCodeFromString(kodeCheat);
+                    if (code == CheatCode::ADDHP){
+                        int hp;
+                        while (true){
+                            std::cout << "How much HP do you want to add? ";
+                            if (std::cin >> hp && hp >= 0) {    
+                                break;
+                            }   
+                            std::cout << "Input must be a positive whole number, and not too big, please!\n";
+
+                            std::cin.clear();
+                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                        }
+                        Cheat::addHP(hp, player); 
+                    } else {
+                        cout << "Invalid cheat code." << endl;
+                    }
+                } else if (choice == 'n') {
+                    continue;
+                } else {
+                    cout << "Input must be either 'y' or 'n'." << endl;
+                    cin.clear();
+                    cin.ignore(1000, '\n');
+                }
                 cout << "YOUR TURN!!!" << endl;
                 cout << "Choose action:" << endl
                      << "1) Attack " << endl
