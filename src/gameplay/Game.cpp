@@ -366,6 +366,7 @@ void Game::home() {
                         break;
                     default:
                         cout << "Kode cheat tidak ada." << endl;
+                        home();
                         break;
                 }
                 break;
