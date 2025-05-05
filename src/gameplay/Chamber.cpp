@@ -28,7 +28,7 @@ Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossL
     int randomLevel = RandomGenerator::getIntRandomValue(mobMinLevel, mobMaxLevel);
     int randomMobId = RandomGenerator::getIntRandomValue(0,3);
     if(bossRoom){
-         for (int i = 0; i < (int) mobNum/2; i++){
+         for (int i = 0; i < mobNum; i++){
             mobList.push_back(new BossMob(randomMobId, randomLevel, scalingFactor));
             // print bossmob header here
             cout << "Making a level " << bossLevel << " Boss Mob." << endl;
@@ -95,7 +95,6 @@ vector<Mob*>& Chamber::getMobsChamber() {
 }
 
 bool Chamber::checkIfCleared() {
-    if (cleared) return true;
     for (auto& mob : mobList) {
         if (mob->getCurrentHealth() > 0) {
             return false; // If any mob is still alive, the chamber isn't cleared
