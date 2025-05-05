@@ -426,7 +426,7 @@ void Game::home() {
                     }
                     case CheatCode::UNLOCKSKILLPATH:
                         Cheat::unlockSkillPath(player);
-                        break;
+                        //break;
                     default:
                         cout << "Kode cheat tidak ada." << endl;
                         break;
