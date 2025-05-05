@@ -95,6 +95,7 @@ vector<Mob*>& Chamber::getMobsChamber() {
 }
 
 bool Chamber::checkIfCleared() {
+    if (cleared) return true;
     for (auto& mob : mobList) {
         if (mob->getCurrentHealth() > 0) {
             return false; // If any mob is still alive, the chamber isn't cleared

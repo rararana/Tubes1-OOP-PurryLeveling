@@ -91,6 +91,7 @@ void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
 
 void Cheat::clearChamber(Dungeon* d, int chamberIdx){
     d->getChambers()[chamberIdx].setClearedCheat(true);
+    d->getChambers()[chamberIdx].getMobs().clear();
     std::cout << "The Chamber falls silent. The mobs are all gone." << endl;
 }
 

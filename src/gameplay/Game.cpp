@@ -490,10 +490,13 @@ void Game::startDungeon(const string& rank) {
     int countChamber = 0;
 
     while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
-        while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
+        if (!d.getChambers()[countChamber].checkIfCleared()) {
             d.showStats(countChamber);
+        }
+        while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
 
             bool actionDone = false;
+            bool skipTurn = false;
             while (!actionDone && !d.getFled()) {
                 player->setCurrentHealth(player->getCurrentHealth() + player->getHealthRegen());
                 while (true) {
@@ -525,6 +528,8 @@ void Game::startDungeon(const string& rank) {
                                 break; 
                             } else if (code == CheatCode::CLEARCHAMBER){
                                 Cheat::clearChamber(&d, countChamber);
+                                actionDone = true;
+                                skipTurn = true;
                                 break; 
                             } else {
                                 cout << "Invalid cheat code. Try again or type 'cancel' to skip.\n";
@@ -538,7 +543,10 @@ void Game::startDungeon(const string& rank) {
                         cin.clear();
                         cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     }
-                }                
+                }         
+                
+                if (skipTurn) continue;
+
                 cout << "YOUR TURN!!!" << endl;
                 cout << "Choose action:" << endl
                      << "1) Attack " << endl
@@ -556,16 +564,14 @@ void Game::startDungeon(const string& rank) {
                     continue;
                 }
             }
-            // if(player->getCurrentHealth() <= 0){
-
-            // }
-            // if(mob->getCurrentHealth() <= 0){
-
-            // }
-            if (!d.getFled()) {
+            if (!d.getFled() && !skipTurn) {
                 d.mobsTurn(countChamber);
             }
-            d.getChambers()[countChamber].setCleared();
+            if (skipTurn){
+                d.getChambers()[countChamber].setClearedCheat(true); // FLAG SKIPTURN GK GUNA tp gabisa lgsg diilangin nanti aku liat lg buat ngilanginnya
+            } else {
+                d.getChambers()[countChamber].setCleared();
+            }
         }
         if (d.getChambers()[countChamber].checkIfCleared()) {
             cout << "You have cleared this chamber!" << endl;
