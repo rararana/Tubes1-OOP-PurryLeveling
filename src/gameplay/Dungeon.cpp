@@ -189,7 +189,8 @@ std::string Dungeon::getRank() const {
 
 void Dungeon::showStats(int chamberIdx) {
     shared_ptr<Character> player = Game::getPlayer();
-    std::cout << "[Player] " << std::endl;
+    std::cout << "[Player]" << std::endl;
+    std::cout << "[Lv. " << player->getLevel() << ']' << std::endl;
     std::cout << " HP: " << player->getCurrentHealth()
     << "/" << player->getMaxHealth() << std::endl;
     std::cout << " Mana: " << player->getCurrentMana()
@@ -198,7 +199,7 @@ void Dungeon::showStats(int chamberIdx) {
     std::cout << "[Enemies]" << std::endl;
     for (size_t i = 0; i < chambers[chamberIdx].getMobs().size(); ++i) {
         std::cout << " [" << i + 1 << "] " 
-                  << chambers[chamberIdx].getMobs()[i]->getName()
+                  << chambers[chamberIdx].getMobs()[i]->getName() << " [Lv. " << chambers[chamberIdx].getMobs()[i]->getLevel() << ']'
                   << " (HP: " << chambers[chamberIdx].getMobs()[i]->getCurrentHealth()
                   << ") " << std::endl;
     }    

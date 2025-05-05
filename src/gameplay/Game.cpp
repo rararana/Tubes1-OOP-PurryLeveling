@@ -395,7 +395,7 @@ void Game::home() {
                         cout << "Cheat code doesn't exist." << endl;
                         continue;
                 }
-                home();
+                //home();
                 break;
             }
             case 8:

@@ -249,10 +249,6 @@ void Unit::addEffect(Effect* effect){
 
 void Unit::removeEffect(Effect& effect, Unit* target){
     auto it = find(activeEffects.begin(), activeEffects.end(), &effect);
-    if (it == activeEffects.end()) {
-        throw EffectNotFound();
-    }
-    // TO DOOOOOOOOOOOOOOOO: CEK YAAAAAAAAA BENER GAKS
     if(!effect.getTarget() || target == nullptr){ //ini effectnya cuma di lawan atau diri sendiri
         (*it)->remove(this); 
     }else{ //effectnya keduanya
