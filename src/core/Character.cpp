@@ -76,6 +76,8 @@ void Character::addExp(int exp){
 void Character::addGold(int gold){
     if (this->gold + gold < 0) {
         this->gold = 0;
+    } else if (this->gold + gold > INT_MAX) {
+        this->gold = INT_MAX;
     } else {
         this->gold += gold;
     }

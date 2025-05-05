@@ -153,6 +153,7 @@ void Game::init() {
             } else if (choice == 2) {
                 // New Game
                 try {
+                    SaveLoad::loadGame(2);
                     Shop::setupShopItems();
                     bool valid = false;
                     while (!valid) {
