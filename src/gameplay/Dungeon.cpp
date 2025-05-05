@@ -159,7 +159,7 @@ int Dungeon::getCost() const{
 int Dungeon::getChamberNum() const{
     return chamberNum;
 }
-vector<Chamber> Dungeon::getChambers() const {
+vector<Chamber>& Dungeon::getChambers() {
     return chambers;
 }
 
@@ -233,9 +233,8 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                 if (m->getCurrentHealth() <= 0) {
                     std::cout << mobName << " died. " << std::endl;
                     shared_ptr<Item> loot = m->dropLoot();
-                    if (loot) {                                     
-                        QuestManager::notifyEvent('I', loot->getName());
-                        player->getInventory().addItem(loot, 1);
+                    if (loot) {               
+                        loots.push_back(loot);                      
                     }
                     QuestManager::notifyEvent('M', mobName);
                     mobs.erase(mobs.begin() + idx);
@@ -271,8 +270,9 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                     if (m->getCurrentHealth() <= 0) {
                         std::cout << mobName << " died. ";
                         shared_ptr<Item> loot = m->dropLoot();
-                        QuestManager::notifyEvent('I', loot->getName());
-                        player->getInventory().addItem(loot, 1);
+                        if (loot) {               
+                            loots.push_back(loot);                      
+                        }
                         QuestManager::notifyEvent('M', mobName);
                         mobs.erase(mobs.begin() + idx);
                     }
@@ -292,7 +292,7 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                 int counter = 0;
                 std::cout << "Select skill: " << std::endl;
                 for (auto& skill : skills) {
-                    std::cout << counter + 1 << ". " << skill->getSkillName() << std::endl;
+                    std::cout << counter + 1 << ". " << skill->getSkillName() << '(' << "Mana Cost: " << skill->getManaCost() << ')' << std::endl;
                     counter++;
                 }
                 int skillChoice;
@@ -317,8 +317,9 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                     if (m->getCurrentHealth() <= 0) {
                         std::cout << mobName << " died. ";
                         shared_ptr<Item> loot = m->dropLoot();
-                        QuestManager::notifyEvent('I', loot->getName());
-                        player->getInventory().addItem(loot, 1);
+                        if (loot) {               
+                            loots.push_back(loot);                      
+                        }
                         QuestManager::notifyEvent('M', mobName);
                         mobs.erase(mobs.begin() + idx);
                     }
@@ -384,6 +385,12 @@ void Dungeon::finishDungeon() {
             std::cout << "You got " << getTotalReward().first << " exp and " << getTotalReward().second << " gold!" << std::endl;
         }
         player->addGold(getTotalReward().second);
+        std::cout << "Items you got: " << std::endl;
+        for (auto& loot : loots) {
+            std::cout << loot->getName() << std::endl;
+            QuestManager::notifyEvent('I', loot->getName());
+            player->getInventory().addItem(loot, 1);
+        }
         std::cout << "You can now gacha for coins." << std::endl;
         std::cout << "Wanna give it a try to win the GRAND PRIZE of 300 coins?" << std::endl;
         std::cout << "Cost: 50 coins" << std::endl;

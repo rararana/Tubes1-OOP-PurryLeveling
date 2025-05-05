@@ -60,6 +60,7 @@ enum class CheatCode {
     GODMODE,
     LEVELUP,
     UNLOCKSKILLPATH,
+    CLEARCHAMBER
 };
 
 CheatCode getCheatCodeFromString(const std::string& code) {
@@ -72,6 +73,7 @@ CheatCode getCheatCodeFromString(const std::string& code) {
     if (code == "GODMODE") return CheatCode::GODMODE;
     if (code == "LEVELUP") return CheatCode::LEVELUP;
     if (code == "UNLOCKSKILLPATH") return CheatCode::UNLOCKSKILLPATH;
+    if (code == "CLEARCHAMBER") return CheatCode::CLEARCHAMBER;
     return static_cast<CheatCode>(-1); // invalid
 }
 
@@ -343,7 +345,7 @@ void Game::home() {
                         cout << "What dungeon rank do you want to go to? ";
                         cin >> rank;
                         Dungeon d(rank);
-                        Cheat::finishDungeon(player, &d);
+                        Cheat::finishDungeon(&d);
                         break;
                     }
                     case CheatCode::FINISHQUEST:{
@@ -470,43 +472,63 @@ void Game::startDungeon(const string& rank) {
     int countChamber = 0;
 
     while (countChamber < d.getChamberNum() && !d.isFinished() && !d.getFled()) {
-        while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
+        if (!d.getChambers()[countChamber].checkIfCleared()) {
             d.showStats(countChamber);
+        }
+        while (!d.getChambers()[countChamber].checkIfCleared() && player->getCurrentHealth() > 0 && !d.getFled()) {
 
             bool actionDone = false;
+            bool skipTurn = false;
             while (!actionDone && !d.getFled()) {
                 player->setCurrentHealth(player->getCurrentHealth() + player->getHealthRegen());
-                cout << "Do you want to cheat? (y/n): ";
-                char choice;
-                cin >> choice;
-                if (choice == 'y') {
-                    cout << "Enter cheat code: ";
-                    string kodeCheat;
-                    cin >> kodeCheat;
-                    CheatCode code = getCheatCodeFromString(kodeCheat);
-                    if (code == CheatCode::ADDHP){
-                        int hp;
-                        while (true){
-                            std::cout << "How much HP do you want to add? ";
-                            if (std::cin >> hp && hp >= 0) {    
-                                break;
-                            }   
-                            std::cout << "Input must be a positive whole number, and not too big, please!\n";
-
-                            std::cin.clear();
-                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                while (true) {
+                    cout << "Do you want to cheat? (y/n): ";
+                    char choice;
+                    cin >> choice;
+                    if (choice == 'y') {
+                        while (true) {
+                            cout << "Enter cheat code (or type 'cancel' to skip): ";
+                            string kodeCheat;
+                            cin >> kodeCheat;
+                            if (kodeCheat == "cancel") {
+                                break; 
+                            }
+                
+                            CheatCode code = getCheatCodeFromString(kodeCheat);
+                            if (code == CheatCode::ADDHP) {
+                                int hp;
+                                while (true) {
+                                    cout << "How much HP do you want to add? ";
+                                    if (cin >> hp && hp >= 0) {
+                                        break;
+                                    }
+                                    cout << "Input must be a positive whole number, and not too big, please!\n";
+                                    cin.clear();
+                                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                                }
+                                Cheat::addHP(hp, player);
+                                break; 
+                            } else if (code == CheatCode::CLEARCHAMBER){
+                                Cheat::clearChamber(&d, countChamber);
+                                actionDone = true;
+                                skipTurn = true;
+                                break; 
+                            } else {
+                                cout << "Invalid cheat code. Try again or type 'cancel' to skip.\n";
+                            }
                         }
-                        Cheat::addHP(hp, player); 
+                        break; 
+                    } else if (choice == 'n') {
+                        break; 
                     } else {
-                        cout << "Invalid cheat code." << endl;
+                        cout << "Input must be either 'y' or 'n'. Please try again.\n";
+                        cin.clear();
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     }
-                } else if (choice == 'n') {
-                    continue;
-                } else {
-                    cout << "Input must be either 'y' or 'n'." << endl;
-                    cin.clear();
-                    cin.ignore(1000, '\n');
-                }
+                }         
+                
+                if (skipTurn) continue;
+
                 cout << "YOUR TURN!!!" << endl;
                 cout << "Choose action:" << endl
                      << "1) Attack " << endl
@@ -519,15 +541,21 @@ void Game::startDungeon(const string& rank) {
                 player->handleEffects();
                 try {
                     d.handleAction(action, countChamber, &actionDone);
+                    d.showStats(countChamber);
                 } catch (const OutOfRangeException& e) {
                     cout << "Invalid index! " << e.what() << endl;
                     continue;
                 }
             }
-            if (!d.getFled()) {
+            if (!d.getFled() && !skipTurn) {
                 d.mobsTurn(countChamber);
+                d.showStats(countChamber);
             }
-            d.getChambers()[countChamber].setCleared();
+            if (skipTurn){
+                d.getChambers()[countChamber].setClearedCheat(true); // FLAG SKIPTURN GK GUNA tp gabisa lgsg diilangin nanti aku liat lg buat ngilanginnya
+            } else {
+                d.getChambers()[countChamber].setCleared();
+            }
         }
         if (d.getChambers()[countChamber].checkIfCleared()) {
             cout << "You have cleared this chamber!" << endl;

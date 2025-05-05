@@ -199,7 +199,7 @@ void Unit::useSkill(Skill& skill, Unit* target){
                     if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
-                if(!getIsGod() && (!target->getIsGod() && eff->getDoubleTarget())){
+                if(!getIsGod() && !(target->getIsGod() && eff->getDoubleTarget())){
                     auto it = find(activeEffects.begin(), activeEffects.end(), eff);
                     if(it != activeEffects.end()){
                         Effect* eff = *it;
@@ -253,10 +253,11 @@ void Unit::removeEffect(Effect& effect, Unit* target){
 void Unit::handleEffects(){
     for (Effect* eff : activeEffects) {
         eff->setRemainingDuration(eff->getDuration()-1);
-        cout << eff->getEffectName() << " will remain active for " << eff->getRemainingDuration() << " more turn(s)." << endl;
         if (eff->getRemainingDuration() == 0) {
             cout << eff->getEffectName() << " has worn off." << endl;
             removeEffect(*eff, eff->getTargetPtr());
+        }else{
+            cout << eff->getEffectName() << " will remain active for " << eff->getRemainingDuration() << " more turn(s)." << endl;
         }
     }
 }

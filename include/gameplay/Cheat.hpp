@@ -11,7 +11,7 @@ class Quest;
 
 class Cheat {
 public:
-    static void finishDungeon(std::shared_ptr<Character> player, Dungeon* d);
+    static void finishDungeon(Dungeon* d);
     static void finishQuest(std::shared_ptr<Character> player, Quest* dungeon_quest);
     static void hesoyam(std::shared_ptr<Character> player);
     static void addHP(int amount, std::shared_ptr<Character> player);
@@ -20,6 +20,7 @@ public:
     static void godMode(std::shared_ptr<Character> player);
     static void levelUp(int amount, std::shared_ptr<Character> player);
     static void unlockSkillPath(std::shared_ptr<Character> player);
+    static void clearChamber(Dungeon* d, int chamberIdx);
 };
 
 #endif
