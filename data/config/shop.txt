@@ -1,0 +1,7 @@
+AstracorePendant C 20 3
+BlazefangWeapon B 5 3
+DragonskinArmor D 20 3
+FlowPotion A 15 3
+IgnisPotion E 10 3
+StarplateArmor S 15 3
+VenomedgeWeapon E 7 3
