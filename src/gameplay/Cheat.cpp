@@ -66,8 +66,11 @@ void Cheat::godMode(std::shared_ptr<Character> player) {
 
 
 void Cheat::levelUp(int amount, std::shared_ptr<Character> player){
-    player->setLevel(player->getLevel()+amount);
-    std::cout << "You are now at level "<< player->getLevel()+amount << endl;
+    while(amount > 0){
+        player->levelUp();
+        amount--;
+    }
+    std::cout << "You are now at level "<< player->getLevel() << '.' << endl;
 }
 
 void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
