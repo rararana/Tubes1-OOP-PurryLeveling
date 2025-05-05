@@ -127,81 +127,87 @@ void Game::claimSecretCode(int code) {
 }
 
 void Game::init() {
-     /* TO DO: add try catch */
-     configInit();
-    
+    configInit();
+
     cout << Styling::PicPerryHome;
-    Styling::delay(2);
+    Styling::delay(5);
     cout << Styling::Home;
-    Styling::delay(2);
-    
-     int choice;
-     while (true) {
-            try {
-                cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
-                cout << "Your choice (1/2): ";
-                cin >> choice; cout << endl;
-        
-                if (choice == 1 || choice == 2) {
-                    try {
-                        SaveLoad::loadGame(choice);
-                        Shop::setupShopItems();
-                        if (choice == 2) {
-                            bool valid = false;
-                            while (!valid) {
-                                cout << "Choose your character: " << endl;
-                                cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
-                                cout << "Your choice (number): ";
-                                cin >> choice; cout << endl;
-                                cout << "Enter your name: ";
-                                string name;
-                                cin >> name;
-                                switch (choice) {
-                                    case 1:
-                                        player = make_shared<Fighter>(name);
-                                        valid = true;
-                                        break;
-                                    case 2:
-                                        player = make_shared<Mage>(name);
-                                        valid = true;
-                                        break;
-                                    case 3:
-                                        player = make_shared<Assassin>(name);
-                                        valid = true;
-                                        break;
-                                    case 4:
-                                        player = make_shared<Necromancer>(name);
-                                        valid = true;
-                                        break;
-                                    case 5:
-                                        player = make_shared<Berserker>(name);
-                                        valid = true;
-                                        break;
-                                    default:
-                                        cout << "Input must between 1-5." << endl;
-                                        //cin.clear();
-                                        cin.ignore(1000, '\n');
-                                }
-                            }
-                        }
-                        home();
-                    } catch (exception& e) {
-                        cout << e.what() << endl;
-                        cin.clear();
-                        cin.ignore(1000, '\n');
-                        continue;
-                    }
-                } else {
-                    cout << "Input must between 1-2." << endl;
+    Styling::delay(5);
+
+    int choice;
+    while (true) {
+        try {
+            cout << "Do you want to load state?\n 1. Load Game\n 2. New Game" << endl;
+            cout << "Your choice (1/2): ";
+            cin >> choice; cout << endl;
+
+            if (choice == 1) {
+                try {
+                    SaveLoad::loadGame(1);
+                    Shop::setupShopItems();
+                    home();
+                    break; // keluar dari while setelah berhasil
+                } catch (exception& e) {
+                    cout << "Failed to load game: " << e.what() << endl;
                 }
-                cin.clear();
-                cin.ignore(1000, '\n');             
-            } catch (exception& e) {
-                cout << e.what() << endl;
+            } else if (choice == 2) {
+                // New Game
+                try {
+                    Shop::setupShopItems();
+                    bool valid = false;
+                    while (!valid) {
+                        cout << "Choose your character: " << endl;
+                        cout << " 1. Fighter\n 2. Mage\n 3. Assassin\n 4. Necromancer\n 5. Berserker" << endl;
+                        cout << "Your choice (number): ";
+                        cin >> choice;
+                        cout << "Enter your name: ";
+                        string name;
+                        cin >> name;
+
+                        switch (choice) {
+                            case 1:
+                                player = make_shared<Fighter>(name);
+                                valid = true;
+                                break;
+                            case 2:
+                                player = make_shared<Mage>(name);
+                                valid = true;
+                                break;
+                            case 3:
+                                player = make_shared<Assassin>(name);
+                                valid = true;
+                                break;
+                            case 4:
+                                player = make_shared<Necromancer>(name);
+                                valid = true;
+                                break;
+                            case 5:
+                                player = make_shared<Berserker>(name);
+                                valid = true;
+                                break;
+                            default:
+                                cout << "Input must be between 1-5." << endl;
+                                cin.clear();
+                                cin.ignore(1000, '\n');
+                        }
+                    }
+                    home();
+                    break; // keluar dari while setelah sukses buat karakter
+                } catch (exception& e) {
+                    cout << "Failed to start new game: " << e.what() << endl;
+                }
+            } else {
+                cout << "Input must be 1 or 2." << endl;
             }
-        cin.clear();
-        cin.ignore(1000, '\n');
-     }
+
+            cin.clear();
+            cin.ignore(1000, '\n');
+        } catch (exception& e) {
+            cout << "Unexpected error: " << e.what() << endl;
+            cin.clear();
+            cin.ignore(1000, '\n');
+        }
+    }
 }
 
 void Game::home() {
@@ -366,6 +372,7 @@ void Game::home() {
                         break;
                     default:
                         cout << "Kode cheat tidak ada." << endl;
+                        home();
                         break;
                 }
                 break;

@@ -33,7 +33,6 @@ public:
     int numOfSkillLeft() const;
 
     void addSkill(Skill *skill);
-    void removeSkill();
     void addToSkillPath(Skill *skill);
     void removeFromSkillPath();
     Skill* learn();
