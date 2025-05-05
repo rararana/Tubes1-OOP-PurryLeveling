@@ -12,6 +12,7 @@ Wither::~Wither(){}
 
 //Ngasih effect di suatu unit
 void Wither::apply(Unit *unit, Unit *other){
+    target = other;
     cout << "Wither effect is activated!" << endl;
     selfDamageDiff = unit->getAttackDamage()*0.3*Effect::getRarity();
     targetDamageDiff = other->getAttackDamage()*0.3*Effect::getRarity();

@@ -13,6 +13,7 @@ Leech::~Leech(){}
 //Ngasih effect di suatu unit
 // unit = self, other = enemy
 void Leech::apply(Unit *unit, Unit *other){
+    target = other;
     cout << "Leech effect is activated!" << endl;
     other->setCurrentHealth(other->getCurrentHealth()-0.3*unit->getAttackDamage()*Effect::getRarity());
     unit->setCurrentHealth(unit->getCurrentHealth()+0.3*Effect::getRarity()*unit->getCurrentHealth());

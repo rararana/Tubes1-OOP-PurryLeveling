@@ -63,7 +63,7 @@ void Character::setGold(int gold){
 // other methods
 void Character::attack(Unit& target) {
     target.takeDamage(attackDamage);
-    Unit::handleEffects(&target);
+    Unit::handleEffects();
 }
 
 void Character::addExp(int exp){
@@ -104,18 +104,31 @@ void Character::sellItem(Item& item){
 
 void Character::useItem(Item* item, Unit& target) {
     //TO DO: CEK YAA PLS PLS
-    Unit::handleEffects(&target);
+    Unit::handleEffects();
     inventory.useItem(item->getId());
     for (const auto& eff : item->getEffects()) {
         eff->setRarity(Item::rarityStatFactor(item->getRarity()));
         if(!eff->getTarget()){ // targetnya lawan
-            Effect* clone = Factory::cloneEffect(eff);
-            target.addEffect(clone); 
-            clone->apply(&target);
+            auto it = find(target.getActiveEffects().begin(), target.getActiveEffects().end(), eff);
+            if(it != target.getActiveEffects().end()){
+                Effect* eff = *it;
+                eff->setRemainingDuration(eff->getDuration());
+            }else{
+                Effect* clone = Factory::cloneEffect(eff);
+                target.addEffect(clone); 
+                clone->apply(&target);
+            }
         } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
-            Effect* clone = Factory::cloneEffect(eff);
-            addEffect(clone); 
-            clone->apply(this, &target);
+            auto it = find(activeEffects.begin(), activeEffects.end(), eff);
+            if(it != activeEffects.end()){
+                Effect* eff = *it;
+                eff->setRemainingDuration(eff->getDuration());
+            }else{
+                Effect* clone = Factory::cloneEffect(eff);
+                addEffect(clone); 
+                if(eff->getDoubleTarget()) clone->apply(this, &target);
+                else clone->apply(this);
+            }
         }
     }
 }

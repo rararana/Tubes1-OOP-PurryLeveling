@@ -14,13 +14,14 @@ class Character;
 class Mob;
 
 class Effect {
-private:
+protected:
     const string effectName, description;
     int duration;
     int remainingDuration;
     float rarity = 1.0f;
     bool isSelf;
     bool doubleTarget;
+    Unit* target = nullptr;
 public:
     //User-defined constructor
     Effect(string effectName, string description, int duration, bool isSelf, bool doubleTarget= false); //set remainingDuration = duration
@@ -41,6 +42,7 @@ public:
     int getRemainingDuration() const;
     bool getTarget() const; //cek tujuan effect ke self atau enemy, kalo self nilainya true, false kalo ke lawan
     bool getDoubleTarget() const;
+    Unit* getTargetPtr() const;
     float getRarity() const;
 
     //Ngasih effect di suatu unit

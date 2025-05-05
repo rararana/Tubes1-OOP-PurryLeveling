@@ -10,7 +10,9 @@ Effect::Effect(string effectName, string description, int duration, bool isSelf,
 }
 
 //Destructor
-Effect::~Effect(){}
+Effect::~Effect(){
+    //delete target;
+}
 
 void Effect::setDuration(int duration){
     this->duration = duration;
@@ -39,6 +41,9 @@ bool Effect::getTarget() const{
 }
 bool Effect::getDoubleTarget() const{
     return doubleTarget;
+}
+Unit* Effect::getTargetPtr() const{
+    return target;
 }
 float Effect::getRarity() const{
     return rarity;

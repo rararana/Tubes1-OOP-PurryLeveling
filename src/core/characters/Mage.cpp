@@ -52,7 +52,7 @@ void Mage::setMagicDamage(int extraDamage) {
 
 // other methods
 void Mage::attack(Unit& target) {
-    Unit::handleEffects(&target);
+    Unit::handleEffects();
     target.takeDamage(getAttackDamage() + getMagicDamage());
     setMagicDamage(0); 
 

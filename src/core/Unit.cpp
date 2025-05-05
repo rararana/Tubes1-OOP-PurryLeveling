@@ -181,22 +181,35 @@ void Unit::useSkill(Skill& skill, Unit* target){
         if(skill.getDamage() > 0) std::cout << target->getName() << " received " << skill.getDamage() << " damages from " << skill.getSkillName() << '.' << endl; 
         target->takeDamage(skill.getDamage());
     } 
-    handleEffects(target);
+    handleEffects();
     int i = 0;
     for (Effect* eff : skill.getEffects()) {
         if (RandomGenerator::roll(skill.getEffectChance(i))) {
             if(!eff->getTarget()){ // targetnya lawan
                 if(!target->getIsGod()){
-                    Effect* clone = Factory::cloneEffect(eff);
-                    target->addEffect(clone); 
-                    clone->apply(target);
+                    auto it = find(target->getActiveEffects().begin(), target->getActiveEffects().end(), eff);
+                    if(it != target->getActiveEffects().end()){
+                        Effect* eff = *it;
+                        eff->setRemainingDuration(eff->getDuration());
+                    }else{
+                        Effect* clone = Factory::cloneEffect(eff);
+                        target->addEffect(clone); 
+                        clone->apply(target);
+                    }
                     if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch you. You are the embodiment of power." << endl;
             } else { // targetnya diri sendiri atau target lawan tapi melibatkan self
-                if(!target->getIsGod()){
-                    Effect* clone = Factory::cloneEffect(eff);
-                    target->addEffect(clone); 
-                    clone->apply(this, target);
+                if(!getIsGod() && (!target->getIsGod() && eff->getDoubleTarget())){
+                    auto it = find(activeEffects.begin(), activeEffects.end(), eff);
+                    if(it != activeEffects.end()){
+                        Effect* eff = *it;
+                        eff->setRemainingDuration(eff->getDuration());
+                    }else{
+                        Effect* clone = Factory::cloneEffect(eff);
+                        addEffect(clone); 
+                        if(eff->getDoubleTarget()) clone->apply(this, target);
+                        else clone->apply(this);
+                    }
                     if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
@@ -237,11 +250,13 @@ void Unit::removeEffect(Effect& effect, Unit* target){
     activeEffects.erase(it);
 }
 
-void Unit::handleEffects(Unit* target){
+void Unit::handleEffects(){
     for (Effect* eff : activeEffects) {
         eff->setRemainingDuration(eff->getDuration()-1);
+        cout << eff->getEffectName() << " will remain active for " << eff->getRemainingDuration() << " more turn(s)." << endl;
         if (eff->getRemainingDuration() == 0) {
-            removeEffect(*eff, target);
+            cout << eff->getEffectName() << " has worn off." << endl;
+            removeEffect(*eff, eff->getTargetPtr());
         }
     }
 }

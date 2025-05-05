@@ -101,7 +101,7 @@ class Unit {
         void addEffect(Effect* effect);
         void removeEffect(Effect& effect, Unit* target = nullptr);
         virtual void reset();
-        void handleEffects(Unit* target);
+        void handleEffects();
 };
 
 #endif // UNIT_HPP

@@ -244,25 +244,6 @@ void Game::home() {
         cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7. Cheat\n 8. Exit" << endl;
         cout << "Your choice (number): ";
         cin >> choice; cout << endl;
-        bool first = true;
-        //auto mageSkillPath = getSkillsPathConfig()["Mage"];
-        // if (!mageSkillPath.empty()) {
-        //     cout << "Mage skill path exists." << endl;
-        //     auto advancedSkills = mageSkillPath.at(0).getAdvancedSkills();
-        //     if (!advancedSkills.empty()) {
-        //         cout << "Advanced skills are available." << endl;
-        //         cout << advancedSkills.front()->getSkillName() << " INI YE" << endl;
-        //     } else {
-        //         cout << "No advanced skills available." << endl;
-        //     }
-        // } else {
-        //     cout << "No skill path for Mage found." << endl;
-        // }
-
-        //cout << getSkillsPathConfig()["Mage"].at(0).getAdvancedSkills().front()->getSkillName() << " INI YE" << endl;
-        //vector<SkillPath> st;// = player->getSkillTree();
-        //cout << "HALO" << endl;
-        //cout << player->getSkillPaths(0).getBaseSkill();
         switch (choice) {
             case 1:
                 // Profile
@@ -279,6 +260,7 @@ void Game::home() {
                 break;
             case 3: {
                 // Explore Skills
+                bool first = true;
                 Styling::delay(1);
                 cout << Styling::SkillTreeHeader;
                 player->showSkillPathTree();
@@ -534,7 +516,7 @@ void Game::startDungeon(const string& rank) {
                      << "> ";
                 int action;
                 cin >> action;
-
+                player->handleEffects();
                 try {
                     d.handleAction(action, countChamber, &actionDone);
                 } catch (const OutOfRangeException& e) {
@@ -542,12 +524,6 @@ void Game::startDungeon(const string& rank) {
                     continue;
                 }
             }
-            // if(player->getCurrentHealth() <= 0){
-
-            // }
-            // if(mob->getCurrentHealth() <= 0){
-
-            // }
             if (!d.getFled()) {
                 d.mobsTurn(countChamber);
             }
