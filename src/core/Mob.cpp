@@ -100,7 +100,7 @@ BasicMob::BasicMob(int id, int _level, int scalingFactor)
     setStrength(scalingFactor * (DEFAULT_STRENGTH + (3*_level)));
     setIntelligence(scalingFactor * (DEFAULT_INTELLIGENCE + (3*_level)));
     setAgility(scalingFactor * (DEFAULT_AGILITY + (3*_level)));
-    setAttackDamage(DEFAULT_ATTACK_DAMAGE+2*(_level-1));
+    setAttackDamage(DEFAULT_ATTACK_DAMAGE+(_level-1));
     addSkill(Game::getSkillsConfig()["Heal Mob"]);
     //cout << "Added skill: " << skill << endl;
     skillChance.push_back(0.05);
@@ -117,7 +117,7 @@ BossMob::BossMob(int id, int _level, int scalingFactor)
     setAgility(scalingFactor * (AGILITY_BOSS + (3*_level)));
     setMaxHealth(MAX_HEALTH_BOSS);
     setMaxMana(MAX_MANA_BOSS);
-    setAttackDamage(DAMAGE_BOSS+2*(_level-1));
+    setAttackDamage(DAMAGE_BOSS+(_level-1));
     addSkill(Game::getSkillsConfig()["Heal Mob"]);
     skillChance.push_back(0.05);
     addSkill(Game::getSkillsConfig()[skill]);
