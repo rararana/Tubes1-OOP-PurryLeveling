@@ -6,7 +6,6 @@
 
 class Styling {
     public:
-    static void clearFade(int delayMs, int lines);
     static void clearScreen();
     static void delay(int seconds);
 

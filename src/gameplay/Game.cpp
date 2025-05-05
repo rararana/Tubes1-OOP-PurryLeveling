@@ -214,6 +214,12 @@ void Game::init() {
 void Game::home() {
     int choice;
     while (true) {
+        bool check = true;
+        vector<SkillPath*> stt = player->getSkillTree();
+        for(int i = 0; i < (int)stt.size(); i++) {
+            if(!stt[i]->getAdvancedSkills().empty() && stt[i] != nullptr) check = false;
+        }
+        if(check) player->removeBaseSkill(player->getBaseSkill());
         cout << Styling::MenuHeader;
         cout << " 1. Profile\n 2. Backpack\n 3. Explore Skill\n 4. Shop\n 5. Train in Dungeon\n 6. Quest\n 7. Cheat\n 8. Exit" << endl;
         cout << "Your choice (number): ";
@@ -268,6 +274,7 @@ void Game::home() {
                     cnt++;
                 }
                 if(none){
+                    player->removeBaseSkill(player->getBaseSkill());
                     cout << "You have learned all skills in this Skill Path." << endl;
                     break;
                 }
@@ -287,10 +294,7 @@ void Game::home() {
                             cout << "Your mastery is not sufficient to learn this skill." << endl;
                         } else {
                             player->learnSkillPath(skillPathIdx, false);
-                            for(int i = 0; i < (int)st.size(); i++) {
-                                if(!st[i]->getAdvancedSkills().empty()) none = false;
-                            }
-                            if(none) player->removeBaseSkill(player->getBaseSkill());
+                            //if(none) player->removeBaseSkill(player->getBaseSkill());
                         }
                     }
                 }
@@ -384,16 +388,12 @@ void Game::home() {
                     case CheatCode::UNLOCKSKILLPATH:{
                         Cheat::unlockSkillPath(player);
                         vector<SkillPath*> st = player->getSkillTree();
-                        bool none = true;
-                        // for(int i = 0; i < (int)st.size(); i++) {
-                        //     if(!st[i]->getAdvancedSkills().empty()) none = false;
-                        // }
-                        if(none) player->removeBaseSkill(player->getBaseSkill());
+                        player->removeBaseSkill(player->getBaseSkill());
                         break;
                     }
                     default:
-                        cout << "Kode cheat tidak ada." << endl;
-                        break;
+                        cout << "Cheat code doesn't exist." << endl;
+                        continue;
                 }
                 home();
                 break;
@@ -401,7 +401,8 @@ void Game::home() {
             case 8:
                 Styling::delay(1);
                 end();
-                return;
+                exit(0);
+                break;
             
             case 135:
                 if (Game::canClaimSecretCode(135)) {
@@ -600,17 +601,18 @@ void Game::end() {
         cin >> choice;
         if (choice == 'y') {
             SaveLoad::saveGame();
+            cout << "Game saved successfully!" << endl;
             break;
         }
         if (choice == 'n') {
             break;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
-        //cin.clear();
         cin.ignore(1000, '\n');
     }
     cout << Styling::ExitHeader;
-    Styling::clearFade(30, 30);
+    Styling::delay(3);
+    Styling::clearScreen();
     cout << Styling::PicPerryExit; 
 }
 
@@ -746,5 +748,5 @@ void Game::configInit() {
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Earth Break"]);
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Groundbreaker"]);
 
-    cout << "DONE INIT CONFIG\n" << endl;
+    cout << "Config initialized!" << endl;
 }

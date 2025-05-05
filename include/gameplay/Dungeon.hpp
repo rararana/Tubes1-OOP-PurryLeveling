@@ -20,10 +20,6 @@ using namespace std;
 class Dungeon {
     protected:
         string rank;
-        int minLevel;
-        int mobMinLevel;
-        int mobMaxLevel;
-        int cost;
         int chamberNum;
         int bossLevel;
         float scalingFactor;

@@ -4,13 +4,6 @@
 
 using namespace std;
 
-void Styling::clearFade(int delayMs, int lines) {
-    for (int i = 0; i < lines; ++i) {
-        cout << "\r\033[K" << endl;
-        this_thread::sleep_for(chrono::milliseconds(delayMs));
-    }
-}
-
 void Styling::Home() {
     cout << "\033[38;5;153m";
     cout << "" << endl;
@@ -87,7 +80,6 @@ void Styling::ExitHeader() {
     cout << "" << endl;
 
     this_thread::sleep_for(chrono::milliseconds(700));
-    Styling::clearFade(30,30);
 }
 
 void Styling::GameOverHeader() {

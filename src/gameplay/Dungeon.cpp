@@ -14,7 +14,6 @@
 Dungeon::Dungeon(string r) : rank(r){
     totalReward.first = 0;
     totalReward.second = 0;
-    totalPenalty = 0;
     fled = false;
 
     float doubleDungeonChance = RandomGenerator::getFloatRandomValue(0.0, 1.0);
@@ -30,8 +29,6 @@ Dungeon::Dungeon(string r) : rank(r){
         scale = 1.0;
     }
     if (rank == "E" || rank == "e") {
-        minLevel = 0;
-        cost = 0;
         chamberNum = 1;
         totalPenalty = 10;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
@@ -41,8 +38,6 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.second += c.getReward().second;
     } 
     else if (rank == "D" || rank == "d") {
-        minLevel = 10;
-        cost = 0;
         chamberNum = 2;
         totalPenalty = 20;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
@@ -54,8 +49,6 @@ Dungeon::Dungeon(string r) : rank(r){
         }
     } 
     else if (rank == "C" || rank == "c") {  
-        minLevel = 20;
-        cost = 150;
         totalPenalty = 75;
         chamberNum = 3;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
@@ -71,8 +64,6 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.second += c.getReward().second;
     } 
     else if (rank == "B" || rank == "b") {
-        minLevel = 25;
-        cost = 300;
         chamberNum = 4;
         totalPenalty = 150;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
@@ -88,8 +79,6 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.second += c.getReward().second;
     } 
     else if (rank == "A" || rank == "a") {
-        minLevel = 35;
-        cost = 500;
         chamberNum = 5;
         totalPenalty = 250;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
@@ -105,8 +94,6 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.second += c.getReward().second;
     } 
     else if (rank == "S" || rank == "s") {
-        minLevel = 50;
-        cost = 1000;
         chamberNum = 6;
         totalPenalty = 500;
         scalingFactor = 5.0;
@@ -125,9 +112,6 @@ Dungeon::Dungeon(string r) : rank(r){
     else if (rank == "SPECIAL" || rank == "special" || rank == "Special") {
         int mobNum = RandomGenerator::getIntRandomValue(1,100);
         int bossLevel = RandomGenerator::getIntRandomValue(1,5);
-
-        minLevel = 0;
-        cost = 0;
         chamberNum = 100;
         totalPenalty = 10;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging

@@ -245,7 +245,9 @@ void Inventory::handleRemoveEquipped(string type) {
             cout << item->getName() << " has been unequipped as " << type << endl;    
             cout << item->getName() << " has been added in inventory " << endl;   
         }
-    } 
+    } else {
+        cout << "You have not equipped " << type << endl;
+    }
 }
 
 void Inventory::useEquipmentOption() {
@@ -390,6 +392,7 @@ void Inventory::handleEquip(string type, ItemType typeChosen, shared_ptr<Item> i
 }
 
 void Inventory::printEquipped() const {
+    cout << endl;
     cout << "===================[ Equipped Item ]====================" << endl;
     cout << "Weapon        : " << (equippedWeapon ? equippedWeapon->getName() : "-") << endl;
     cout << "Armor (Head)  : " << (equippedArmorHead ? equippedArmorHead->getName() : "-") << endl;
@@ -505,6 +508,7 @@ bool Inventory::isValidSlot(int row, int col) const {
 }
 
 void Inventory::showItems() const {
+    cout << endl;
     cout << "===================[   Your Item   ]====================" << endl;
     cout << left << setw(5) << "No."
          << setw(10) << "ID"
