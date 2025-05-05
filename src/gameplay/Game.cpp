@@ -538,8 +538,12 @@ void Game::startDungeon() {
                 << "A - Cost: 500 gold | Minimum level: 35\n"
                 << "S - Cost: 1000 gold | Minimum level: 50\n"
                 << "SPECIAL - Cost: 0 gold | Minimum level: 0\n";
-            cout << "Select Dungeon Rank: ";
+            cout << "Select Dungeon Rank: (Type 0 to cancel) ";
             cin >> rank;
+            if (rank == "0") {
+                cout << "Cancelling..." << endl;
+                return;
+            }
             if (rank == "S" || rank == "s") {
                 if (player->getLevel() < 50) {
                     cout << "You need to be at least level 50 to enter S rank dungeon." << endl;
