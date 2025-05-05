@@ -314,7 +314,7 @@ void Inventory::useEquipmentOption() {
             int row = get<0>(pos);
             int col = get<1>(pos);
 
-            cout << "row: " << row << "col: " << col << endl;
+            // cout << "row: " << row << "col: " << col << endl;
                 
             switch (inputType) {
                 case 1:

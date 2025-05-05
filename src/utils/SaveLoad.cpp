@@ -112,7 +112,7 @@ void SaveLoad::loadItemsConfig(const string& filePath) {
         file.close();
 
         // debug
-        cout << "\nLoad Item Success!" << endl;
+        // cout << "\nLoad Item Success!" << endl;
 
     } else {
         throw FailedOpenFile(filePath);
@@ -152,7 +152,7 @@ void SaveLoad::loadMobLootConfig(const string& filePath) {
         }
         file.close();
 
-        cout << "\nLoad Mob Loot Success!" << endl;
+        // cout << "\nLoad Mob Loot Success!" << endl;
 
     } else {
         throw FailedOpenFile(filePath);
@@ -194,7 +194,7 @@ void SaveLoad::loadEquipmentConfig(const string& filePath) {
         }
         file.close();
 
-        cout << "\nLoad Equipment Success!" << endl;
+        // cout << "\nLoad Equipment Success!" << endl;
 
     } else {
         throw FailedOpenFile(filePath);
