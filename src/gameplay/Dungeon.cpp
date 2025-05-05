@@ -33,7 +33,7 @@ Dungeon::Dungeon(string r) : rank(r){
         chamberNum = 1;
         totalPenalty = 10;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
-        Chamber c(false, 1.0 * scale, 0, 10, 0, 1);
+        Chamber c(false, 1.0 * scale, 0, 10, 0, 2);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
@@ -43,7 +43,7 @@ Dungeon::Dungeon(string r) : rank(r){
         totalPenalty = 20;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum; i++) {
-            Chamber c(false, 1.5 * scale, 0, 25, 0, i + 1);
+            Chamber c(false, 1.5 * scale, 0, 25, 0, i + 2);
             chambers.push_back(c);
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
@@ -54,7 +54,7 @@ Dungeon::Dungeon(string r) : rank(r){
         chamberNum = 3;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
-            Chamber c(false, 2.0 * scale, 10, 35, 1, i + 1);
+            Chamber c(false, 2.0 * scale, 10, 35, 1, i + 2);
             chambers.push_back(c);
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
@@ -69,7 +69,7 @@ Dungeon::Dungeon(string r) : rank(r){
         totalPenalty = 150;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
-            Chamber c(false, 3.0 * scale, 20, 50, 2, i + 1);
+            Chamber c(false, 3.0 * scale, 20, 50, 2, i + 2);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
@@ -84,7 +84,7 @@ Dungeon::Dungeon(string r) : rank(r){
         totalPenalty = 250;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
-            Chamber c(false, 4.0 * scale, 30, 70, 3, i + 1);
+            Chamber c(false, 4.0 * scale, 30, 70, 3, i + 2);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
@@ -100,7 +100,7 @@ Dungeon::Dungeon(string r) : rank(r){
         scalingFactor = 5.0;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
-            Chamber c(false, 5.0 * scale, 50, 100, 4, i + 1);
+            Chamber c(false, 5.0 * scale, 50, 100, 4, i + 2);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
@@ -111,7 +111,7 @@ Dungeon::Dungeon(string r) : rank(r){
         totalReward.second += c.getReward().second;
     } 
     else if (rank == "SPECIAL" || rank == "special" || rank == "Special") {
-        int mobNum = RandomGenerator::getIntRandomValue(1,100);
+        int mobNum = RandomGenerator::getIntRandomValue(2,100);
         int bossLevel = RandomGenerator::getIntRandomValue(1,5);
         chamberNum = 100;
         totalPenalty = 10;
