@@ -74,7 +74,11 @@ void Character::addExp(int exp){
     }
 }
 void Character::addGold(int gold){
-    this->gold += gold;
+    if (this->gold + gold < 0) {
+        this->gold = 0;
+    } else {
+        this->gold += gold;
+    }
 }
 void Character::addMastery(int mastery){
     this->mastery += mastery;
