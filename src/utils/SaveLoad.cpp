@@ -389,14 +389,17 @@ void SaveLoad::loadSecretCodeConfig(const string& filePath) {
 void SaveLoad::saveGame() {
     try {
         string folder;
-        cout << "Input your folder name (folder name only): ";
-        cin >> folder;
-        string folderPath = "./data/" + folder;
-        // validate folder path
-        if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
-            std::cerr << "Folder path is invalid." << std::endl;
-            return;
-        } 
+        while(true){
+            cout << "Input your folder name (folder name only): ";
+            cin >> folder;
+            string folderPath = "./data/" + folder;
+            // validate folder path
+            if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
+                std::cerr << "Folder path is invalid." << std::endl;
+            } else {
+                break;
+            }
+        }
 
         // save state file
         saveItemsConfig(folderPath + "/item.txt");
