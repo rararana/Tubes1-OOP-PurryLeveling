@@ -175,19 +175,24 @@ void Character::reset() {
     }
 }
 
-void Character::learnSkillPath(int idx) {
-    if(skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost() > mastery){
+void Character::learnSkillPath(int idx, bool cheat) {
+    if(skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost() > mastery && !cheat){
         cout << "You have insufficient mastery!" << endl; //bisa exception;
         return;
     }
-    setMastery(getMastery()-skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost());
+    if(!cheat) setMastery(getMastery()-skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost());
     Skill* newSkill = skillPaths[idx]->learn();
+    // if(skillPaths[idx]->getAdvancedSkills().empty()) removeBaseSkill(skillPaths[idx]);
     addSkill(newSkill);
     cout << "Well done, hero! You have mastered the skill of " << newSkill->getSkillName() << "." << endl;
 }
 
 Inventory& Character::getInventory() {
     return inventory;
+}
+
+string Character::getBaseSkill(){
+    return "";
 }
 
 void Character::showProfile(){
@@ -202,6 +207,7 @@ void Character::showProfile(){
     int cnt = 0;
     int size = skills.size();
     for (Skill* skill : skills) {
+        if(skill == nullptr) continue;
         cout << skill->getSkillName();
         cnt++;
         if (cnt < size) {
@@ -226,7 +232,7 @@ void Character::showSkillPathTree() const {
             Skill* skill = q.front();
             q.pop();
             std::string prefix = (i == count - 1) ? "└── " : "├── ";
-            std::cout << prefix << skill->getSkillName() << "\n";
+            if(skill != nullptr) std::cout << prefix << skill->getSkillName() << "\n";
         }
         std::cout << std::endl;
     }

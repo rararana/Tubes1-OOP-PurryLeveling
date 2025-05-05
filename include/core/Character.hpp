@@ -64,8 +64,9 @@ class Character : public Unit {
         void addEquipment(shared_ptr<Item> item);
         void reset();
         Inventory& getInventory();
-        void learnSkillPath(int skillPathIdx);
+        void learnSkillPath(int skillPathIdx, bool cheat);
         void showProfile();
         void showSkillPathTree() const;
+        string getBaseSkill();
 };
 #endif

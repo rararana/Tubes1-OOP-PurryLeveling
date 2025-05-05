@@ -77,17 +77,19 @@ void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
     std::vector<SkillPath*> st = player->getSkillTree();
     std::vector<Skill*> sk = player->getSkills();
     for(int i = 0; i < (int)st.size(); i++) {
+        //player->learnSkillPath(i, true);
+
         while(!st[i]->getAdvancedSkills().empty()) {
             player->addSkill(Game::getSkillsConfig()[st[i]->learn()->getSkillName()]);
-            st[i]->learn();
+            //st[i]->learn();
         }
-        // std::string baseSkillName = st[i]->getBaseSkill(); 
-        // auto it = std::find_if(sk.begin(), sk.end(), [&](Skill* s) {
-        //     return s->getSkillName() == baseSkillName;
-        // });
-        // if (it != sk.end()) {
-        //     sk.erase(it);
-        // }
+        std::string baseSkillName = st[i]->getBaseSkill(); 
+        auto it = std::find_if(sk.begin(), sk.end(), [&](Skill* s) {
+            return s->getSkillName() == baseSkillName;
+        });
+        if (it != sk.end()) {
+            sk.erase(it);
+        }
     }
     std::cout << "All skills in skill path is successfully unlocked!" << endl;
 }

@@ -88,7 +88,7 @@ class Unit {
         void setAgility(int agility);
         void setStunned(bool isStunned);
         void setIsGod(bool isGod);
-        void removeBaseSkill(SkillPath* skillPath);
+        void removeBaseSkill(string baseSkill);
 
         // other methods
         virtual void attack(Unit& target) = 0;
@@ -102,6 +102,7 @@ class Unit {
         void addEffect(Effect* effect);
         void removeEffect(Effect& effect, Unit* target = nullptr);
         virtual void reset();
+        virtual string getBaseSkill();
         void handleEffects();
 };
 

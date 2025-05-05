@@ -76,3 +76,7 @@ void Necromancer::reset() {
     Character::reset();
     setSummon(0);
 }
+
+string Necromancer::getBaseSkill(){
+    return "Profane Touch";
+}

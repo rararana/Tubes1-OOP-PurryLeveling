@@ -73,3 +73,7 @@ void Fighter::levelUp() {
 void Fighter::reset(){
     Character::reset();
 }
+
+string Fighter::getBaseSkill(){
+    return "Slash";
+}

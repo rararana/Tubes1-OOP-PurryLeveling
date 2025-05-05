@@ -252,11 +252,11 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
         iss3 >> skillPathLearned1 >> skillPathLearned2;
 
         for (int i = 0; i < skillPathLearned1; i++){
-            Game::player->learnSkillPath(0);
+            Game::player->learnSkillPath(0, false);
         }
 
         for (int i = 0; i < skillPathLearned2; i++){
-            Game::player->learnSkillPath(1);
+            Game::player->learnSkillPath(1, false);
         }
 
         for (const auto& entry : Game::getBackpackConfig()) {

@@ -234,23 +234,29 @@ void Game::home() {
             case 3: {
                 // Explore Skills
                 bool first = true;
+                vector<SkillPath*> st = player->getSkillTree();
                 Styling::delay(1);
                 cout << Styling::SkillTreeHeader;
+                //for(size_t i = 0; i < st.size(); i++)
                 player->showSkillPathTree();
                 cout << "Your chosen path grants you: ";
                 for(auto skill: player->getSkills()){
+                    if(skill == nullptr) continue;
                     if(!first) cout << ", ";
                     cout << skill->getSkillName();
                     if(first) first = false;
                 }
                 cout << endl;
                 cout << "Your current mastery: " << player->getMastery() << endl;
-                cout << "What path do you want to choose?" << endl;
-                vector<SkillPath*> st = player->getSkillTree(); 
+                cout << "What path do you want to choose?" << endl; 
                 vector<int> validIndexes;
                 int cnt = 1;
+                bool none = true;
                 for (size_t i = 0; i < st.size(); i++) {
                     auto tmp = st[i]->getAdvancedSkills();
+                    if(tmp.empty()) continue;
+                    none = false;
+                    while(tmp.front() == nullptr) tmp.pop();
                     if (tmp.empty()) continue;
 
                     cout << cnt << ". Skill name: " << tmp.front()->getSkillName() << endl;
@@ -260,7 +266,10 @@ void Game::home() {
                     validIndexes.push_back(i);
                     cnt++;
                 }
-
+                if(none){
+                    cout << "You have learned all skills in this Skill Path." << endl;
+                    break;
+                }
                 cout << "Do you want to learn new skill? (type 0 to cancel): ";
                 cin >> choice;
 
@@ -276,7 +285,11 @@ void Game::home() {
                         if (player->getMastery() < cost) {
                             cout << "Your mastery is not sufficient to learn this skill." << endl;
                         } else {
-                            player->learnSkillPath(skillPathIdx);
+                            player->learnSkillPath(skillPathIdx, false);
+                            for(int i = 0; i < (int)st.size(); i++) {
+                                if(!st[i]->getAdvancedSkills().empty()) none = false;
+                            }
+                            if(none) player->removeBaseSkill(player->getBaseSkill());
                         }
                     }
                 }
@@ -367,14 +380,21 @@ void Game::home() {
                         Cheat::levelUp(level, player);
                         break;
                     }
-                    case CheatCode::UNLOCKSKILLPATH:
+                    case CheatCode::UNLOCKSKILLPATH:{
                         Cheat::unlockSkillPath(player);
+                        vector<SkillPath*> st = player->getSkillTree();
+                        bool none = true;
+                        // for(int i = 0; i < (int)st.size(); i++) {
+                        //     if(!st[i]->getAdvancedSkills().empty()) none = false;
+                        // }
+                        if(none) player->removeBaseSkill(player->getBaseSkill());
                         break;
+                    }
                     default:
                         cout << "Kode cheat tidak ada." << endl;
-                        home();
                         break;
                 }
+                home();
                 break;
             }
             
@@ -664,8 +684,8 @@ void Game::configInit() {
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 1", "Slash"));
     skillPathConfig["Fighter"].at(0).addToSkillPath(Game::skillsConfig["Quick Slash"]);
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 2", "Slash"));
-    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power String"]);
-    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power Strike"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing Blow"]);
 
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 1", "Fireball"));
     skillPathConfig["Mage"].at(0).addToSkillPath(Game::skillsConfig["Firestorm"]);
