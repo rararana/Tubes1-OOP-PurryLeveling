@@ -250,6 +250,26 @@ void Inventory::handleRemoveEquipped(string type) {
     }
 }
 
+pair<int,int> Inventory::getRowCol(string id) {
+    int foundRow = -1;
+    int foundCol = -1;
+
+    for (const auto& row : backpack) {
+        for (const auto& slot : row) {
+            const ItemPtr& item = std::get<0>(slot);
+            if (item != nullptr) {
+                string idItem = item->getId();
+                if (id == idItem) {
+                    foundRow = get<2>(slot);
+                    foundCol = get<3>(slot);
+                    return {foundRow, foundCol};
+                }
+            }
+        }
+    }
+    return {-1,-1};
+}
+
 void Inventory::useEquipmentOption() {
     printEquipped();
     cout << endl;
@@ -258,23 +278,41 @@ void Inventory::useEquipmentOption() {
 
     while (true) {
         try{
-            int inputType, itemNo;
+            int inputType;
+            string itemId;
+            char input;
 
             cout << "Part to equip:\n 1. Armor Head\n 2. Armor Body\n 3. Armor Foot\n 4. Weapon\n 5. Pendant\n 6. Back" << endl;
             cout << "Choose part (number): ";
             cin >> inputType;
-            cout << endl;
 
-            cout << "Choose item (number): ";
-            cin >> itemNo;
-            cout << endl;
+            while (true) {
+                cout << "Choose item (id): ";
+                cin >> itemId;
+                if (getItemCount(itemId) > 0) {
+                    break;
+                }
+                while (true) {
+                    cout << "Input is not valid. Want to go back? (y/n)" << endl;
+                    cin >> input;
+                    if (input == 'y') {
+                        return;
+                    } if (input == 'n') {
+                        break;
+                    } else {
+                        cout << "Input must be y/n." << endl;
+                    }
+                }
+            }
 
-            int row = itemNo / 4;  // row
-            int col = (itemNo % 4) - 1;  // column
+            pair<int, int> pos = getRowCol(itemId);
 
-            if (itemNo > slotFilled()) {
+            if (get<0>(pos) == -1 && get<1>(pos) == -1) {
                 throw ItemNumOutOfBound();
             }
+
+            int row = get<0>(pos);
+            int col = get<1>(pos);
 
             cout << "row: " << row << "col: " << col << endl;
                 

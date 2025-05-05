@@ -6,6 +6,7 @@
 #include "Inventory.hpp"
 #include "Shop.hpp"
 #include "Styling.hpp"
+#include <iomanip>
 #include <sstream>
 
 using namespace std;
@@ -59,9 +60,9 @@ void SaveLoad::loadGame(int type) {
         if (type == 1){
             cout << "Input folder config (folder name only): ";
             cin >> folder;
+            folderPath = "./data/" + folder;
             cout << endl;
         }
-        folderPath = "./data/" + folder;
 
         // validate folder path
         if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
@@ -112,9 +113,9 @@ void SaveLoad::loadItemsConfig(const string& filePath) {
 
         // debug
         cout << "\nLoad Item Success!" << endl;
-        for (auto& item : Game::getItemsConfig()) {
-            cout << item.first << " - " << item.second.getName() << endl;
-        }
+        // for (auto& item : Game::getItemsConfig()) {
+        //     cout << item.first << " - " << item.second.getName() << endl;
+        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -136,9 +137,9 @@ void SaveLoad::loadShopConfig(const string& filePath) {
         file.close();
 
         cout << "\nLoad Shop Success!" << endl;
-        for (auto& item : Game::getShopConfig()) {
-            cout << item.second.getItemName() << endl;
-        }
+        // for (auto& item : Game::getShopConfig()) {
+        //     cout << item.second.getItemName() << endl;
+        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -160,9 +161,9 @@ void SaveLoad::loadMobLootConfig(const string& filePath) {
         file.close();
 
         cout << "\nLoad Mob Loot Success!" << endl;
-        for (auto& mob : Game::getMobLoot()) {
-            cout << mob.first << " - " << mob.second.first  << endl;
-        }
+        // for (auto& mob : Game::getMobLoot()) {
+        //     cout << mob.first << " - " << mob.second.first  << endl;
+        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -185,9 +186,9 @@ void SaveLoad::loadBackpackConfig(const string& filePath) {
         file.close();
 
         cout << "\nLoad Backpack Success!" << endl;
-        for (auto& item : Game::getBackpackConfig()) {
-            cout << get<2>(item) << " - " << get<3>(item) << endl;
-        }
+        // for (auto& item : Game::getBackpackConfig()) {
+        //     cout << get<2>(item) << " - " << get<3>(item) << endl;
+        // }
 
     } else {
         throw FailedOpenFile(filePath);
@@ -210,10 +211,10 @@ void SaveLoad::loadEquipmentConfig(const string& filePath) {
         file.close();
 
         cout << "\nLoad Equipment Success!" << endl;
-        for (auto& item : Game::getEquipmentConfig()) {
-            cout << item.first << " - " << item.second.first << " - " << item.second.second << endl;
-        }
-        cout << endl;
+        // for (auto& item : Game::getEquipmentConfig()) {
+        //     cout << item.first << " - " << item.second.first << " - " << item.second.second << endl;
+        // }
+        // cout << endl;
 
     } else {
         throw FailedOpenFile(filePath);
@@ -309,8 +310,6 @@ void SaveLoad::loadPlayerConfig(const string& filePath) {
    }
 }
 
-#include <iomanip>   // std::quoted
-
 void SaveLoad::loadQuestConfig(const std::string& filePath)
 {
     std::ifstream file(filePath);
@@ -325,14 +324,11 @@ void SaveLoad::loadQuestConfig(const std::string& filePath)
         char type;
         std::string description, objective;
 
-        // read the quoted description with std::quoted(...) –
-        // it removes the surrounding " ... " for you
         iss >> id >> std::quoted(description)
             >> type >> objective
             >> objectiveCount >> targetCount
             >> rewardExp >> rewardGold >> completedInt;
 
-        // validate the category *before* storing it
         if (type != 'D' && type != 'M' && type != 'I') {
             std::cerr << "Quest " << id << " ignored – unknown type '" << type << "'\n";
             continue;

@@ -3,7 +3,7 @@
 int main() {
 
     Game::init();
-    Game::cleanGame();
+    // Game::cleanGame();
 
     return 0;
 }

@@ -497,13 +497,15 @@ void Game::startDungeon(const string& rank) {
                 player->handleEffects();
                 try {
                     d.handleAction(action, countChamber, &actionDone);
-                    d.showStats(countChamber);
+                    if (!d.getChambers()[countChamber].getCleared()){
+                        d.showStats(countChamber);
+                    }
                 } catch (const OutOfRangeException& e) {
                     cout << "Invalid index! " << e.what() << endl;
                     continue;
                 }
             }
-            if (!d.getFled()) {
+            if (!d.getFled() && !d.getChambers()[countChamber].getCleared()) {
                 d.mobsTurn(countChamber);
                 d.showStats(countChamber);
             }
@@ -513,7 +515,9 @@ void Game::startDungeon(const string& rank) {
             cout << "You have cleared this chamber!" << endl;
             auto reward = d.getChambers()[countChamber].getReward();
             cout << "You got " << reward.first << " exp and " << reward.second << " gold!" << endl;
-            cout << "Now you're entering chamber " << countChamber + 2 << endl;
+            if(countChamber < d.getChamberNum()-1){
+                cout << "Now you're entering chamber " << countChamber + 2 << endl;
+            }
             countChamber++;
         } else {
             break;

@@ -78,6 +78,7 @@ public:
     int slotFilled();
     void removeEquipmentOption();
     void handleRemoveEquipped(string type);
+    pair<int,int> getRowCol(string id);
 };
 
 // Template Generic untuk mencari item
