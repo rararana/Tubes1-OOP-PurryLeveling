@@ -13,6 +13,7 @@
 #include "Styling.hpp"
 #include "DungeonException.hpp"
 #include "UnitException.hpp"
+#include "CheatCode.hpp"
 
 using namespace std;
 

@@ -336,7 +336,38 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
             setTotalPenalty(getTotalPenalty() / 2);
             setFled(true);
             *actionDone = true;
-        } else {
+        } else if (action == 5){ // cheat
+            while (true) {
+                cout << "Enter cheat code (or type 'cancel' to skip): ";
+                string kodeCheat;
+                cin >> kodeCheat;
+                if (kodeCheat == "cancel") {
+                    break; 
+                }
+                CheatCode code = stringToCheatCode(kodeCheat);
+                if (code == CheatCode::ADDHP) {
+                    int hp;
+                    while (true) {
+                        cout << "How much HP do you want to add? ";
+                        if (cin >> hp && hp >= 0) {
+                            break;
+                        }
+                        cout << "Input must be a positive whole number, and not too big, please!\n";
+                        cin.clear();
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                    }
+                    Cheat::addHP(hp, player);
+                    break; 
+                } else if (code == CheatCode::CLEARCHAMBER){
+                    Cheat::clearChamber(this, chamberIdx);
+                    *actionDone = true;
+                    break; 
+                } else {
+                    cout << "Invalid cheat code. Try again or type 'cancel' to skip.\n";
+                }
+            }
+        }
+        else {
             throw OutOfRangeException();
         }
     } catch (OutOfRangeException& e) {

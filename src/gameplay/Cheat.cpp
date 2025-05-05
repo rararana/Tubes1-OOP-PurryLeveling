@@ -40,7 +40,7 @@ void Cheat::hesoyam(std::shared_ptr<Character> player){
 
 void Cheat::addHP(int amount, std::shared_ptr<Character> player){   
     player->setCurrentHealth(min(100, player->getCurrentHealth()+amount));
-    std::cout << player->getName() << " HP succesfully added by " << amount << "." << endl;
+    std::cout << player->getName() << " HP succesfully added by " << 100 - player->getCurrentHealth() << "." << endl;
 }
 
 void Cheat::addGold(int amount, std::shared_ptr<Character> player){   
@@ -91,7 +91,12 @@ void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
 
 void Cheat::clearChamber(Dungeon* d, int chamberIdx){
     d->getChambers()[chamberIdx].setClearedCheat(true);
-    d->getChambers()[chamberIdx].getMobs().clear();
+    auto& mobs = d->getChambers()[chamberIdx].getMobsChamber();
+    for (auto* m : mobs) {
+        m->setCurrentHealth(0);          
+    }
+    mobs.clear();                        
+    d->getChambers()[chamberIdx].setCleared();  
     std::cout << "The Chamber falls silent. The mobs are all gone." << endl;
 }
 
