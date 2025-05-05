@@ -8,6 +8,7 @@
 #include "Character.hpp"
 #include "Unit.hpp"
 #include "Item.hpp"
+#include "Shop.hpp"
 #include <random>
 
 Dungeon::Dungeon(string r) : rank(r){
@@ -32,29 +33,30 @@ Dungeon::Dungeon(string r) : rank(r){
         minLevel = 0;
         cost = 0;
         chamberNum = 1;
+        totalPenalty = 10;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         Chamber c(false, 1.0 * scale, 0, 10, 0, 1);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
-        totalPenalty += c.getPenalty();
     } 
     else if (rank == "D" || rank == "d") {
         minLevel = 10;
         cost = 0;
         chamberNum = 2;
+        totalPenalty = 20;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum; i++) {
             Chamber c(false, 1.5 * scale, 0, 25, 0, i + 1);
             chambers.push_back(c);
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
-            totalPenalty += c.getPenalty();
         }
     } 
     else if (rank == "C" || rank == "c") {  
         minLevel = 20;
         cost = 150;
+        totalPenalty = 75;
         chamberNum = 3;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
@@ -62,56 +64,51 @@ Dungeon::Dungeon(string r) : rank(r){
             chambers.push_back(c);
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
-            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 2.0 * scale, 10, 35, 1, 1);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
-        totalPenalty += c.getPenalty();
     } 
     else if (rank == "B" || rank == "b") {
         minLevel = 25;
         cost = 300;
         chamberNum = 4;
+        totalPenalty = 150;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
             Chamber c(false, 3.0 * scale, 20, 50, 2, i + 1);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
-            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 3.0 * scale, 20, 50, 2, 2);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
-        totalPenalty += c.getPenalty();
     } 
     else if (rank == "A" || rank == "a") {
         minLevel = 35;
         cost = 500;
         chamberNum = 5;
+        totalPenalty = 250;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
             Chamber c(false, 4.0 * scale, 30, 70, 3, i + 1);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
-            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 4.0 * scale, 30, 70, 3, 3);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
-        totalPenalty += c.getPenalty();
     } 
     else if (rank == "S" || rank == "s") {
         minLevel = 50;
         cost = 1000;
         chamberNum = 6;
-        mobMinLevel = 50;
-        mobMaxLevel = 100;
+        totalPenalty = 500;
         scalingFactor = 5.0;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
@@ -119,42 +116,52 @@ Dungeon::Dungeon(string r) : rank(r){
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
-            totalPenalty += c.getPenalty();
         }
         Chamber c(true, 5.0 * scale, 50, 100, 4, 4);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
-        totalPenalty += c.getPenalty();
     } 
     else if (rank == "SPECIAL" || rank == "special" || rank == "Special") {
-        random_device rd;
-        mt19937 gen(rd());
-        uniform_int_distribution<> distrib(1, 100);
-        uniform_int_distribution<> distrib1(1, 5);
+        int mobNum = RandomGenerator::getIntRandomValue(1,100);
+        int bossLevel = RandomGenerator::getIntRandomValue(1,5);
+
         minLevel = 0;
         cost = 0;
         chamberNum = 100;
-        int mobNum = distrib(gen);  
+        totalPenalty = 10;
         std::cout << "Number of chambers: " << chamberNum << std::endl; // Debugging
         for (int i = 0; i < chamberNum - 1; i++) {
-            Chamber c(false, 5.0 * scale, 0, i, distrib1(gen), mobNum);
+            Chamber c(false, 5.0 * scale, 0, i, bossLevel, mobNum);
             chambers.push_back(c); 
             totalReward.first += c.getReward().first;
             totalReward.second += c.getReward().second;
-            totalPenalty += c.getPenalty();
         }
-        Chamber c(true, 5.0 * scale, 0, 10, distrib1(gen), mobNum);
+        Chamber c(true, 5.0 * scale, 0, 10, bossLevel, mobNum);
         chambers.push_back(c);
         totalReward.first += c.getReward().first;
         totalReward.second += c.getReward().second;
-        totalPenalty += c.getPenalty();
     }    
     cout << endl;
 }
 
-int Dungeon::getCost() const{
-    return cost;
+int Dungeon::getCost(string rank){
+    if (rank == "E" || rank == "e") {
+        return 0;
+    } else if (rank == "D" || rank == "d") {
+        return 0;
+    } else if (rank == "C" || rank == "c") {
+        return 150;
+    } else if (rank == "B" || rank == "b") {
+        return 300;
+    } else if (rank == "A" || rank == "a") {
+        return 500;
+    } else if (rank == "S" || rank == "s") {
+        return 1000;
+    } else if (rank == "SPECIAL" || rank == "special" || rank == "Special") {
+        return 0;
+    }
+    return -1; // Invalid rank
 }
 int Dungeon::getChamberNum() const{
     return chamberNum;
@@ -454,6 +461,7 @@ void Dungeon::finishDungeon() {
         std::cout << "Current gold: " << player->getGold() << " gold" << std::endl;
     }
     player->reset();
+    Shop::restockShop();
 }
 
 void Dungeon::coinGacha() {

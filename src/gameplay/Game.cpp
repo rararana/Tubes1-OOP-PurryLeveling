@@ -494,11 +494,23 @@ void Game::startDungeon() {
     string rank;
     try {
         while (true) {
-            cout << "Select Dungeon Rank (S - A - B - C - D - E - SPECIAL): ";
+            cout << "Dungeon Rank: \n"
+                << "E - Cost: 0 gold | Minimum level: 0\n"
+                << "D - Cost: 0 gold | Minimum level: 10\n"
+                << "C - Cost: 150 gold | Minimum level: 20\n"
+                << "B - Cost: 300 gold | Minimum level: 25\n"
+                << "A - Cost: 500 gold | Minimum level: 35\n"
+                << "S - Cost: 1000 gold | Minimum level: 50\n"
+                << "SPECIAL - Cost: 0 gold | Minimum level: 0\n";
+            cout << "Select Dungeon Rank: ";
             cin >> rank;
             if (rank == "S" || rank == "s") {
                 if (player->getLevel() < 50) {
                     cout << "You need to be at least level 50 to enter S rank dungeon." << endl;
+                    continue;
+                }
+                if (player->getGold() < 1000) {
+                    cout << "You need at least 1000 gold to enter S rank dungeon." << endl;
                     continue;
                 }
             } else if (rank == "A" || rank == "a") {
@@ -506,14 +518,26 @@ void Game::startDungeon() {
                     cout << "You need to be at least level 35 to enter A rank dungeon." << endl;
                     continue;
                 }
+                if (player->getGold() < 500) {
+                    cout << "You need at least 500 gold to enter A rank dungeon." << endl;
+                    continue;
+                }
             } else if (rank == "B" || rank == "b") {
                 if (player->getLevel() < 25) {
                     cout << "You need to be at least level 25 to enter B rank dungeon." << endl;
                     continue;
                 }
+                if (player->getGold() < 300) {
+                    cout << "You need at least 300 gold to enter B rank dungeon." << endl;
+                    continue;
+                }
             } else if (rank == "C" || rank == "c") {
                 if (player->getLevel() < 20) {
                     cout << "You need to be at least level 20 to enter C rank dungeon." << endl;
+                    continue;
+                }
+                if (player->getGold() < 150) {
+                    cout << "You need at least 150 gold to enter C rank dungeon." << endl;
                     continue;
                 }
             } else if (rank == "D" || rank == "d") {
@@ -528,6 +552,7 @@ void Game::startDungeon() {
             break; 
         }
         cout << endl;
+        player->addGold((-1) * Dungeon::getCost(rank)); // deduct gold cost
         startDungeon(rank); 
     } catch (const InvalidRank& e) {
         cout << "Invalid dungeon rank! " << e.what() << endl;
@@ -663,8 +688,8 @@ void Game::configInit() {
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 1", "Slash"));
     skillPathConfig["Fighter"].at(0).addToSkillPath(Game::skillsConfig["Quick Slash"]);
     skillPathConfig["Fighter"].push_back(SkillPath("Sword Mastery 2", "Slash"));
-    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power String"]);
-    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Power Strike"]);
+    skillPathConfig["Fighter"].at(1).addToSkillPath(Game::skillsConfig["Crushing Blow"]);
 
     skillPathConfig["Mage"].push_back(SkillPath("Fire Magic 1", "Fireball"));
     skillPathConfig["Mage"].at(0).addToSkillPath(Game::skillsConfig["Firestorm"]);
