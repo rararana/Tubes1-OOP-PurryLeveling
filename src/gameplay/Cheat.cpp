@@ -7,7 +7,7 @@
 
 #include <memory>
 
-void Cheat::finishDungeon(std::shared_ptr<Character> player, Dungeon* d){
+void Cheat::finishDungeon(Dungeon* d){
     std::vector<Chamber> ch = d->getChambers();
     for(int i=0; i<(int)ch.size(); i++){
         ch[i].setClearedCheat(true);
@@ -87,6 +87,11 @@ void Cheat::unlockSkillPath(std::shared_ptr<Character> player){
         }
     }
     std::cout << "All skills in skill path is successfully unlocked!" << endl;
+}
+
+void Cheat::clearChamber(Dungeon* d, int chamberIdx){
+    d->getChambers()[chamberIdx].setClearedCheat(true);
+    std::cout << "The Chamber falls silent. The mobs are all gone." << endl;
 }
 
 

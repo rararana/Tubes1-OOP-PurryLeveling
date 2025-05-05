@@ -60,6 +60,7 @@ enum class CheatCode {
     GODMODE,
     LEVELUP,
     UNLOCKSKILLPATH,
+    CLEARCHAMBER
 };
 
 CheatCode getCheatCodeFromString(const std::string& code) {
@@ -72,6 +73,7 @@ CheatCode getCheatCodeFromString(const std::string& code) {
     if (code == "GODMODE") return CheatCode::GODMODE;
     if (code == "LEVELUP") return CheatCode::LEVELUP;
     if (code == "UNLOCKSKILLPATH") return CheatCode::UNLOCKSKILLPATH;
+    if (code == "CLEARCHAMBER") return CheatCode::CLEARCHAMBER;
     return static_cast<CheatCode>(-1); // invalid
 }
 
@@ -361,7 +363,7 @@ void Game::home() {
                         cout << "What dungeon rank do you want to go to? ";
                         cin >> rank;
                         Dungeon d(rank);
-                        Cheat::finishDungeon(player, &d);
+                        Cheat::finishDungeon(&d);
                         break;
                     }
                     case CheatCode::FINISHQUEST:{
@@ -494,37 +496,49 @@ void Game::startDungeon(const string& rank) {
             bool actionDone = false;
             while (!actionDone && !d.getFled()) {
                 player->setCurrentHealth(player->getCurrentHealth() + player->getHealthRegen());
-                cout << "Do you want to cheat? (y/n): ";
-                char choice;
-                cin >> choice;
-                if (choice == 'y') {
-                    cout << "Enter cheat code: ";
-                    string kodeCheat;
-                    cin >> kodeCheat;
-                    CheatCode code = getCheatCodeFromString(kodeCheat);
-                    if (code == CheatCode::ADDHP){
-                        int hp;
-                        while (true){
-                            std::cout << "How much HP do you want to add? ";
-                            if (std::cin >> hp && hp >= 0) {    
-                                break;
-                            }   
-                            std::cout << "Input must be a positive whole number, and not too big, please!\n";
-
-                            std::cin.clear();
-                            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+                while (true) {
+                    cout << "Do you want to cheat? (y/n): ";
+                    char choice;
+                    cin >> choice;
+                    if (choice == 'y') {
+                        while (true) {
+                            cout << "Enter cheat code (or type 'cancel' to skip): ";
+                            string kodeCheat;
+                            cin >> kodeCheat;
+                            if (kodeCheat == "cancel") {
+                                break; 
+                            }
+                
+                            CheatCode code = getCheatCodeFromString(kodeCheat);
+                            if (code == CheatCode::ADDHP) {
+                                int hp;
+                                while (true) {
+                                    cout << "How much HP do you want to add? ";
+                                    if (cin >> hp && hp >= 0) {
+                                        break;
+                                    }
+                                    cout << "Input must be a positive whole number, and not too big, please!\n";
+                                    cin.clear();
+                                    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+                                }
+                                Cheat::addHP(hp, player);
+                                break; 
+                            } else if (code == CheatCode::CLEARCHAMBER){
+                                Cheat::clearChamber(&d, countChamber);
+                                break; 
+                            } else {
+                                cout << "Invalid cheat code. Try again or type 'cancel' to skip.\n";
+                            }
                         }
-                        Cheat::addHP(hp, player); 
+                        break; 
+                    } else if (choice == 'n') {
+                        break; 
                     } else {
-                        cout << "Invalid cheat code." << endl;
+                        cout << "Input must be either 'y' or 'n'. Please try again.\n";
+                        cin.clear();
+                        cin.ignore(numeric_limits<streamsize>::max(), '\n');
                     }
-                } else if (choice == 'n') {
-                    continue;
-                } else {
-                    cout << "Input must be either 'y' or 'n'." << endl;
-                    cin.clear();
-                    cin.ignore(1000, '\n');
-                }
+                }                
                 cout << "YOUR TURN!!!" << endl;
                 cout << "Choose action:" << endl
                      << "1) Attack " << endl

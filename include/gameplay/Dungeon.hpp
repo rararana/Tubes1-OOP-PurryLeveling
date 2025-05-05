@@ -32,12 +32,13 @@ class Dungeon {
         float scale;
         bool fled;
         bool isDoubleDungeon;
+        vector<shared_ptr<Item>> loots;
     public:
         Dungeon(string rank);
         string getRank() const;
         int getCost() const; 
         int getChamberNum() const;
-        vector<Chamber> getChambers() const;
+        vector<Chamber>& getChambers();
         void showStats(int chamberIdx); 
         bool isFinished();
         void handleAction(int action, int chamberIdx, bool *actionDone);
