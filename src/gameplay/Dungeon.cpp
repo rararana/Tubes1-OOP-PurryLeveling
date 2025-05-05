@@ -358,6 +358,10 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                     }
                     Cheat::addHP(hp, player);
                     break; 
+                } else if (code == CheatCode::RESETEFFECTS){
+                    Cheat::resetEffects(player);
+                    //*actionDone = true;
+                    break; 
                 } else if (code == CheatCode::CLEARCHAMBER){
                     Cheat::clearChamber(this, chamberIdx);
                     *actionDone = true;
