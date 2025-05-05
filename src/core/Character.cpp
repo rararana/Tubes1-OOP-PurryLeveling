@@ -88,6 +88,7 @@ void Character::levelUp(){
     setAgility(getAgility() + 3);
     setStrength(getStrength() + 3);
     setIntelligence(getIntelligence() + 3); 
+    setAttackDamage(getAttackDamage() + 5);
     std::cout << "Level up! Character " << name << " is now at level " << level << "!" << std::endl;
 }
 void Character::buyItem(Item& item){ 
