@@ -6,7 +6,7 @@ CXXFLAGS = -Wall -Wextra -g -std=c++17 -I include -I include/core -I include/gam
 
 # Directories
 SRC_DIR = src
-OBJ_DIR = obj
+OBJ_DIR = bin
 BIN_DIR = bin
 DATA_DIR = data
 INCLUDE_DIR = include

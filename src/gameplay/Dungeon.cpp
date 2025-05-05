@@ -365,6 +365,7 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                 } else if (code == CheatCode::CLEARCHAMBER){
                     Cheat::clearChamber(this, chamberIdx);
                     *actionDone = true;
+                    return;
                     break; 
                 } else {
                     cout << "Invalid cheat code. Try again or type 'cancel' to skip.\n";
