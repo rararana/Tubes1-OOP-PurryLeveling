@@ -314,7 +314,7 @@ void Inventory::useEquipmentOption() {
             int row = get<0>(pos);
             int col = get<1>(pos);
 
-            cout << "row: " << row << "col: " << col << endl;
+            // cout << "row: " << row << "col: " << col << endl;
                 
             switch (inputType) {
                 case 1:
@@ -499,12 +499,6 @@ Inventory& Inventory::operator+=(std::shared_ptr<Item> item) {
     if (!spaceAvailable) throw InventoryFullException();
     return *this;
 }
-
-// Inventory Inventory::operator+(std::shared_ptr<Item> item) const {
-//     Inventory result = *this;  
-//     result += item;          
-//     return result;
-// }
 
 // Operator Overloading: membandingkan 2 Inventory
 bool Inventory::operator==(const Inventory& other) const {

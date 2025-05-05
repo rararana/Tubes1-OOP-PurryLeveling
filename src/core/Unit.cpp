@@ -184,7 +184,6 @@ void Unit::restoreMana(int amount){
     }
 }
 void Unit::useSkill(Skill& skill, Unit* target){ 
-    // TO DO -- PERLU DICEK LAGII BENER GINI GAAAAAAAA
     int newMana = currentMana - skill.getManaCost();
     if (newMana < 0) throw ManaCostNotEnough();
     setCurrentMana(newMana);

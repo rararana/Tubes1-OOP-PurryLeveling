@@ -13,10 +13,6 @@
 using namespace std;
 namespace fs = filesystem;
 
-/* TO DO */
-// 1. save files
-// 2. save game
-
 class SaveLoad {
     private:
         static string folderPath;
@@ -32,7 +28,7 @@ class SaveLoad {
 
         static void saveQuestConfig(const string& filePath);
         static void saveItemsConfig(const string& filePath);
-        static void saveShopConfig(const string& filePath); //TO DO SHOP
+        static void saveShopConfig(const string& filePath); 
         static void saveMobLootConfig(const string& filePath);
         static void saveBackpackConfig(const string& filePath);
         static void saveEquipmentConfig(const string& filePath);
@@ -43,7 +39,6 @@ class SaveLoad {
 
         void setSecretCodeStatus(const std::map<int, SecretCodeConfig>& newStatus);            
         static void loadGame(int type); // 1 load state, 2 new game
-        // static void loadState();
         static void saveGame();
 };
 

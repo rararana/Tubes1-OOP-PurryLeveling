@@ -111,7 +111,6 @@ void Character::sellItem(Item& item){
 }
 
 void Character::useItem(Item* item, Unit& target) {
-    //TO DO: CEK YAA PLS PLS
     Unit::handleEffects();
     inventory.useItem(item->getId());
     for (const auto& eff : item->getEffects()) {
@@ -142,16 +141,6 @@ void Character::useItem(Item* item, Unit& target) {
 }
 
 void Character::addEquipment(shared_ptr<Item> item) {
-    // if (flag == 1) {
-    //     if (auto weapon = dynamic_pointer_cast<Weapon>(item)) {
-    //         inventory.equipWeapon(weapon);
-    //     } else if (auto armor = dynamic_pointer_cast<Armor>(item)) {
-    //         inventory.equipArmor(armor);
-    //     } else if (auto pendant = dynamic_pointer_cast<Pendant>(item)) {
-    //         inventory.equipPendant(pendant);
-    //     }
-    // }
-    
     for (Effect* eff : item->getEffects()) {
         if (eff) {
             Effect* effect = Factory::cloneEffect(eff);
@@ -184,7 +173,6 @@ void Character::learnSkillPath(int idx, bool cheat) {
     }
     if(!cheat) setMastery(getMastery()-skillPaths[idx]->getAdvancedSkills().front()->getMasteryCost());
     Skill* newSkill = skillPaths[idx]->learn();
-    // if(skillPaths[idx]->getAdvancedSkills().empty()) removeBaseSkill(skillPaths[idx]);
     addSkill(newSkill);
     cout << "Well done, hero! You have mastered the skill of " << newSkill->getSkillName() << "." << endl;
 }

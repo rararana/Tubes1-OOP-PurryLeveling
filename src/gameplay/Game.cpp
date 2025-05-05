@@ -244,7 +244,6 @@ void Game::home() {
                 vector<SkillPath*> st = player->getSkillTree();
                 Styling::delay(1);
                 cout << Styling::SkillTreeHeader;
-                //for(size_t i = 0; i < st.size(); i++)
                 player->showSkillPathTree();
                 cout << "Your chosen path grants you: ";
                 for(auto skill: player->getSkills()){
@@ -635,7 +634,7 @@ void Game::cleanGame() {
 }
 
 void Game::configInit() {
-    //SKILLS INITIALIZATION
+    // SKILLS INITIALIZATION
     // Simpan skill menggunakan raw pointer
     skillsConfig["Slash"] = new Skill("Slash", 0, 0, 5);
     skillsConfig["Quick Slash"] = new Skill("Quick Slash", 0, 1, 5);

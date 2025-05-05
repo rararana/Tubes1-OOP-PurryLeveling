@@ -11,7 +11,6 @@ Effect::Effect(string effectName, string description, int duration, bool isSelf,
 
 //Destructor
 Effect::~Effect(){
-    //delete target;
 }
 
 void Effect::setDuration(int duration){

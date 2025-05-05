@@ -61,13 +61,6 @@ void Quest::addCount(){
     objectiveCount++;
 }
 
-
-    // private:
-    //     std::vector<Quest> dungeon_quests;
-    //     std::vector<Quest> mob_quests;
-    //     std::vector<Quest> gold_quests;
-
-
 void QuestManager::addQuest(const Quest& quest){
     if (quest.getType() == 'D') {
         dungeon_quests.push_back(quest);
@@ -156,8 +149,6 @@ void QuestManager::showAllQuest(){
 void QuestManager::notifyEvent(char eventType, const std::string& objective){   
     auto update = [&](std::vector<Quest>& list){
         for (Quest& quest : list){
-        //     std::cout << "[debug] quest objective = '" << quest.getObjective()
-        //   << "', signal = '" << objective << "'\n";
             if (!quest.isCompleted() &&
                 quest.getObjective() == objective)
             {

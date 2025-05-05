@@ -4,16 +4,6 @@
 
 using namespace std;
 
-    // private:
-    //     bool bossRoom;
-    //     bool cleared;
-    //     vector<Mob> mobList;
-    //     double scalingFactor;
-    //     int penalty;
-    //     int mobMinLevel;
-    //     int mobMaxLevel;
-    // int mobNum
-
 Chamber::Chamber(bool bossRoom, float scalingFactor, int min, int max, int bossLevel, int mobNum){
     this->bossRoom = bossRoom;
     this->cleared = false;

@@ -357,7 +357,6 @@ void Dungeon::handleAction(int action, int chamberIdx, bool *actionDone) {
                     break; 
                 } else if (code == CheatCode::RESETEFFECTS){
                     Cheat::resetEffects(player);
-                    //*actionDone = true;
                     break; 
                 } else if (code == CheatCode::CLEARCHAMBER){
                     Cheat::clearChamber(this, chamberIdx);
@@ -389,7 +388,6 @@ void Dungeon::mobsTurn(int chamberIdx) {
             if (auto boss = dynamic_cast<BossMob*>(mob)) {
                 boss->attack(*player);
             } else {
-                //std::cerr << "Warning: unknown Mob type for " << mob->getName() << ", using base attack.\n";
                 mob->attack(*player); // fallback — pastikan aman kalau ini dipanggil
             }
         }
@@ -400,7 +398,6 @@ void Dungeon::mobsTurn(int chamberIdx) {
 }
 
 void Dungeon::finishDungeon() {
-    //cout << Styling::GameOverHeader;
     shared_ptr<Character> player = Game::getPlayer();
     if (player->getCurrentHealth() <= 0) {
         std::cout << Styling::GameOverHeader;
