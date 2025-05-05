@@ -392,8 +392,8 @@ void Game::home() {
                         break;
                     }
                     default:
-                        cout << "Kode cheat tidak ada." << endl;
-                        break;
+                        cout << "Cheat code doesn't exist." << endl;
+                        continue;
                 }
                 home();
                 break;
@@ -401,7 +401,8 @@ void Game::home() {
             case 8:
                 Styling::delay(1);
                 end();
-                return;
+                exit(0);
+                break;
             
             case 135:
                 if (Game::canClaimSecretCode(135)) {
@@ -451,8 +452,18 @@ void Game::home() {
             cout << "Type 0 to back to Menu: ";
             int input;
             cin >> input;
+        
+            if (cin.fail()) {
+                cout << "Invalid input. Please enter a number." << endl;
+                cin.clear();                    // reset state
+                cin.ignore(1000, '\n');         // buang sisa input
+                continue;
+            }
+        
             if (input == 0) {
                 break;
+            } else {
+                cout << "Invalid choice. Please enter 0 to return to Menu." << endl;
             }
         }
         Styling::delay(2);
@@ -590,17 +601,18 @@ void Game::end() {
         cin >> choice;
         if (choice == 'y') {
             SaveLoad::saveGame();
+            cout << "Game saved successfully!" << endl;
             break;
         }
         if (choice == 'n') {
             break;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
-        //cin.clear();
         cin.ignore(1000, '\n');
     }
     cout << Styling::ExitHeader;
-    Styling::clearFade(30, 30);
+    Styling::delay(3);
+    Styling::clearScreen();
     cout << Styling::PicPerryExit; 
 }
 
@@ -736,5 +748,5 @@ void Game::configInit() {
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Earth Break"]);
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Groundbreaker"]);
 
-    cout << "DONE INIT CONFIG\n" << endl;
+    cout << "Config initialized!" << endl;
 }
