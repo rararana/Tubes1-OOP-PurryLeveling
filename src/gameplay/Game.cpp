@@ -452,8 +452,18 @@ void Game::home() {
             cout << "Type 0 to back to Menu: ";
             int input;
             cin >> input;
+        
+            if (cin.fail()) {
+                cout << "Invalid input. Please enter a number." << endl;
+                cin.clear();                    // reset state
+                cin.ignore(1000, '\n');         // buang sisa input
+                continue;
+            }
+        
             if (input == 0) {
                 break;
+            } else {
+                cout << "Invalid choice. Please enter 0 to return to Menu." << endl;
             }
         }
         Styling::delay(2);
