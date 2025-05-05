@@ -54,12 +54,14 @@ static ItemType convertItemType(const string& type) {
 
 void SaveLoad::loadGame(int type) {
     try {
+        string folder;
         // input folder path
         if (type == 1){
-            cout << "Input folder config: ";
-            cin >> folderPath;
+            cout << "Input folder config (folder name only): ";
+            cin >> folder;
             cout << endl;
         }
+        folderPath = "./data/" + folder;
 
         // validate folder path
         if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {

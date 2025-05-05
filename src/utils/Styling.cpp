@@ -87,7 +87,6 @@ void Styling::ExitHeader() {
     cout << "" << endl;
 
     this_thread::sleep_for(chrono::milliseconds(700));
-    Styling::clearFade(30,30);
 }
 
 void Styling::GameOverHeader() {

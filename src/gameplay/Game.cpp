@@ -372,9 +372,8 @@ void Game::home() {
                         Cheat::unlockSkillPath(player);
                         break;
                     default:
-                        cout << "Kode cheat tidak ada." << endl;
-                        home();
-                        break;
+                        cout << "Cheat code doesn't exist." << endl;
+                        continue;
                 }
                 break;
             }
@@ -382,7 +381,8 @@ void Game::home() {
             case 8:
                 Styling::delay(1);
                 end();
-                return;
+                exit(0);
+                break;
             
             case 135:
                 if (Game::canClaimSecretCode(135)) {
@@ -546,17 +546,18 @@ void Game::end() {
         cin >> choice;
         if (choice == 'y') {
             SaveLoad::saveGame();
+            cout << "Game saved successfully!" << endl;
             break;
         }
         if (choice == 'n') {
             break;
         }
         cout << "Input must be either 'y' or 'n'." << endl;
-        //cin.clear();
         cin.ignore(1000, '\n');
     }
     cout << Styling::ExitHeader;
-    Styling::clearFade(30, 30);
+    Styling::delay(3);
+    Styling::clearScreen();
     cout << Styling::PicPerryExit; 
 }
 
@@ -692,5 +693,5 @@ void Game::configInit() {
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Earth Break"]);
     skillPathConfig["Berserker"].at(1).addToSkillPath(Game::skillsConfig["Groundbreaker"]);
 
-    cout << "DONE INIT CONFIG\n" << endl;
+    cout << "Config initialized!" << endl;
 }
