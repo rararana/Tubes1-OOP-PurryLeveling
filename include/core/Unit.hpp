@@ -88,6 +88,7 @@ class Unit {
         void setAgility(int agility);
         void setStunned(bool isStunned);
         void setIsGod(bool isGod);
+        void removeBaseSkill(SkillPath* skillPath);
 
         // other methods
         virtual void attack(Unit& target) = 0;

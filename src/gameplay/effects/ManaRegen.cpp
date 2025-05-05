@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-ManaRegen::ManaRegen(): Effect("Mana Regen", "Restores a portion of the target's ManaRegen instantly.", 1, true){}
+ManaRegen::ManaRegen(): Effect("ManaRegen", "Restores a portion of the target's ManaRegen instantly.", 1, true){}
 
 ManaRegen::~ManaRegen(){}
 

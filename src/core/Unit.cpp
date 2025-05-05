@@ -150,6 +150,16 @@ void Unit::setStunned(bool isStunned){
 void Unit::setIsGod(bool isGod){
     this->isGod = isGod;
 }
+void Unit::removeBaseSkill(SkillPath* skillPath) {
+    if (skillPath->getAdvancedSkills().empty()) {
+        auto it = std::find_if(skills.begin(), skills.end(), [&](Skill* s) {
+            return s->getSkillName() == skillPath->getBaseSkill();
+        });
+        if (it != skills.end()) {
+            skills.erase(it);
+        }
+    }
+}
 
 // other methods
 void Unit::takeDamage(int damage){
@@ -210,7 +220,7 @@ void Unit::useSkill(Skill& skill, Unit* target){
                         if(eff->getDoubleTarget()) clone->apply(this, target);
                         else clone->apply(this);
                     }
-                    if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage() << " damage." << endl;
+                    if(skill.getDamage() > 0) cout << "You hit " << target->getName() << " for " << skill.getDamage()+(5*getLevel())+getIntelligence() << " damage." << endl;
                 }else cout << "No harm can touch your target. Your target is the embodiment of power." << endl;
             }
         }
